@@ -1,0 +1,21 @@
+
+# Twint Info
+
+## Structure
+
+`TwintInfo`
+
+## Fields
+
+| Name | Type | Tags | Description | Getter | Setter |
+|  --- | --- | --- | --- | --- | --- |
+| `Logo` | `String` | Required | Twint logo. Format: Base64-encoded string. | String getLogo() | setLogo(String logo) |
+
+## Example (as JSON)
+
+```json
+{
+  "logo": "logo4"
+}
+```
+
