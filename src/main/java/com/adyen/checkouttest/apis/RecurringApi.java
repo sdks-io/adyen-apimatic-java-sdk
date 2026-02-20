@@ -49,10 +49,10 @@ public final class RecurringApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CheckoutForwardResponse> postForward(
+    public ApiResponse<CheckoutForwardResponse> forwardRequest(
             final String idempotencyKey,
             final CheckoutForwardRequest body) throws ApiException, IOException {
-        return preparePostForwardRequest(idempotencyKey, body).execute();
+        return prepareForwardRequestRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -66,20 +66,20 @@ public final class RecurringApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CheckoutForwardResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CheckoutForwardResponse>> postForwardAsync(
+    public CompletableFuture<ApiResponse<CheckoutForwardResponse>> forwardRequestAsync(
             final String idempotencyKey,
             final CheckoutForwardRequest body) {
         try {
-            return preparePostForwardRequest(idempotencyKey, body).executeAsync();
+            return prepareForwardRequestRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postForward.
+     * Builds the ApiCall object for forwardRequest.
      */
-    private ApiCall<ApiResponse<CheckoutForwardResponse>, ApiException> preparePostForwardRequest(
+    private ApiCall<ApiResponse<CheckoutForwardResponse>, ApiException> prepareForwardRequestRequest(
             final String idempotencyKey,
             final CheckoutForwardRequest body) {
         return new ApiCall.Builder<ApiResponse<CheckoutForwardResponse>, ApiException>()
@@ -121,10 +121,10 @@ public final class RecurringApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListStoredPaymentMethodsResponse> getStoredPaymentMethods(
+    public ApiResponse<ListStoredPaymentMethodsResponse> listStoredPaymentMethods(
             final String shopperReference,
             final String merchantAccount) throws ApiException, IOException {
-        return prepareGetStoredPaymentMethodsRequest(shopperReference, merchantAccount).execute();
+        return prepareListStoredPaymentMethodsRequest(shopperReference, merchantAccount).execute();
     }
 
     /**
@@ -138,20 +138,20 @@ public final class RecurringApi extends BaseApi {
      * @param  merchantAccount  Optional parameter: Your merchant account.
      * @return    Returns the ListStoredPaymentMethodsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListStoredPaymentMethodsResponse>> getStoredPaymentMethodsAsync(
+    public CompletableFuture<ApiResponse<ListStoredPaymentMethodsResponse>> listStoredPaymentMethodsAsync(
             final String shopperReference,
             final String merchantAccount) {
         try {
-            return prepareGetStoredPaymentMethodsRequest(shopperReference, merchantAccount).executeAsync();
+            return prepareListStoredPaymentMethodsRequest(shopperReference, merchantAccount).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getStoredPaymentMethods.
+     * Builds the ApiCall object for listStoredPaymentMethods.
      */
-    private ApiCall<ApiResponse<ListStoredPaymentMethodsResponse>, ApiException> prepareGetStoredPaymentMethodsRequest(
+    private ApiCall<ApiResponse<ListStoredPaymentMethodsResponse>, ApiException> prepareListStoredPaymentMethodsRequest(
             final String shopperReference,
             final String merchantAccount) {
         return new ApiCall.Builder<ApiResponse<ListStoredPaymentMethodsResponse>, ApiException>()
@@ -188,10 +188,10 @@ public final class RecurringApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<StoredPaymentMethodResource> postStoredPaymentMethods(
+    public ApiResponse<StoredPaymentMethodResource> createStoredPaymentMethod(
             final String idempotencyKey,
             final StoredPaymentMethodRequest body) throws ApiException, IOException {
-        return preparePostStoredPaymentMethodsRequest(idempotencyKey, body).execute();
+        return prepareCreateStoredPaymentMethodRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -202,20 +202,20 @@ public final class RecurringApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the StoredPaymentMethodResource wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<StoredPaymentMethodResource>> postStoredPaymentMethodsAsync(
+    public CompletableFuture<ApiResponse<StoredPaymentMethodResource>> createStoredPaymentMethodAsync(
             final String idempotencyKey,
             final StoredPaymentMethodRequest body) {
         try {
-            return preparePostStoredPaymentMethodsRequest(idempotencyKey, body).executeAsync();
+            return prepareCreateStoredPaymentMethodRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postStoredPaymentMethods.
+     * Builds the ApiCall object for createStoredPaymentMethod.
      */
-    private ApiCall<ApiResponse<StoredPaymentMethodResource>, ApiException> preparePostStoredPaymentMethodsRequest(
+    private ApiCall<ApiResponse<StoredPaymentMethodResource>, ApiException> prepareCreateStoredPaymentMethodRequest(
             final String idempotencyKey,
             final StoredPaymentMethodRequest body) {
         return new ApiCall.Builder<ApiResponse<StoredPaymentMethodResource>, ApiException>()
@@ -257,12 +257,12 @@ public final class RecurringApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteStoredPaymentMethodsStoredPaymentMethodId(
+    public ApiResponse<Void> deleteStoredPaymentMethod(
             final String storedPaymentMethodId,
             final String shopperReference,
             final String merchantAccount) throws ApiException, IOException {
-        return prepareDeleteStoredPaymentMethodsStoredPaymentMethodIdRequest(storedPaymentMethodId,
-                shopperReference, merchantAccount).execute();
+        return prepareDeleteStoredPaymentMethodRequest(storedPaymentMethodId, shopperReference,
+                merchantAccount).execute();
     }
 
     /**
@@ -276,22 +276,22 @@ public final class RecurringApi extends BaseApi {
      * @param  merchantAccount  Required parameter: Your merchant account.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteStoredPaymentMethodsStoredPaymentMethodIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteStoredPaymentMethodAsync(
             final String storedPaymentMethodId,
             final String shopperReference,
             final String merchantAccount) {
         try {
-            return prepareDeleteStoredPaymentMethodsStoredPaymentMethodIdRequest(storedPaymentMethodId,
-            shopperReference, merchantAccount).executeAsync();
+            return prepareDeleteStoredPaymentMethodRequest(storedPaymentMethodId, shopperReference,
+            merchantAccount).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteStoredPaymentMethodsStoredPaymentMethodId.
+     * Builds the ApiCall object for deleteStoredPaymentMethod.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteStoredPaymentMethodsStoredPaymentMethodIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteStoredPaymentMethodRequest(
             final String storedPaymentMethodId,
             final String shopperReference,
             final String merchantAccount) {

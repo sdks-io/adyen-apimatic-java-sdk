@@ -55,14 +55,14 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentMethodResponse> getMerchantsMerchantIdPaymentMethodSettings(
+    public ApiResponse<PaymentMethodResponse> listPaymentMethodSettings(
             final String merchantId,
             final String storeId,
             final String businessLineId,
             final Integer pageSize,
             final Integer pageNumber) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdPaymentMethodSettingsRequest(merchantId, storeId,
-                businessLineId, pageSize, pageNumber).execute();
+        return prepareListPaymentMethodSettingsRequest(merchantId, storeId, businessLineId,
+                pageSize, pageNumber).execute();
     }
 
     /**
@@ -80,24 +80,24 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  pageNumber  Optional parameter: The number of the page to fetch.
      * @return    Returns the PaymentMethodResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentMethodResponse>> getMerchantsMerchantIdPaymentMethodSettingsAsync(
+    public CompletableFuture<ApiResponse<PaymentMethodResponse>> listPaymentMethodSettingsAsync(
             final String merchantId,
             final String storeId,
             final String businessLineId,
             final Integer pageSize,
             final Integer pageNumber) {
         try {
-            return prepareGetMerchantsMerchantIdPaymentMethodSettingsRequest(merchantId, storeId,
-            businessLineId, pageSize, pageNumber).executeAsync();
+            return prepareListPaymentMethodSettingsRequest(merchantId, storeId, businessLineId, pageSize,
+            pageNumber).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdPaymentMethodSettings.
+     * Builds the ApiCall object for listPaymentMethodSettings.
      */
-    private ApiCall<ApiResponse<PaymentMethodResponse>, ApiException> prepareGetMerchantsMerchantIdPaymentMethodSettingsRequest(
+    private ApiCall<ApiResponse<PaymentMethodResponse>, ApiException> prepareListPaymentMethodSettingsRequest(
             final String merchantId,
             final String storeId,
             final String businessLineId,
@@ -165,11 +165,10 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentMethod1> postMerchantsMerchantIdPaymentMethodSettings(
+    public ApiResponse<PaymentMethod1> createPaymentMethodSetting(
             final String merchantId,
             final PaymentMethodSetupInfo body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdPaymentMethodSettingsRequest(merchantId,
-                body).execute();
+        return prepareCreatePaymentMethodSettingRequest(merchantId, body).execute();
     }
 
     /**
@@ -184,21 +183,20 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentMethod1 wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentMethod1>> postMerchantsMerchantIdPaymentMethodSettingsAsync(
+    public CompletableFuture<ApiResponse<PaymentMethod1>> createPaymentMethodSettingAsync(
             final String merchantId,
             final PaymentMethodSetupInfo body) {
         try {
-            return preparePostMerchantsMerchantIdPaymentMethodSettingsRequest(merchantId,
-            body).executeAsync();
+            return prepareCreatePaymentMethodSettingRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdPaymentMethodSettings.
+     * Builds the ApiCall object for createPaymentMethodSetting.
      */
-    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> preparePostMerchantsMerchantIdPaymentMethodSettingsRequest(
+    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> prepareCreatePaymentMethodSettingRequest(
             final String merchantId,
             final PaymentMethodSetupInfo body) {
         return new ApiCall.Builder<ApiResponse<PaymentMethod1>, ApiException>()
@@ -256,11 +254,10 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentMethod1> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodId(
+    public ApiResponse<PaymentMethod1> getPaymentMethodSetting(
             final String merchantId,
             final String paymentMethodId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(merchantId,
-                paymentMethodId).execute();
+        return prepareGetPaymentMethodSettingRequest(merchantId, paymentMethodId).execute();
     }
 
     /**
@@ -272,21 +269,20 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  paymentMethodId  Required parameter: The unique identifier of the payment method.
      * @return    Returns the PaymentMethod1 wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentMethod1>> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(
+    public CompletableFuture<ApiResponse<PaymentMethod1>> getPaymentMethodSettingAsync(
             final String merchantId,
             final String paymentMethodId) {
         try {
-            return prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(merchantId,
-            paymentMethodId).executeAsync();
+            return prepareGetPaymentMethodSettingRequest(merchantId, paymentMethodId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodId.
+     * Builds the ApiCall object for getPaymentMethodSetting.
      */
-    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(
+    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> prepareGetPaymentMethodSettingRequest(
             final String merchantId,
             final String paymentMethodId) {
         return new ApiCall.Builder<ApiResponse<PaymentMethod1>, ApiException>()
@@ -346,12 +342,12 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentMethod1> patchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodId(
+    public ApiResponse<PaymentMethod1> updatePaymentMethodSetting(
             final String merchantId,
             final String paymentMethodId,
             final UpdatePaymentMethodInfo body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(
-                merchantId, paymentMethodId, body).execute();
+        return prepareUpdatePaymentMethodSettingRequest(merchantId, paymentMethodId,
+                body).execute();
     }
 
     /**
@@ -367,22 +363,22 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentMethod1 wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentMethod1>> patchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(
+    public CompletableFuture<ApiResponse<PaymentMethod1>> updatePaymentMethodSettingAsync(
             final String merchantId,
             final String paymentMethodId,
             final UpdatePaymentMethodInfo body) {
         try {
-            return preparePatchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(merchantId,
-            paymentMethodId, body).executeAsync();
+            return prepareUpdatePaymentMethodSettingRequest(merchantId, paymentMethodId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodId.
+     * Builds the ApiCall object for updatePaymentMethodSetting.
      */
-    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> preparePatchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdRequest(
+    private ApiCall<ApiResponse<PaymentMethod1>, ApiException> prepareUpdatePaymentMethodSettingRequest(
             final String merchantId,
             final String paymentMethodId,
             final UpdatePaymentMethodInfo body) {
@@ -446,12 +442,11 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> postMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomains(
+    public ApiResponse<Void> addApplePayDomains(
             final String merchantId,
             final String paymentMethodId,
             final ApplePayInfo body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsRequest(
-                merchantId, paymentMethodId, body).execute();
+        return prepareAddApplePayDomainsRequest(merchantId, paymentMethodId, body).execute();
     }
 
     /**
@@ -466,22 +461,21 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> postMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsAsync(
+    public CompletableFuture<ApiResponse<Void>> addApplePayDomainsAsync(
             final String merchantId,
             final String paymentMethodId,
             final ApplePayInfo body) {
         try {
-            return preparePostMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsRequest(
-            merchantId, paymentMethodId, body).executeAsync();
+            return prepareAddApplePayDomainsRequest(merchantId, paymentMethodId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomains.
+     * Builds the ApiCall object for addApplePayDomains.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> preparePostMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareAddApplePayDomainsRequest(
             final String merchantId,
             final String paymentMethodId,
             final ApplePayInfo body) {
@@ -541,11 +535,10 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ApplePayInfo> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomains(
+    public ApiResponse<ApplePayInfo> getApplePayDomains(
             final String merchantId,
             final String paymentMethodId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsRequest(
-                merchantId, paymentMethodId).execute();
+        return prepareGetApplePayDomainsRequest(merchantId, paymentMethodId).execute();
     }
 
     /**
@@ -559,21 +552,20 @@ public final class PaymentmethodsMerchantlevelApi extends BaseApi {
      * @param  paymentMethodId  Required parameter: The unique identifier of the payment method.
      * @return    Returns the ApplePayInfo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ApplePayInfo>> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsAsync(
+    public CompletableFuture<ApiResponse<ApplePayInfo>> getApplePayDomainsAsync(
             final String merchantId,
             final String paymentMethodId) {
         try {
-            return prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsRequest(
-            merchantId, paymentMethodId).executeAsync();
+            return prepareGetApplePayDomainsRequest(merchantId, paymentMethodId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomains.
+     * Builds the ApiCall object for getApplePayDomains.
      */
-    private ApiCall<ApiResponse<ApplePayInfo>, ApiException> prepareGetMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsRequest(
+    private ApiCall<ApiResponse<ApplePayInfo>, ApiException> prepareGetApplePayDomainsRequest(
             final String merchantId,
             final String paymentMethodId) {
         return new ApiCall.Builder<ApiResponse<ApplePayInfo>, ApiException>()

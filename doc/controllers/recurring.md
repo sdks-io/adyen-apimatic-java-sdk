@@ -10,18 +10,18 @@ RecurringApi recurringApi = client.getRecurringApi();
 
 ## Methods
 
-* [Post-Forward](../../doc/controllers/recurring.md#post-forward)
-* [Get-Stored Payment Methods](../../doc/controllers/recurring.md#get-stored-payment-methods)
-* [Post-Stored Payment Methods](../../doc/controllers/recurring.md#post-stored-payment-methods)
-* [Delete-Stored Payment Methods-Stored Payment Method Id](../../doc/controllers/recurring.md#delete-stored-payment-methods-stored-payment-method-id)
+* [Forward Request](../../doc/controllers/recurring.md#forward-request)
+* [List Stored Payment Methods](../../doc/controllers/recurring.md#list-stored-payment-methods)
+* [Create Stored Payment Method](../../doc/controllers/recurring.md#create-stored-payment-method)
+* [Delete Stored Payment Method](../../doc/controllers/recurring.md#delete-stored-payment-method)
 
 
-# Post-Forward
+# Forward Request
 
 Forwards the payment details you stored with Adyen to a third-party that you specify and returns the response from the third-party. Supports forwarding stored card details or [network tokens](https://docs.adyen.com/online-payments/network-tokenization). For more information, see [Forward stored payment details](https://docs.adyen.com/online-payments/tokenization/forward-payment-details).
 
 ```java
-CompletableFuture<ApiResponse<CheckoutForwardResponse>> postForwardAsync(
+CompletableFuture<ApiResponse<CheckoutForwardResponse>> forwardRequestAsync(
     final String idempotencyKey,
     final CheckoutForwardRequest body)
 ```
@@ -58,7 +58,7 @@ CheckoutForwardRequest body = new CheckoutForwardRequest.Builder(
 .storedPaymentMethodId("M5N7TQ4TG5PFWR50")
 .build();
 
-recurringApi.postForwardAsync(null, body).thenAccept(result -> {
+recurringApi.forwardRequestAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -85,12 +85,12 @@ recurringApi.postForwardAsync(null, body).thenAccept(result -> {
 ```
 
 
-# Get-Stored Payment Methods
+# List Stored Payment Methods
 
 Lists the tokens for stored payment details for the shopper identified in the path, if there are any available. The token ID can be used with payment requests for the shopper's payment. A summary of the stored details is included.
 
 ```java
-CompletableFuture<ApiResponse<ListStoredPaymentMethodsResponse>> getStoredPaymentMethodsAsync(
+CompletableFuture<ApiResponse<ListStoredPaymentMethodsResponse>> listStoredPaymentMethodsAsync(
     final String shopperReference,
     final String merchantAccount)
 ```
@@ -109,7 +109,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-recurringApi.getStoredPaymentMethodsAsync(null, null).thenAccept(result -> {
+recurringApi.listStoredPaymentMethodsAsync(null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -149,12 +149,12 @@ recurringApi.getStoredPaymentMethodsAsync(null, null).thenAccept(result -> {
 ```
 
 
-# Post-Stored Payment Methods
+# Create Stored Payment Method
 
 Creates a token to store the shopper's payment details. This token can be used for the shopper's future payments.
 
 ```java
-CompletableFuture<ApiResponse<StoredPaymentMethodResource>> postStoredPaymentMethodsAsync(
+CompletableFuture<ApiResponse<StoredPaymentMethodResource>> createStoredPaymentMethodAsync(
     final String idempotencyKey,
     final StoredPaymentMethodRequest body)
 ```
@@ -190,7 +190,7 @@ StoredPaymentMethodRequest body = new StoredPaymentMethodRequest.Builder(
 .shopperIp("192.0.2.1")
 .build();
 
-recurringApi.postStoredPaymentMethodsAsync(null, body).thenAccept(result -> {
+recurringApi.createStoredPaymentMethodAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -215,12 +215,12 @@ recurringApi.postStoredPaymentMethodsAsync(null, body).thenAccept(result -> {
 ```
 
 
-# Delete-Stored Payment Methods-Stored Payment Method Id
+# Delete Stored Payment Method
 
 Deletes the token identified in the path. The token can no longer be used with payment requests.
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteStoredPaymentMethodsStoredPaymentMethodIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteStoredPaymentMethodAsync(
     final String storedPaymentMethodId,
     final String shopperReference,
     final String merchantAccount)
@@ -245,7 +245,7 @@ String storedPaymentMethodId = "storedPaymentMethodId4";
 String shopperReference = "shopperReference8";
 String merchantAccount = "merchantAccount8";
 
-recurringApi.deleteStoredPaymentMethodsStoredPaymentMethodIdAsync(storedPaymentMethodId, shopperReference, merchantAccount).thenAccept(result -> {
+recurringApi.deleteStoredPaymentMethodAsync(storedPaymentMethodId, shopperReference, merchantAccount).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

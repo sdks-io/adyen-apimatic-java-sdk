@@ -70,10 +70,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CardDetailsResponse> postCardDetails(
+    public ApiResponse<CardDetailsResponse> getCardDetails(
             final String idempotencyKey,
             final CardDetailsRequest body) throws ApiException, IOException {
-        return preparePostCardDetailsRequest(idempotencyKey, body).execute();
+        return prepareGetCardDetailsRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -100,20 +100,20 @@ public final class PaymentsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CardDetailsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CardDetailsResponse>> postCardDetailsAsync(
+    public CompletableFuture<ApiResponse<CardDetailsResponse>> getCardDetailsAsync(
             final String idempotencyKey,
             final CardDetailsRequest body) {
         try {
-            return preparePostCardDetailsRequest(idempotencyKey, body).executeAsync();
+            return prepareGetCardDetailsRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCardDetails.
+     * Builds the ApiCall object for getCardDetails.
      */
-    private ApiCall<ApiResponse<CardDetailsResponse>, ApiException> preparePostCardDetailsRequest(
+    private ApiCall<ApiResponse<CardDetailsResponse>, ApiException> prepareGetCardDetailsRequest(
             final String idempotencyKey,
             final CardDetailsRequest body) {
         return new ApiCall.Builder<ApiResponse<CardDetailsResponse>, ApiException>()
@@ -152,10 +152,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentMethodsResponse> postPaymentMethods(
+    public ApiResponse<PaymentMethodsResponse> getPaymentMethods(
             final String idempotencyKey,
             final PaymentMethodsRequest body) throws ApiException, IOException {
-        return preparePostPaymentMethodsRequest(idempotencyKey, body).execute();
+        return prepareGetPaymentMethodsRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -166,20 +166,20 @@ public final class PaymentsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentMethodsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentMethodsResponse>> postPaymentMethodsAsync(
+    public CompletableFuture<ApiResponse<PaymentMethodsResponse>> getPaymentMethodsAsync(
             final String idempotencyKey,
             final PaymentMethodsRequest body) {
         try {
-            return preparePostPaymentMethodsRequest(idempotencyKey, body).executeAsync();
+            return prepareGetPaymentMethodsRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentMethods.
+     * Builds the ApiCall object for getPaymentMethods.
      */
-    private ApiCall<ApiResponse<PaymentMethodsResponse>, ApiException> preparePostPaymentMethodsRequest(
+    private ApiCall<ApiResponse<PaymentMethodsResponse>, ApiException> prepareGetPaymentMethodsRequest(
             final String idempotencyKey,
             final PaymentMethodsRequest body) {
         return new ApiCall.Builder<ApiResponse<PaymentMethodsResponse>, ApiException>()
@@ -239,10 +239,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentResponse> postPayments(
+    public ApiResponse<PaymentResponse> createPayment(
             final String idempotencyKey,
             final PaymentRequest body) throws ApiException, IOException {
-        return preparePostPaymentsRequest(idempotencyKey, body).execute();
+        return prepareCreatePaymentRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -259,20 +259,20 @@ public final class PaymentsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentResponse>> postPaymentsAsync(
+    public CompletableFuture<ApiResponse<PaymentResponse>> createPaymentAsync(
             final String idempotencyKey,
             final PaymentRequest body) {
         try {
-            return preparePostPaymentsRequest(idempotencyKey, body).executeAsync();
+            return prepareCreatePaymentRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPayments.
+     * Builds the ApiCall object for createPayment.
      */
-    private ApiCall<ApiResponse<PaymentResponse>, ApiException> preparePostPaymentsRequest(
+    private ApiCall<ApiResponse<PaymentResponse>, ApiException> prepareCreatePaymentRequest(
             final String idempotencyKey,
             final PaymentRequest body) {
         return new ApiCall.Builder<ApiResponse<PaymentResponse>, ApiException>()
@@ -327,10 +327,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentDetailsResponse> postPaymentsDetails(
+    public ApiResponse<PaymentDetailsResponse> getPaymentDetails(
             final String idempotencyKey,
             final PaymentDetailsRequest body) throws ApiException, IOException {
-        return preparePostPaymentsDetailsRequest(idempotencyKey, body).execute();
+        return prepareGetPaymentDetailsRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -342,20 +342,20 @@ public final class PaymentsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentDetailsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentDetailsResponse>> postPaymentsDetailsAsync(
+    public CompletableFuture<ApiResponse<PaymentDetailsResponse>> getPaymentDetailsAsync(
             final String idempotencyKey,
             final PaymentDetailsRequest body) {
         try {
-            return preparePostPaymentsDetailsRequest(idempotencyKey, body).executeAsync();
+            return prepareGetPaymentDetailsRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsDetails.
+     * Builds the ApiCall object for getPaymentDetails.
      */
-    private ApiCall<ApiResponse<PaymentDetailsResponse>, ApiException> preparePostPaymentsDetailsRequest(
+    private ApiCall<ApiResponse<PaymentDetailsResponse>, ApiException> prepareGetPaymentDetailsRequest(
             final String idempotencyKey,
             final PaymentDetailsRequest body) {
         return new ApiCall.Builder<ApiResponse<PaymentDetailsResponse>, ApiException>()
@@ -417,10 +417,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateCheckoutSessionResponse> postSessions(
+    public ApiResponse<CreateCheckoutSessionResponse> createCheckoutSession(
             final String idempotencyKey,
             final CreateCheckoutSessionRequest body) throws ApiException, IOException {
-        return preparePostSessionsRequest(idempotencyKey, body).execute();
+        return prepareCreateCheckoutSessionRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -439,20 +439,20 @@ public final class PaymentsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateCheckoutSessionResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateCheckoutSessionResponse>> postSessionsAsync(
+    public CompletableFuture<ApiResponse<CreateCheckoutSessionResponse>> createCheckoutSessionAsync(
             final String idempotencyKey,
             final CreateCheckoutSessionRequest body) {
         try {
-            return preparePostSessionsRequest(idempotencyKey, body).executeAsync();
+            return prepareCreateCheckoutSessionRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postSessions.
+     * Builds the ApiCall object for createCheckoutSession.
      */
-    private ApiCall<ApiResponse<CreateCheckoutSessionResponse>, ApiException> preparePostSessionsRequest(
+    private ApiCall<ApiResponse<CreateCheckoutSessionResponse>, ApiException> prepareCreateCheckoutSessionRequest(
             final String idempotencyKey,
             final CreateCheckoutSessionRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateCheckoutSessionResponse>, ApiException>()
@@ -491,10 +491,10 @@ public final class PaymentsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SessionResultResponse> getSessionsSessionId(
+    public ApiResponse<SessionResultResponse> getCheckoutSession(
             final String sessionId,
             final String sessionResult) throws ApiException, IOException {
-        return prepareGetSessionsSessionIdRequest(sessionId, sessionResult).execute();
+        return prepareGetCheckoutSessionRequest(sessionId, sessionResult).execute();
     }
 
     /**
@@ -505,20 +505,20 @@ public final class PaymentsApi extends BaseApi {
      *         Component.
      * @return    Returns the SessionResultResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SessionResultResponse>> getSessionsSessionIdAsync(
+    public CompletableFuture<ApiResponse<SessionResultResponse>> getCheckoutSessionAsync(
             final String sessionId,
             final String sessionResult) {
         try {
-            return prepareGetSessionsSessionIdRequest(sessionId, sessionResult).executeAsync();
+            return prepareGetCheckoutSessionRequest(sessionId, sessionResult).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getSessionsSessionId.
+     * Builds the ApiCall object for getCheckoutSession.
      */
-    private ApiCall<ApiResponse<SessionResultResponse>, ApiException> prepareGetSessionsSessionIdRequest(
+    private ApiCall<ApiResponse<SessionResultResponse>, ApiException> prepareGetCheckoutSessionRequest(
             final String sessionId,
             final String sessionResult) {
         return new ApiCall.Builder<ApiResponse<SessionResultResponse>, ApiException>()

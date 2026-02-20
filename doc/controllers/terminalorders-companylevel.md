@@ -10,19 +10,19 @@ TerminalordersCompanylevelApi terminalordersCompanylevelApi = client.getTerminal
 
 ## Methods
 
-* [Get-Companies-Company Id-Billing Entities](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-billing-entities)
-* [Get-Companies-Company Id-Shipping Locations](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-shipping-locations)
-* [Post-Companies-Company Id-Shipping Locations](../../doc/controllers/terminalorders-companylevel.md#post-companies-company-id-shipping-locations)
-* [Get-Companies-Company Id-Terminal Models](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-terminal-models)
-* [Get-Companies-Company Id-Terminal Orders](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-terminal-orders)
-* [Post-Companies-Company Id-Terminal Orders](../../doc/controllers/terminalorders-companylevel.md#post-companies-company-id-terminal-orders)
-* [Get-Companies-Company Id-Terminal Orders-Order Id](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-terminal-orders-order-id)
-* [Patch-Companies-Company Id-Terminal Orders-Order Id](../../doc/controllers/terminalorders-companylevel.md#patch-companies-company-id-terminal-orders-order-id)
-* [Post-Companies-Company Id-Terminal Orders-Order Id-Cancel](../../doc/controllers/terminalorders-companylevel.md#post-companies-company-id-terminal-orders-order-id-cancel)
-* [Get-Companies-Company Id-Terminal Products](../../doc/controllers/terminalorders-companylevel.md#get-companies-company-id-terminal-products)
+* [List Company Billing Entities](../../doc/controllers/terminalorders-companylevel.md#list-company-billing-entities)
+* [List Company Shipping Locations](../../doc/controllers/terminalorders-companylevel.md#list-company-shipping-locations)
+* [Create Company Shipping Location](../../doc/controllers/terminalorders-companylevel.md#create-company-shipping-location)
+* [List Company Terminal Models](../../doc/controllers/terminalorders-companylevel.md#list-company-terminal-models)
+* [List Company Terminal Orders](../../doc/controllers/terminalorders-companylevel.md#list-company-terminal-orders)
+* [Create Company Terminal Order](../../doc/controllers/terminalorders-companylevel.md#create-company-terminal-order)
+* [Get Company Terminal Order](../../doc/controllers/terminalorders-companylevel.md#get-company-terminal-order)
+* [Update Company Terminal Order](../../doc/controllers/terminalorders-companylevel.md#update-company-terminal-order)
+* [Cancel Company Terminal Order](../../doc/controllers/terminalorders-companylevel.md#cancel-company-terminal-order)
+* [List Company Terminal Products](../../doc/controllers/terminalorders-companylevel.md#list-company-terminal-products)
 
 
-# Get-Companies-Company Id-Billing Entities
+# List Company Billing Entities
 
 Returns the billing entities of the company identified in the path and all merchant accounts belonging to the company.
 A billing entity is a legal entity where we charge orders to. An order for terminal products must contain the ID of a billing entity.
@@ -35,7 +35,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<BillingEntitiesResponse>> getCompaniesCompanyIdBillingEntitiesAsync(
+CompletableFuture<ApiResponse<BillingEntitiesResponse>> listCompanyBillingEntitiesAsync(
     final String companyId,
     final String name)
 ```
@@ -60,7 +60,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdBillingEntitiesAsync(companyId, null).thenAccept(result -> {
+terminalordersCompanylevelApi.listCompanyBillingEntitiesAsync(companyId, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -122,7 +122,7 @@ terminalordersCompanylevelApi.getCompaniesCompanyIdBillingEntitiesAsync(companyI
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Shipping Locations
+# List Company Shipping Locations
 
 Returns the shipping locations for the company identified in the path and all merchant accounts belonging to the company.
 A shipping location includes the address where orders can be delivered, and an ID which you need to specify when ordering terminal products.
@@ -135,7 +135,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<ShippingLocationsResponse>> getCompaniesCompanyIdShippingLocationsAsync(
+CompletableFuture<ApiResponse<ShippingLocationsResponse>> listCompanyShippingLocationsAsync(
     final String companyId,
     final String name,
     final Integer offset,
@@ -164,7 +164,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdShippingLocationsAsync(companyId, null, null, null).thenAccept(result -> {
+terminalordersCompanylevelApi.listCompanyShippingLocationsAsync(companyId, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -235,7 +235,7 @@ terminalordersCompanylevelApi.getCompaniesCompanyIdShippingLocationsAsync(compan
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Shipping Locations
+# Create Company Shipping Location
 
 Creates a shipping location for the company identified in the path. A shipping location defines an address where orders can be delivered.
 
@@ -246,7 +246,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<ShippingLocation>> postCompaniesCompanyIdShippingLocationsAsync(
+CompletableFuture<ApiResponse<ShippingLocation>> createCompanyShippingLocationAsync(
     final String companyId,
     final ShippingLocation body)
 ```
@@ -288,7 +288,7 @@ ShippingLocation body = new ShippingLocation.Builder()
     .name("YOUR_COMPANY Rokin depot")
     .build();
 
-terminalordersCompanylevelApi.postCompaniesCompanyIdShippingLocationsAsync(companyId, body).thenAccept(result -> {
+terminalordersCompanylevelApi.createCompanyShippingLocationAsync(companyId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -339,7 +339,7 @@ terminalordersCompanylevelApi.postCompaniesCompanyIdShippingLocationsAsync(compa
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Terminal Models
+# List Company Terminal Models
 
 Returns a list of payment terminal models that the company identified in the path has access to.
 The response includes the terminal model ID, which can be used as a query parameter when getting a list of terminals or a list of products for ordering.
@@ -352,7 +352,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalModelsResponse>> getCompaniesCompanyIdTerminalModelsAsync(
+CompletableFuture<ApiResponse<TerminalModelsResponse>> listCompanyTerminalModelsAsync(
     final String companyId)
 ```
 
@@ -375,7 +375,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalModelsAsync(companyId).thenAccept(result -> {
+terminalordersCompanylevelApi.listCompanyTerminalModelsAsync(companyId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -565,7 +565,7 @@ terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalModelsAsync(companyId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Terminal Orders
+# List Company Terminal Orders
 
 Returns a lists of terminal products orders for the company identified in the path.
 To filter the list, use one or more of the query parameters.
@@ -578,7 +578,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalOrdersResponse>> getCompaniesCompanyIdTerminalOrdersAsync(
+CompletableFuture<ApiResponse<TerminalOrdersResponse>> listCompanyTerminalOrdersAsync(
     final String companyId,
     final String customerOrderReference,
     final String status,
@@ -609,7 +609,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalOrdersAsync(companyId, null, null, null, null).thenAccept(result -> {
+terminalordersCompanylevelApi.listCompanyTerminalOrdersAsync(companyId, null, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -729,7 +729,7 @@ terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalOrdersAsync(companyId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Terminal Orders
+# Create Company Terminal Order
 
 Creates an order for payment terminal products for the company identified in the path.
 
@@ -742,7 +742,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalOrder>> postCompaniesCompanyIdTerminalOrdersAsync(
+CompletableFuture<ApiResponse<TerminalOrder>> createCompanyTerminalOrderAsync(
     final String companyId,
     final TerminalOrderRequest body)
 ```
@@ -784,7 +784,7 @@ TerminalOrderRequest body = new TerminalOrderRequest.Builder()
     .shippingLocationId("S2-6A6C2E3432747D4F2F2C3455485E3836457D")
     .build();
 
-terminalordersCompanylevelApi.postCompaniesCompanyIdTerminalOrdersAsync(companyId, body).thenAccept(result -> {
+terminalordersCompanylevelApi.createCompanyTerminalOrderAsync(companyId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -864,7 +864,7 @@ terminalordersCompanylevelApi.postCompaniesCompanyIdTerminalOrdersAsync(companyI
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Terminal Orders-Order Id
+# Get Company Terminal Order
 
 Returns the details of the terminal products order identified in the path.
 
@@ -876,7 +876,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalOrder>> getCompaniesCompanyIdTerminalOrdersOrderIdAsync(
+CompletableFuture<ApiResponse<TerminalOrder>> getCompanyTerminalOrderAsync(
     final String companyId,
     final String orderId)
 ```
@@ -902,7 +902,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String orderId = "orderId2";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalOrdersOrderIdAsync(companyId, orderId).thenAccept(result -> {
+terminalordersCompanylevelApi.getCompanyTerminalOrderAsync(companyId, orderId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -982,7 +982,7 @@ terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalOrdersOrderIdAsync(co
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Companies-Company Id-Terminal Orders-Order Id
+# Update Company Terminal Order
 
 Updates the terminal products order identified in the path.
 Updating is only possible while the order has the status **Placed**.
@@ -998,7 +998,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalOrder>> patchCompaniesCompanyIdTerminalOrdersOrderIdAsync(
+CompletableFuture<ApiResponse<TerminalOrder>> updateCompanyTerminalOrderAsync(
     final String companyId,
     final String orderId,
     final TerminalOrderRequest body)
@@ -1045,7 +1045,7 @@ TerminalOrderRequest body = new TerminalOrderRequest.Builder()
     ))
     .build();
 
-terminalordersCompanylevelApi.patchCompaniesCompanyIdTerminalOrdersOrderIdAsync(companyId, orderId, body).thenAccept(result -> {
+terminalordersCompanylevelApi.updateCompanyTerminalOrderAsync(companyId, orderId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1132,7 +1132,7 @@ terminalordersCompanylevelApi.patchCompaniesCompanyIdTerminalOrdersOrderIdAsync(
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Terminal Orders-Order Id-Cancel
+# Cancel Company Terminal Order
 
 Cancels the terminal products order identified in the path.
 Cancelling is only possible while the order has the status **Placed**.
@@ -1145,7 +1145,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalOrder>> postCompaniesCompanyIdTerminalOrdersOrderIdCancelAsync(
+CompletableFuture<ApiResponse<TerminalOrder>> cancelCompanyTerminalOrderAsync(
     final String companyId,
     final String orderId)
 ```
@@ -1171,7 +1171,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String orderId = "orderId2";
 
-terminalordersCompanylevelApi.postCompaniesCompanyIdTerminalOrdersOrderIdCancelAsync(companyId, orderId).thenAccept(result -> {
+terminalordersCompanylevelApi.cancelCompanyTerminalOrderAsync(companyId, orderId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1251,7 +1251,7 @@ terminalordersCompanylevelApi.postCompaniesCompanyIdTerminalOrdersOrderIdCancelA
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Terminal Products
+# List Company Terminal Products
 
 Returns a country-specific list of payment terminal packages and parts that the company identified in the path has access to.
 
@@ -1263,7 +1263,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalProductsResponse>> getCompaniesCompanyIdTerminalProductsAsync(
+CompletableFuture<ApiResponse<TerminalProductsResponse>> listCompanyTerminalProductsAsync(
     final String companyId,
     final String country,
     final String terminalModelId,
@@ -1295,7 +1295,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String country = "country4";
 
-terminalordersCompanylevelApi.getCompaniesCompanyIdTerminalProductsAsync(companyId, country, null, null, null).thenAccept(result -> {
+terminalordersCompanylevelApi.listCompanyTerminalProductsAsync(companyId, country, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

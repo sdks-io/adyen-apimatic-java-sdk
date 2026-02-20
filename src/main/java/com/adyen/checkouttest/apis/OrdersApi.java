@@ -49,10 +49,10 @@ public final class OrdersApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateOrderResponse> postOrders(
+    public ApiResponse<CreateOrderResponse> createOrder(
             final String idempotencyKey,
             final CreateOrderRequest body) throws ApiException, IOException {
-        return preparePostOrdersRequest(idempotencyKey, body).execute();
+        return prepareCreateOrderRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -63,20 +63,20 @@ public final class OrdersApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateOrderResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateOrderResponse>> postOrdersAsync(
+    public CompletableFuture<ApiResponse<CreateOrderResponse>> createOrderAsync(
             final String idempotencyKey,
             final CreateOrderRequest body) {
         try {
-            return preparePostOrdersRequest(idempotencyKey, body).executeAsync();
+            return prepareCreateOrderRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postOrders.
+     * Builds the ApiCall object for createOrder.
      */
-    private ApiCall<ApiResponse<CreateOrderResponse>, ApiException> preparePostOrdersRequest(
+    private ApiCall<ApiResponse<CreateOrderResponse>, ApiException> prepareCreateOrderRequest(
             final String idempotencyKey,
             final CreateOrderRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateOrderResponse>, ApiException>()
@@ -131,10 +131,10 @@ public final class OrdersApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CancelOrderResponse> postOrdersCancel(
+    public ApiResponse<CancelOrderResponse> cancelOrder(
             final String idempotencyKey,
             final CancelOrderRequest body) throws ApiException, IOException {
-        return preparePostOrdersCancelRequest(idempotencyKey, body).execute();
+        return prepareCancelOrderRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -146,20 +146,20 @@ public final class OrdersApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CancelOrderResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CancelOrderResponse>> postOrdersCancelAsync(
+    public CompletableFuture<ApiResponse<CancelOrderResponse>> cancelOrderAsync(
             final String idempotencyKey,
             final CancelOrderRequest body) {
         try {
-            return preparePostOrdersCancelRequest(idempotencyKey, body).executeAsync();
+            return prepareCancelOrderRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postOrdersCancel.
+     * Builds the ApiCall object for cancelOrder.
      */
-    private ApiCall<ApiResponse<CancelOrderResponse>, ApiException> preparePostOrdersCancelRequest(
+    private ApiCall<ApiResponse<CancelOrderResponse>, ApiException> prepareCancelOrderRequest(
             final String idempotencyKey,
             final CancelOrderRequest body) {
         return new ApiCall.Builder<ApiResponse<CancelOrderResponse>, ApiException>()
@@ -214,10 +214,10 @@ public final class OrdersApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<BalanceCheckResponse> postPaymentMethodsBalance(
+    public ApiResponse<BalanceCheckResponse> getPaymentMethodBalance(
             final String idempotencyKey,
             final BalanceCheckRequest body) throws ApiException, IOException {
-        return preparePostPaymentMethodsBalanceRequest(idempotencyKey, body).execute();
+        return prepareGetPaymentMethodBalanceRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -229,20 +229,20 @@ public final class OrdersApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the BalanceCheckResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<BalanceCheckResponse>> postPaymentMethodsBalanceAsync(
+    public CompletableFuture<ApiResponse<BalanceCheckResponse>> getPaymentMethodBalanceAsync(
             final String idempotencyKey,
             final BalanceCheckRequest body) {
         try {
-            return preparePostPaymentMethodsBalanceRequest(idempotencyKey, body).executeAsync();
+            return prepareGetPaymentMethodBalanceRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentMethodsBalance.
+     * Builds the ApiCall object for getPaymentMethodBalance.
      */
-    private ApiCall<ApiResponse<BalanceCheckResponse>, ApiException> preparePostPaymentMethodsBalanceRequest(
+    private ApiCall<ApiResponse<BalanceCheckResponse>, ApiException> prepareGetPaymentMethodBalanceRequest(
             final String idempotencyKey,
             final BalanceCheckRequest body) {
         return new ApiCall.Builder<ApiResponse<BalanceCheckResponse>, ApiException>()

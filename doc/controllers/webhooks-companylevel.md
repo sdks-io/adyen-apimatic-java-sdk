@@ -10,16 +10,16 @@ WebhooksCompanylevelApi webhooksCompanylevelApi = client.getWebhooksCompanylevel
 
 ## Methods
 
-* [Get-Companies-Company Id-Webhooks](../../doc/controllers/webhooks-companylevel.md#get-companies-company-id-webhooks)
-* [Post-Companies-Company Id-Webhooks](../../doc/controllers/webhooks-companylevel.md#post-companies-company-id-webhooks)
-* [Delete-Companies-Company Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-companylevel.md#delete-companies-company-id-webhooks-webhook-id)
-* [Get-Companies-Company Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-companylevel.md#get-companies-company-id-webhooks-webhook-id)
-* [Patch-Companies-Company Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-companylevel.md#patch-companies-company-id-webhooks-webhook-id)
-* [Post-Companies-Company Id-Webhooks-Webhook Id-Generate Hmac](../../doc/controllers/webhooks-companylevel.md#post-companies-company-id-webhooks-webhook-id-generate-hmac)
-* [Post-Companies-Company Id-Webhooks-Webhook Id-Test](../../doc/controllers/webhooks-companylevel.md#post-companies-company-id-webhooks-webhook-id-test)
+* [List Company Webhooks](../../doc/controllers/webhooks-companylevel.md#list-company-webhooks)
+* [Create Company Webhook](../../doc/controllers/webhooks-companylevel.md#create-company-webhook)
+* [Delete Company Webhook](../../doc/controllers/webhooks-companylevel.md#delete-company-webhook)
+* [Get Company Webhook](../../doc/controllers/webhooks-companylevel.md#get-company-webhook)
+* [Update Company Webhook](../../doc/controllers/webhooks-companylevel.md#update-company-webhook)
+* [Generate Company Webhook Hmac](../../doc/controllers/webhooks-companylevel.md#generate-company-webhook-hmac)
+* [Test Company Webhook](../../doc/controllers/webhooks-companylevel.md#test-company-webhook)
 
 
-# Get-Companies-Company Id-Webhooks
+# List Company Webhooks
 
 Lists all webhook configurations for the company account.
 
@@ -29,7 +29,7 @@ To make this request, your API credential must have one of the following [roles]
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<ListWebhooksResponse>> getCompaniesCompanyIdWebhooksAsync(
+CompletableFuture<ApiResponse<ListWebhooksResponse>> listCompanyWebhooksAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize)
@@ -56,7 +56,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-webhooksCompanylevelApi.getCompaniesCompanyIdWebhooksAsync(companyId, null, null).thenAccept(result -> {
+webhooksCompanylevelApi.listCompanyWebhooksAsync(companyId, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -203,7 +203,7 @@ webhooksCompanylevelApi.getCompaniesCompanyIdWebhooksAsync(companyId, null, null
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Webhooks
+# Create Company Webhook
 
 Subscribe to receive webhook notifications about events related to your company account. You can add basic authentication to make sure the data is secure.
 
@@ -212,7 +212,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> postCompaniesCompanyIdWebhooksAsync(
+CompletableFuture<ApiResponse<Webhook>> createCompanyWebhookAsync(
     final String companyId,
     final CreateCompanyWebhookRequest body)
 ```
@@ -254,7 +254,7 @@ CreateCompanyWebhookRequest body = new CreateCompanyWebhookRequest.Builder(
 .username("YOUR_USER")
 .build();
 
-webhooksCompanylevelApi.postCompaniesCompanyIdWebhooksAsync(companyId, body).thenAccept(result -> {
+webhooksCompanylevelApi.createCompanyWebhookAsync(companyId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -388,7 +388,7 @@ webhooksCompanylevelApi.postCompaniesCompanyIdWebhooksAsync(companyId, body).the
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Companies-Company Id-Webhooks-Webhook Id
+# Delete Company Webhook
 
 Remove the configuration for the webhook identified in the path.
 
@@ -397,7 +397,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteCompaniesCompanyIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteCompanyWebhookAsync(
     final String companyId,
     final String webhookId)
 ```
@@ -423,7 +423,7 @@ CompletableFuture<ApiResponse<Void>> deleteCompaniesCompanyIdWebhooksWebhookIdAs
 String companyId = "companyId0";
 String webhookId = "webhookId6";
 
-webhooksCompanylevelApi.deleteCompaniesCompanyIdWebhooksWebhookIdAsync(companyId, webhookId).thenAccept(result -> {
+webhooksCompanylevelApi.deleteCompanyWebhookAsync(companyId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -452,7 +452,7 @@ webhooksCompanylevelApi.deleteCompaniesCompanyIdWebhooksWebhookIdAsync(companyId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Webhooks-Webhook Id
+# Get Company Webhook
 
 Returns the configuration for the webhook identified in the path.
 
@@ -462,7 +462,7 @@ To make this request, your API credential must have one of the following [roles]
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> getCompaniesCompanyIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Webhook>> getCompanyWebhookAsync(
     final String companyId,
     final String webhookId)
 ```
@@ -488,7 +488,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String webhookId = "webhookId6";
 
-webhooksCompanylevelApi.getCompaniesCompanyIdWebhooksWebhookIdAsync(companyId, webhookId).thenAccept(result -> {
+webhooksCompanylevelApi.getCompanyWebhookAsync(companyId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -618,7 +618,7 @@ webhooksCompanylevelApi.getCompaniesCompanyIdWebhooksWebhookIdAsync(companyId, w
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Companies-Company Id-Webhooks-Webhook Id
+# Update Company Webhook
 
 Make changes to the configuration of the webhook identified in the path. The request contains the new values you want to have in the webhook configuration. The response contains the full configuration for the webhook, which includes the new values from the request.
 
@@ -627,7 +627,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> patchCompaniesCompanyIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Webhook>> updateCompanyWebhookAsync(
     final String companyId,
     final String webhookId,
     final UpdateCompanyWebhookRequest body)
@@ -658,7 +658,7 @@ UpdateCompanyWebhookRequest body = new UpdateCompanyWebhookRequest.Builder()
     .active(true)
     .build();
 
-webhooksCompanylevelApi.patchCompaniesCompanyIdWebhooksWebhookIdAsync(companyId, webhookId, body).thenAccept(result -> {
+webhooksCompanylevelApi.updateCompanyWebhookAsync(companyId, webhookId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -788,7 +788,7 @@ webhooksCompanylevelApi.patchCompaniesCompanyIdWebhooksWebhookIdAsync(companyId,
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Webhooks-Webhook Id-Generate Hmac
+# Generate Company Webhook Hmac
 
 Returns an [HMAC key](https://en.wikipedia.org/wiki/HMAC) for the webhook identified in the path. This key allows you to check the integrity and the origin of the notifications you receive.By creating an HMAC key, you start receiving [HMAC-signed notifications](https://docs.adyen.com/development-resources/webhooks/verify-hmac-signatures#enable-hmac-signatures) from Adyen. Find out more about how to [verify HMAC signatures](https://docs.adyen.com/development-resources/webhooks/verify-hmac-signatures).
 
@@ -797,7 +797,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> postCompaniesCompanyIdWebhooksWebhookIdGenerateHmacAsync(
+CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> generateCompanyWebhookHmacAsync(
     final String companyId,
     final String webhookId)
 ```
@@ -823,7 +823,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String webhookId = "webhookId6";
 
-webhooksCompanylevelApi.postCompaniesCompanyIdWebhooksWebhookIdGenerateHmacAsync(companyId, webhookId).thenAccept(result -> {
+webhooksCompanylevelApi.generateCompanyWebhookHmacAsync(companyId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -860,7 +860,7 @@ webhooksCompanylevelApi.postCompaniesCompanyIdWebhooksWebhookIdGenerateHmacAsync
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Webhooks-Webhook Id-Test
+# Test Company Webhook
 
 Sends sample notifications to test if the webhook is set up correctly.
 
@@ -875,7 +875,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<TestWebhookResponse>> postCompaniesCompanyIdWebhooksWebhookIdTestAsync(
+CompletableFuture<ApiResponse<TestWebhookResponse>> testCompanyWebhookAsync(
     final String companyId,
     final String webhookId,
     final TestCompanyWebhookRequest body)
@@ -911,7 +911,7 @@ TestCompanyWebhookRequest body = new TestCompanyWebhookRequest.Builder()
     ))
     .build();
 
-webhooksCompanylevelApi.postCompaniesCompanyIdWebhooksWebhookIdTestAsync(companyId, webhookId, body).thenAccept(result -> {
+webhooksCompanylevelApi.testCompanyWebhookAsync(companyId, webhookId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

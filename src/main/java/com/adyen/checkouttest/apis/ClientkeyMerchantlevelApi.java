@@ -48,11 +48,10 @@ public final class ClientkeyMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<GenerateClientKeyResponse> postMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKey(
+    public ApiResponse<GenerateClientKeyResponse> generateMerchantClientKey(
             final String merchantId,
             final String apiCredentialId) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
-                merchantId, apiCredentialId).execute();
+        return prepareGenerateMerchantClientKeyRequest(merchantId, apiCredentialId).execute();
     }
 
     /**
@@ -67,21 +66,20 @@ public final class ClientkeyMerchantlevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the GenerateClientKeyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(
+    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateMerchantClientKeyAsync(
             final String merchantId,
             final String apiCredentialId) {
         try {
-            return preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
-            merchantId, apiCredentialId).executeAsync();
+            return prepareGenerateMerchantClientKeyRequest(merchantId, apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKey.
+     * Builds the ApiCall object for generateMerchantClientKey.
      */
-    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
+    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> prepareGenerateMerchantClientKeyRequest(
             final String merchantId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<GenerateClientKeyResponse>, ApiException>()

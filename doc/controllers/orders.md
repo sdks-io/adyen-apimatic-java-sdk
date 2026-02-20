@@ -10,17 +10,17 @@ OrdersApi ordersApi = client.getOrdersApi();
 
 ## Methods
 
-* [Post-Orders](../../doc/controllers/orders.md#post-orders)
-* [Post-Orders-Cancel](../../doc/controllers/orders.md#post-orders-cancel)
-* [Post-Payment Methods-Balance](../../doc/controllers/orders.md#post-payment-methods-balance)
+* [Create Order](../../doc/controllers/orders.md#create-order)
+* [Cancel Order](../../doc/controllers/orders.md#cancel-order)
+* [Get Payment Method Balance](../../doc/controllers/orders.md#get-payment-method-balance)
 
 
-# Post-Orders
+# Create Order
 
 Creates an order to be used for partial payments. Make a POST `/orders` call before making a `/payments` call when processing payments with different payment methods.
 
 ```java
-CompletableFuture<ApiResponse<CreateOrderResponse>> postOrdersAsync(
+CompletableFuture<ApiResponse<CreateOrderResponse>> createOrderAsync(
     final String idempotencyKey,
     final CreateOrderRequest body)
 ```
@@ -50,7 +50,7 @@ CreateOrderRequest body = new CreateOrderRequest.Builder(
 )
 .build();
 
-ordersApi.postOrdersAsync(null, body).thenAccept(result -> {
+ordersApi.createOrderAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -99,12 +99,12 @@ ordersApi.postOrdersAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Orders-Cancel
+# Cancel Order
 
 Cancels an order. Cancellation of an order results in an automatic rollback of all payments made in the order, either by canceling or refunding the payment, depending on the type of payment method.
 
 ```java
-CompletableFuture<ApiResponse<CancelOrderResponse>> postOrdersCancelAsync(
+CompletableFuture<ApiResponse<CancelOrderResponse>> cancelOrderAsync(
     final String idempotencyKey,
     final CancelOrderRequest body)
 ```
@@ -133,7 +133,7 @@ CancelOrderRequest body = new CancelOrderRequest.Builder(
 )
 .build();
 
-ordersApi.postOrdersCancelAsync(null, body).thenAccept(result -> {
+ordersApi.cancelOrderAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -171,12 +171,12 @@ ordersApi.postOrdersCancelAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Payment Methods-Balance
+# Get Payment Method Balance
 
 Retrieves the balance remaining on a shopper's gift card. To check a gift card's balance, make a POST `/paymentMethods/balance` call and include the gift card's details inside a `paymentMethod` object.
 
 ```java
-CompletableFuture<ApiResponse<BalanceCheckResponse>> postPaymentMethodsBalanceAsync(
+CompletableFuture<ApiResponse<BalanceCheckResponse>> getPaymentMethodBalanceAsync(
     final String idempotencyKey,
     final BalanceCheckRequest body)
 ```
@@ -210,7 +210,7 @@ BalanceCheckRequest body = new BalanceCheckRequest.Builder(
 )
 .build();
 
-ordersApi.postPaymentMethodsBalanceAsync(null, body).thenAccept(result -> {
+ordersApi.getPaymentMethodBalanceAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

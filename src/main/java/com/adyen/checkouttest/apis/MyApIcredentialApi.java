@@ -46,8 +46,8 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<MeApiCredential> getMe() throws ApiException, IOException {
-        return prepareGetMeRequest().execute();
+    public ApiResponse<MeApiCredential> getMyApiCredential() throws ApiException, IOException {
+        return prepareGetMyApiCredentialRequest().execute();
     }
 
     /**
@@ -56,18 +56,18 @@ public final class MyApIcredentialApi extends BaseApi {
      * the Management API roles.
      * @return    Returns the MeApiCredential wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<MeApiCredential>> getMeAsync() {
+    public CompletableFuture<ApiResponse<MeApiCredential>> getMyApiCredentialAsync() {
         try {
-            return prepareGetMeRequest().executeAsync();
+            return prepareGetMyApiCredentialRequest().executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMe.
+     * Builds the ApiCall object for getMyApiCredential.
      */
-    private ApiCall<ApiResponse<MeApiCredential>, ApiException> prepareGetMeRequest() {
+    private ApiCall<ApiResponse<MeApiCredential>, ApiException> prepareGetMyApiCredentialRequest() {
         return new ApiCall.Builder<ApiResponse<MeApiCredential>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
@@ -113,8 +113,8 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOriginsResponse> getMeAllowedOrigins() throws ApiException, IOException {
-        return prepareGetMeAllowedOriginsRequest().execute();
+    public ApiResponse<AllowedOriginsResponse> listMyAllowedOrigins() throws ApiException, IOException {
+        return prepareListMyAllowedOriginsRequest().execute();
     }
 
     /**
@@ -125,18 +125,18 @@ public final class MyApIcredentialApi extends BaseApi {
      * API roles.
      * @return    Returns the AllowedOriginsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> getMeAllowedOriginsAsync() {
+    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> listMyAllowedOriginsAsync() {
         try {
-            return prepareGetMeAllowedOriginsRequest().executeAsync();
+            return prepareListMyAllowedOriginsRequest().executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMeAllowedOrigins.
+     * Builds the ApiCall object for listMyAllowedOrigins.
      */
-    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareGetMeAllowedOriginsRequest() {
+    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareListMyAllowedOriginsRequest() {
         return new ApiCall.Builder<ApiResponse<AllowedOriginsResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
@@ -183,9 +183,9 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> postMeAllowedOrigins(
+    public ApiResponse<AllowedOrigin> createMyAllowedOrigin(
             final CreateAllowedOriginRequest body) throws ApiException, IOException {
-        return preparePostMeAllowedOriginsRequest(body).execute();
+        return prepareCreateMyAllowedOriginRequest(body).execute();
     }
 
     /**
@@ -197,19 +197,19 @@ public final class MyApIcredentialApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> postMeAllowedOriginsAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> createMyAllowedOriginAsync(
             final CreateAllowedOriginRequest body) {
         try {
-            return preparePostMeAllowedOriginsRequest(body).executeAsync();
+            return prepareCreateMyAllowedOriginRequest(body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMeAllowedOrigins.
+     * Builds the ApiCall object for createMyAllowedOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> preparePostMeAllowedOriginsRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareCreateMyAllowedOriginRequest(
             final CreateAllowedOriginRequest body) {
         return new ApiCall.Builder<ApiResponse<AllowedOrigin>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -261,9 +261,9 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteMeAllowedOriginsOriginId(
+    public ApiResponse<Void> deleteMyAllowedOrigin(
             final String originId) throws ApiException, IOException {
-        return prepareDeleteMeAllowedOriginsOriginIdRequest(originId).execute();
+        return prepareDeleteMyAllowedOriginRequest(originId).execute();
     }
 
     /**
@@ -275,19 +275,19 @@ public final class MyApIcredentialApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteMeAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteMyAllowedOriginAsync(
             final String originId) {
         try {
-            return prepareDeleteMeAllowedOriginsOriginIdRequest(originId).executeAsync();
+            return prepareDeleteMyAllowedOriginRequest(originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMeAllowedOriginsOriginId.
+     * Builds the ApiCall object for deleteMyAllowedOrigin.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMeAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMyAllowedOriginRequest(
             final String originId) {
         return new ApiCall.Builder<ApiResponse<Void>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -334,9 +334,9 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> getMeAllowedOriginsOriginId(
+    public ApiResponse<AllowedOrigin> getMyAllowedOrigin(
             final String originId) throws ApiException, IOException {
-        return prepareGetMeAllowedOriginsOriginIdRequest(originId).execute();
+        return prepareGetMyAllowedOriginRequest(originId).execute();
     }
 
     /**
@@ -348,19 +348,19 @@ public final class MyApIcredentialApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> getMeAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> getMyAllowedOriginAsync(
             final String originId) {
         try {
-            return prepareGetMeAllowedOriginsOriginIdRequest(originId).executeAsync();
+            return prepareGetMyAllowedOriginRequest(originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMeAllowedOriginsOriginId.
+     * Builds the ApiCall object for getMyAllowedOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetMeAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetMyAllowedOriginRequest(
             final String originId) {
         return new ApiCall.Builder<ApiResponse<AllowedOrigin>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -411,8 +411,8 @@ public final class MyApIcredentialApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<GenerateClientKeyResponse> postMeGenerateClientKey() throws ApiException, IOException {
-        return preparePostMeGenerateClientKeyRequest().execute();
+    public ApiResponse<GenerateClientKeyResponse> generateMyClientKey() throws ApiException, IOException {
+        return prepareGenerateMyClientKeyRequest().execute();
     }
 
     /**
@@ -425,18 +425,18 @@ public final class MyApIcredentialApi extends BaseApi {
      * Management API—API credentials read and write.
      * @return    Returns the GenerateClientKeyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postMeGenerateClientKeyAsync() {
+    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateMyClientKeyAsync() {
         try {
-            return preparePostMeGenerateClientKeyRequest().executeAsync();
+            return prepareGenerateMyClientKeyRequest().executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMeGenerateClientKey.
+     * Builds the ApiCall object for generateMyClientKey.
      */
-    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> preparePostMeGenerateClientKeyRequest() {
+    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> prepareGenerateMyClientKeyRequest() {
         return new ApiCall.Builder<ApiResponse<GenerateClientKeyResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder

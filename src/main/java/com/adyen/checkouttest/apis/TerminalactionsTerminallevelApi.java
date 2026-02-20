@@ -55,9 +55,9 @@ public final class TerminalactionsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ScheduleTerminalActionsResponse> postTerminalsScheduleActions(
+    public ApiResponse<ScheduleTerminalActionsResponse> scheduleTerminalActions(
             final ScheduleTerminalActionsRequest body) throws ApiException, IOException {
-        return preparePostTerminalsScheduleActionsRequest(body).execute();
+        return prepareScheduleTerminalActionsRequest(body).execute();
     }
 
     /**
@@ -78,19 +78,19 @@ public final class TerminalactionsTerminallevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ScheduleTerminalActionsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ScheduleTerminalActionsResponse>> postTerminalsScheduleActionsAsync(
+    public CompletableFuture<ApiResponse<ScheduleTerminalActionsResponse>> scheduleTerminalActionsAsync(
             final ScheduleTerminalActionsRequest body) {
         try {
-            return preparePostTerminalsScheduleActionsRequest(body).executeAsync();
+            return prepareScheduleTerminalActionsRequest(body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postTerminalsScheduleActions.
+     * Builds the ApiCall object for scheduleTerminalActions.
      */
-    private ApiCall<ApiResponse<ScheduleTerminalActionsResponse>, ApiException> preparePostTerminalsScheduleActionsRequest(
+    private ApiCall<ApiResponse<ScheduleTerminalActionsResponse>, ApiException> prepareScheduleTerminalActionsRequest(
             final ScheduleTerminalActionsRequest body) {
         return new ApiCall.Builder<ApiResponse<ScheduleTerminalActionsResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())

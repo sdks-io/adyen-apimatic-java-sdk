@@ -10,13 +10,13 @@ AllowedoriginsCompanylevelApi allowedoriginsCompanylevelApi = client.getAllowedo
 
 ## Methods
 
-* [Get-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins](../../doc/controllers/allowedorigins-companylevel.md#get-companies-company-id-api-credentials-api-credential-id-allowed-origins)
-* [Post-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins](../../doc/controllers/allowedorigins-companylevel.md#post-companies-company-id-api-credentials-api-credential-id-allowed-origins)
-* [Delete-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id](../../doc/controllers/allowedorigins-companylevel.md#delete-companies-company-id-api-credentials-api-credential-id-allowed-origins-origin-id)
-* [Get-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id](../../doc/controllers/allowedorigins-companylevel.md#get-companies-company-id-api-credentials-api-credential-id-allowed-origins-origin-id)
+* [List Company Api Credential Origins](../../doc/controllers/allowedorigins-companylevel.md#list-company-api-credential-origins)
+* [Create Company Api Credential Origin](../../doc/controllers/allowedorigins-companylevel.md#create-company-api-credential-origin)
+* [Delete Company Api Credential Origin](../../doc/controllers/allowedorigins-companylevel.md#delete-company-api-credential-origin)
+* [Get Company Api Credential Origin](../../doc/controllers/allowedorigins-companylevel.md#get-company-api-credential-origin)
 
 
-# Get-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins
+# List Company Api Credential Origins
 
 Returns the list of [allowed origins](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) for the API credential identified in the path.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOriginsResponse>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+CompletableFuture<ApiResponse<AllowedOriginsResponse>> listCompanyApiCredentialOriginsAsync(
     final String companyId,
     final String apiCredentialId)
 ```
@@ -51,7 +51,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 
-allowedoriginsCompanylevelApi.getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(companyId, apiCredentialId).thenAccept(result -> {
+allowedoriginsCompanylevelApi.listCompanyApiCredentialOriginsAsync(companyId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -107,7 +107,7 @@ allowedoriginsCompanylevelApi.getCompaniesCompanyIdApiCredentialsApiCredentialId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins
+# Create Company Api Credential Origin
 
 Adds a new [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) to the API credential's list of allowed origins.
 
@@ -116,7 +116,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> postCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> createCompanyApiCredentialOriginAsync(
     final String companyId,
     final String apiCredentialId,
     final AllowedOrigin body)
@@ -148,7 +148,7 @@ AllowedOrigin body = new AllowedOrigin.Builder(
 )
 .build();
 
-allowedoriginsCompanylevelApi.postCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(companyId, apiCredentialId, body).thenAccept(result -> {
+allowedoriginsCompanylevelApi.createCompanyApiCredentialOriginAsync(companyId, apiCredentialId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -191,7 +191,7 @@ allowedoriginsCompanylevelApi.postCompaniesCompanyIdApiCredentialsApiCredentialI
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id
+# Delete Company Api Credential Origin
 
 Removes the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) identified in the path. As soon as an allowed origin is removed, we no longer accept client-side requests from that domain.
 
@@ -200,7 +200,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteCompanyApiCredentialOriginAsync(
     final String companyId,
     final String apiCredentialId,
     final String originId)
@@ -229,7 +229,7 @@ String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 String originId = "originId6";
 
-allowedoriginsCompanylevelApi.deleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(companyId, apiCredentialId, originId).thenAccept(result -> {
+allowedoriginsCompanylevelApi.deleteCompanyApiCredentialOriginAsync(companyId, apiCredentialId, originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -258,7 +258,7 @@ allowedoriginsCompanylevelApi.deleteCompaniesCompanyIdApiCredentialsApiCredentia
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id
+# Get Company Api Credential Origin
 
 Returns the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) identified in the path.
 
@@ -267,7 +267,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> getCompanyApiCredentialOriginAsync(
     final String companyId,
     final String apiCredentialId,
     final String originId)
@@ -296,7 +296,7 @@ String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 String originId = "originId6";
 
-allowedoriginsCompanylevelApi.getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(companyId, apiCredentialId, originId).thenAccept(result -> {
+allowedoriginsCompanylevelApi.getCompanyApiCredentialOriginAsync(companyId, apiCredentialId, originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

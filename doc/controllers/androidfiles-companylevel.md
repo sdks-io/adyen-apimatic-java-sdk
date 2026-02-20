@@ -10,15 +10,15 @@ AndroidfilesCompanylevelApi androidfilesCompanylevelApi = client.getAndroidfiles
 
 ## Methods
 
-* [Get-Companies-Company Id-Android Apps](../../doc/controllers/androidfiles-companylevel.md#get-companies-company-id-android-apps)
-* [Post-Companies-Company Id-Android Apps](../../doc/controllers/androidfiles-companylevel.md#post-companies-company-id-android-apps)
-* [Get-Companies-Company Id-Android Apps-Id](../../doc/controllers/androidfiles-companylevel.md#get-companies-company-id-android-apps-id)
-* [Patch-Companies-Company Id-Android Apps-Id](../../doc/controllers/androidfiles-companylevel.md#patch-companies-company-id-android-apps-id)
-* [Get-Companies-Company Id-Android Certificates](../../doc/controllers/androidfiles-companylevel.md#get-companies-company-id-android-certificates)
-* [Post-Companies-Company Id-Android Certificates](../../doc/controllers/androidfiles-companylevel.md#post-companies-company-id-android-certificates)
+* [List Android Apps](../../doc/controllers/androidfiles-companylevel.md#list-android-apps)
+* [Create Android App](../../doc/controllers/androidfiles-companylevel.md#create-android-app)
+* [Get Android App](../../doc/controllers/androidfiles-companylevel.md#get-android-app)
+* [Update Android App](../../doc/controllers/androidfiles-companylevel.md#update-android-app)
+* [List Android Certificates](../../doc/controllers/androidfiles-companylevel.md#list-android-certificates)
+* [Upload Android Certificate](../../doc/controllers/androidfiles-companylevel.md#upload-android-certificate)
 
 
-# Get-Companies-Company Id-Android Apps
+# List Android Apps
 
 Returns a list of the Android apps that are available for the company identified in the path.
 These apps have been uploaded to Adyen and can be installed or uninstalled on Android payment terminals through [terminal actions](https://docs.adyen.com/point-of-sale/automating-terminal-management/terminal-actions-api).
@@ -33,7 +33,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<AndroidAppsResponse>> getCompaniesCompanyIdAndroidAppsAsync(
+CompletableFuture<ApiResponse<AndroidAppsResponse>> listAndroidAppsAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize,
@@ -64,7 +64,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidAppsAsync(companyId, null, null, null, null).thenAccept(result -> {
+androidfilesCompanylevelApi.listAndroidAppsAsync(companyId, null, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -120,7 +120,7 @@ androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidAppsAsync(companyId, nul
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Android Apps
+# Create Android App
 
 Uploads an Android APK file to Adyen.
 The maximum APK file size is 200 MB.
@@ -133,7 +133,7 @@ In the live environment, requests to this endpoint are subject to [rate limits](
 > By choosing to upload, install, or run any third-party applications on an Adyen payment terminal, you accept full responsibility and liability for any consequences of uploading, installing, or running any such applications.
 
 ```java
-CompletableFuture<ApiResponse<UploadAndroidAppResponse>> postCompaniesCompanyIdAndroidAppsAsync(
+CompletableFuture<ApiResponse<UploadAndroidAppResponse>> createAndroidAppAsync(
     final String companyId)
 ```
 
@@ -156,7 +156,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-androidfilesCompanylevelApi.postCompaniesCompanyIdAndroidAppsAsync(companyId).thenAccept(result -> {
+androidfilesCompanylevelApi.createAndroidAppAsync(companyId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -185,7 +185,7 @@ androidfilesCompanylevelApi.postCompaniesCompanyIdAndroidAppsAsync(companyId).th
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Android Apps-Id
+# Get Android App
 
 Returns the details of the Android app identified in the path.
 These apps have been uploaded to Adyen and can be installed or uninstalled on Android payment terminals through [terminal actions](https://docs.adyen.com/point-of-sale/automating-terminal-management/terminal-actions-api).
@@ -198,7 +198,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<AndroidApp>> getCompaniesCompanyIdAndroidAppsIdAsync(
+CompletableFuture<ApiResponse<AndroidApp>> getAndroidAppAsync(
     final String companyId,
     final String id)
 ```
@@ -224,7 +224,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String id = "id0";
 
-androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidAppsIdAsync(companyId, id).thenAccept(result -> {
+androidfilesCompanylevelApi.getAndroidAppAsync(companyId, id).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -253,7 +253,7 @@ androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidAppsIdAsync(companyId, i
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Companies-Company Id-Android Apps-Id
+# Update Android App
 
 Reuploads the Android app identified in the path.
 To make this request, your API credential must have this [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):
@@ -265,7 +265,7 @@ In the live environment, requests to this endpoint are subject to [rate limits](
 > By choosing to upload, install, or run any third-party applications on an Adyen payment terminal, you accept full responsibility and liability for any consequences of uploading, installing, or running any such applications.
 
 ```java
-CompletableFuture<ApiResponse<ReprocessAndroidAppResponse>> patchCompaniesCompanyIdAndroidAppsIdAsync(
+CompletableFuture<ApiResponse<ReprocessAndroidAppResponse>> updateAndroidAppAsync(
     final String companyId,
     final String id)
 ```
@@ -291,7 +291,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String id = "id0";
 
-androidfilesCompanylevelApi.patchCompaniesCompanyIdAndroidAppsIdAsync(companyId, id).thenAccept(result -> {
+androidfilesCompanylevelApi.updateAndroidAppAsync(companyId, id).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -320,7 +320,7 @@ androidfilesCompanylevelApi.patchCompaniesCompanyIdAndroidAppsIdAsync(companyId,
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Android Certificates
+# List Android Certificates
 
 Returns a list of the Android certificates that are available for the company identified in the path.
 Typically, these certificates enable running apps on Android payment terminals. The certificates in the list have been uploaded to Adyen and can be installed or uninstalled on Android terminals through [terminal actions](https://docs.adyen.com/point-of-sale/automating-terminal-management/terminal-actions-api).
@@ -335,7 +335,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<AndroidCertificatesResponse>> getCompaniesCompanyIdAndroidCertificatesAsync(
+CompletableFuture<ApiResponse<AndroidCertificatesResponse>> listAndroidCertificatesAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize,
@@ -364,7 +364,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidCertificatesAsync(companyId, null, null, null).thenAccept(result -> {
+androidfilesCompanylevelApi.listAndroidCertificatesAsync(companyId, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -420,14 +420,14 @@ androidfilesCompanylevelApi.getCompaniesCompanyIdAndroidCertificatesAsync(compan
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Android Certificates
+# Upload Android Certificate
 
 Uploads an Android Certificate file to Adyen.
 
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<UploadAndroidCertificateResponse>> postCompaniesCompanyIdAndroidCertificatesAsync(
+CompletableFuture<ApiResponse<UploadAndroidCertificateResponse>> uploadAndroidCertificateAsync(
     final String companyId)
 ```
 
@@ -450,7 +450,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-androidfilesCompanylevelApi.postCompaniesCompanyIdAndroidCertificatesAsync(companyId).thenAccept(result -> {
+androidfilesCompanylevelApi.uploadAndroidCertificateAsync(companyId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

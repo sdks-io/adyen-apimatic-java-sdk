@@ -10,13 +10,13 @@ ApIcredentialsCompanylevelApi apIcredentialsCompanylevelApi = client.getApIcrede
 
 ## Methods
 
-* [Get-Companies-Company Id-Api Credentials](../../doc/controllers/ap-icredentials-companylevel.md#get-companies-company-id-api-credentials)
-* [Post-Companies-Company Id-Api Credentials](../../doc/controllers/ap-icredentials-companylevel.md#post-companies-company-id-api-credentials)
-* [Get-Companies-Company Id-Api Credentials-Api Credential Id](../../doc/controllers/ap-icredentials-companylevel.md#get-companies-company-id-api-credentials-api-credential-id)
-* [Patch-Companies-Company Id-Api Credentials-Api Credential Id](../../doc/controllers/ap-icredentials-companylevel.md#patch-companies-company-id-api-credentials-api-credential-id)
+* [List Company Api Credentials](../../doc/controllers/ap-icredentials-companylevel.md#list-company-api-credentials)
+* [Create Company Api Credential](../../doc/controllers/ap-icredentials-companylevel.md#create-company-api-credential)
+* [Get Company Api Credential](../../doc/controllers/ap-icredentials-companylevel.md#get-company-api-credential)
+* [Update Company Api Credential](../../doc/controllers/ap-icredentials-companylevel.md#update-company-api-credential)
 
 
-# Get-Companies-Company Id-Api Credentials
+# List Company Api Credentials
 
 Returns the list of [API credentials](https://docs.adyen.com/development-resources/api-credentials) for the company account. The list is grouped into pages as defined by the query parameters.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<ListCompanyApiCredentialsResponse>> getCompaniesCompanyIdApiCredentialsAsync(
+CompletableFuture<ApiResponse<ListCompanyApiCredentialsResponse>> listCompanyApiCredentialsAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize)
@@ -52,7 +52,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-apIcredentialsCompanylevelApi.getCompaniesCompanyIdApiCredentialsAsync(companyId, null, null).thenAccept(result -> {
+apIcredentialsCompanylevelApi.listCompanyApiCredentialsAsync(companyId, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -429,7 +429,7 @@ apIcredentialsCompanylevelApi.getCompaniesCompanyIdApiCredentialsAsync(companyId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Api Credentials
+# Create Company Api Credential
 
 Creates an [API credential](https://docs.adyen.com/development-resources/api-credentials) for the company account identified in the path. In the request, you can specify which merchant accounts the new API credential will have access to, as well as its roles and allowed origins.
 
@@ -448,7 +448,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<CreateCompanyApiCredentialResponse>> postCompaniesCompanyIdApiCredentialsAsync(
+CompletableFuture<ApiResponse<CreateCompanyApiCredentialResponse>> createCompanyApiCredentialAsync(
     final String companyId,
     final CreateCompanyApiCredentialRequest body)
 ```
@@ -486,7 +486,7 @@ CreateCompanyApiCredentialRequest body = new CreateCompanyApiCredentialRequest.B
     ))
     .build();
 
-apIcredentialsCompanylevelApi.postCompaniesCompanyIdApiCredentialsAsync(companyId, body).thenAccept(result -> {
+apIcredentialsCompanylevelApi.createCompanyApiCredentialAsync(companyId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -565,7 +565,7 @@ apIcredentialsCompanylevelApi.postCompaniesCompanyIdApiCredentialsAsync(companyI
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Api Credentials-Api Credential Id
+# Get Company Api Credential
 
 Returns the [API credential](https://docs.adyen.com/development-resources/api-credentials) identified in the path.
 
@@ -574,7 +574,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<CompanyApiCredential>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(
+CompletableFuture<ApiResponse<CompanyApiCredential>> getCompanyApiCredentialAsync(
     final String companyId,
     final String apiCredentialId)
 ```
@@ -600,7 +600,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 
-apIcredentialsCompanylevelApi.getCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(companyId, apiCredentialId).thenAccept(result -> {
+apIcredentialsCompanylevelApi.getCompanyApiCredentialAsync(companyId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -684,7 +684,7 @@ apIcredentialsCompanylevelApi.getCompaniesCompanyIdApiCredentialsApiCredentialId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Companies-Company Id-Api Credentials-Api Credential Id
+# Update Company Api Credential
 
 Changes the API credential's roles, merchant account access, or allowed origins. The request has the new values for the fields you want to change. The response contains the full updated API credential, including the new values from the request.
 
@@ -693,7 +693,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<CompanyApiCredential>> patchCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(
+CompletableFuture<ApiResponse<CompanyApiCredential>> updateCompanyApiCredentialAsync(
     final String companyId,
     final String apiCredentialId,
     final UpdateCompanyApiCredentialRequest body)
@@ -724,7 +724,7 @@ UpdateCompanyApiCredentialRequest body = new UpdateCompanyApiCredentialRequest.B
     .active(true)
     .build();
 
-apIcredentialsCompanylevelApi.patchCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(companyId, apiCredentialId, body).thenAccept(result -> {
+apIcredentialsCompanylevelApi.updateCompanyApiCredentialAsync(companyId, apiCredentialId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

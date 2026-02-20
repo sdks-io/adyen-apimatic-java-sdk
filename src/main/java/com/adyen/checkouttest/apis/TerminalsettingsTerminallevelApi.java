@@ -48,9 +48,9 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> getTerminalsTerminalIdTerminalLogos(
+    public ApiResponse<Logo> getTerminalLogo(
             final String terminalId) throws ApiException, IOException {
-        return prepareGetTerminalsTerminalIdTerminalLogosRequest(terminalId).execute();
+        return prepareGetTerminalLogoRequest(terminalId).execute();
     }
 
     /**
@@ -64,19 +64,19 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @param  terminalId  Required parameter: The unique identifier of the payment terminal.
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> getTerminalsTerminalIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> getTerminalLogoAsync(
             final String terminalId) {
         try {
-            return prepareGetTerminalsTerminalIdTerminalLogosRequest(terminalId).executeAsync();
+            return prepareGetTerminalLogoRequest(terminalId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getTerminalsTerminalIdTerminalLogos.
+     * Builds the ApiCall object for getTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetTerminalsTerminalIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetTerminalLogoRequest(
             final String terminalId) {
         return new ApiCall.Builder<ApiResponse<Logo>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -130,10 +130,10 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> patchTerminalsTerminalIdTerminalLogos(
+    public ApiResponse<Logo> updateTerminalLogo(
             final String terminalId,
             final Logo body) throws ApiException, IOException {
-        return preparePatchTerminalsTerminalIdTerminalLogosRequest(terminalId, body).execute();
+        return prepareUpdateTerminalLogoRequest(terminalId, body).execute();
     }
 
     /**
@@ -149,20 +149,20 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> patchTerminalsTerminalIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> updateTerminalLogoAsync(
             final String terminalId,
             final Logo body) {
         try {
-            return preparePatchTerminalsTerminalIdTerminalLogosRequest(terminalId, body).executeAsync();
+            return prepareUpdateTerminalLogoRequest(terminalId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchTerminalsTerminalIdTerminalLogos.
+     * Builds the ApiCall object for updateTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> preparePatchTerminalsTerminalIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareUpdateTerminalLogoRequest(
             final String terminalId,
             final Logo body) {
         return new ApiCall.Builder<ApiResponse<Logo>, ApiException>()
@@ -221,9 +221,9 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> getTerminalsTerminalIdTerminalSettings(
+    public ApiResponse<TerminalSettings> getTerminalSettings(
             final String terminalId) throws ApiException, IOException {
-        return prepareGetTerminalsTerminalIdTerminalSettingsRequest(terminalId).execute();
+        return prepareGetTerminalSettingsRequest(terminalId).execute();
     }
 
     /**
@@ -239,19 +239,19 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @param  terminalId  Required parameter: The unique identifier of the payment terminal.
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> getTerminalsTerminalIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> getTerminalSettingsAsync(
             final String terminalId) {
         try {
-            return prepareGetTerminalsTerminalIdTerminalSettingsRequest(terminalId).executeAsync();
+            return prepareGetTerminalSettingsRequest(terminalId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getTerminalsTerminalIdTerminalSettings.
+     * Builds the ApiCall object for getTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetTerminalsTerminalIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetTerminalSettingsRequest(
             final String terminalId) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -309,10 +309,10 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> patchTerminalsTerminalIdTerminalSettings(
+    public ApiResponse<TerminalSettings> updateTerminalSettings(
             final String terminalId,
             final TerminalSettings body) throws ApiException, IOException {
-        return preparePatchTerminalsTerminalIdTerminalSettingsRequest(terminalId, body).execute();
+        return prepareUpdateTerminalSettingsRequest(terminalId, body).execute();
     }
 
     /**
@@ -332,20 +332,20 @@ public final class TerminalsettingsTerminallevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> patchTerminalsTerminalIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> updateTerminalSettingsAsync(
             final String terminalId,
             final TerminalSettings body) {
         try {
-            return preparePatchTerminalsTerminalIdTerminalSettingsRequest(terminalId, body).executeAsync();
+            return prepareUpdateTerminalSettingsRequest(terminalId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchTerminalsTerminalIdTerminalSettings.
+     * Builds the ApiCall object for updateTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> preparePatchTerminalsTerminalIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareUpdateTerminalSettingsRequest(
             final String terminalId,
             final TerminalSettings body) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()

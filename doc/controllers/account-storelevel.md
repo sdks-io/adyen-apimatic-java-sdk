@@ -10,17 +10,17 @@ AccountStorelevelApi accountStorelevelApi = client.getAccountStorelevelApi();
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Stores](../../doc/controllers/account-storelevel.md#get-merchants-merchant-id-stores)
-* [Post-Merchants-Merchant Id-Stores](../../doc/controllers/account-storelevel.md#post-merchants-merchant-id-stores)
-* [Get-Merchants-Merchant Id-Stores-Store Id](../../doc/controllers/account-storelevel.md#get-merchants-merchant-id-stores-store-id)
-* [Patch-Merchants-Merchant Id-Stores-Store Id](../../doc/controllers/account-storelevel.md#patch-merchants-merchant-id-stores-store-id)
-* [Get-Stores](../../doc/controllers/account-storelevel.md#get-stores)
-* [Post-Stores](../../doc/controllers/account-storelevel.md#post-stores)
-* [Get-Stores-Store Id](../../doc/controllers/account-storelevel.md#get-stores-store-id)
-* [Patch-Stores-Store Id](../../doc/controllers/account-storelevel.md#patch-stores-store-id)
+* [List Merchant Stores](../../doc/controllers/account-storelevel.md#list-merchant-stores)
+* [Create Merchant Store](../../doc/controllers/account-storelevel.md#create-merchant-store)
+* [Get Merchant Store](../../doc/controllers/account-storelevel.md#get-merchant-store)
+* [Update Merchant Store](../../doc/controllers/account-storelevel.md#update-merchant-store)
+* [List Stores](../../doc/controllers/account-storelevel.md#list-stores)
+* [Create Store](../../doc/controllers/account-storelevel.md#create-store)
+* [Get Store](../../doc/controllers/account-storelevel.md#get-store)
+* [Update Store](../../doc/controllers/account-storelevel.md#update-store)
 
 
-# Get-Merchants-Merchant Id-Stores
+# List Merchant Stores
 
 Returns a list of stores for the merchant account identified in the path. The list is grouped into pages as defined by the query parameters.
 
@@ -32,7 +32,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<ListStoresResponse>> getMerchantsMerchantIdStoresAsync(
+CompletableFuture<ApiResponse<ListStoresResponse>> listMerchantStoresAsync(
     final String merchantId,
     final Integer pageNumber,
     final Integer pageSize,
@@ -61,7 +61,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-accountStorelevelApi.getMerchantsMerchantIdStoresAsync(merchantId, null, null, null).thenAccept(result -> {
+accountStorelevelApi.listMerchantStoresAsync(merchantId, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -158,7 +158,7 @@ accountStorelevelApi.getMerchantsMerchantIdStoresAsync(merchantId, null, null, n
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Stores
+# Create Merchant Store
 
 Creates a store for the merchant account identified in the path.
 
@@ -169,7 +169,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> postMerchantsMerchantIdStoresAsync(
+CompletableFuture<ApiResponse<Store>> createMerchantStoreAsync(
     final String merchantId,
     final StoreCreationRequest body)
 ```
@@ -211,7 +211,7 @@ StoreCreationRequest body = new StoreCreationRequest.Builder(
 .reference("Spring_store_2")
 .build();
 
-accountStorelevelApi.postMerchantsMerchantIdStoresAsync(merchantId, body).thenAccept(result -> {
+accountStorelevelApi.createMerchantStoreAsync(merchantId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -268,7 +268,7 @@ accountStorelevelApi.postMerchantsMerchantIdStoresAsync(merchantId, body).thenAc
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Stores-Store Id
+# Get Merchant Store
 
 Returns the details of the store identified in the path.
 
@@ -280,7 +280,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> getMerchantsMerchantIdStoresStoreIdAsync(
+CompletableFuture<ApiResponse<Store>> getMerchantStoreAsync(
     final String merchantId,
     final String storeId)
 ```
@@ -306,7 +306,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String storeId = "storeId6";
 
-accountStorelevelApi.getMerchantsMerchantIdStoresStoreIdAsync(merchantId, storeId).thenAccept(result -> {
+accountStorelevelApi.getMerchantStoreAsync(merchantId, storeId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -361,7 +361,7 @@ accountStorelevelApi.getMerchantsMerchantIdStoresStoreIdAsync(merchantId, storeI
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Stores-Store Id
+# Update Merchant Store
 
 Updates the store identified in the path. You can only update some store parameters.
 
@@ -372,7 +372,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> patchMerchantsMerchantIdStoresStoreIdAsync(
+CompletableFuture<ApiResponse<Store>> updateMerchantStoreAsync(
     final String merchantId,
     final String storeId,
     final UpdateStoreRequest body)
@@ -408,7 +408,7 @@ UpdateStoreRequest body = new UpdateStoreRequest.Builder()
         .build())
     .build();
 
-accountStorelevelApi.patchMerchantsMerchantIdStoresStoreIdAsync(merchantId, storeId, body).thenAccept(result -> {
+accountStorelevelApi.updateMerchantStoreAsync(merchantId, storeId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -465,7 +465,7 @@ accountStorelevelApi.patchMerchantsMerchantIdStoresStoreIdAsync(merchantId, stor
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Stores
+# List Stores
 
 Returns a list of stores. The list is grouped into pages as defined by the query parameters.
 
@@ -477,7 +477,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<ListStoresResponse>> getStoresAsync(
+CompletableFuture<ApiResponse<ListStoresResponse>> listStoresAsync(
     final Integer pageNumber,
     final Integer pageSize,
     final String reference,
@@ -504,7 +504,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-accountStorelevelApi.getStoresAsync(null, null, null, null).thenAccept(result -> {
+accountStorelevelApi.listStoresAsync(null, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -601,7 +601,7 @@ accountStorelevelApi.getStoresAsync(null, null, null, null).thenAccept(result ->
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Stores
+# Create Store
 
 Creates a store for the merchant account specified in the request.
 
@@ -612,7 +612,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> postStoresAsync(
+CompletableFuture<ApiResponse<Store>> createStoreAsync(
     final StoreCreationWithMerchantCodeRequest body)
 ```
 
@@ -652,7 +652,7 @@ StoreCreationWithMerchantCodeRequest body = new StoreCreationWithMerchantCodeReq
 .reference("Spring_store_2")
 .build();
 
-accountStorelevelApi.postStoresAsync(body).thenAccept(result -> {
+accountStorelevelApi.createStoreAsync(body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -709,7 +709,7 @@ accountStorelevelApi.postStoresAsync(body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Stores-Store Id
+# Get Store
 
 Returns the details of the store identified in the path.
 
@@ -721,7 +721,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> getStoresStoreIdAsync(
+CompletableFuture<ApiResponse<Store>> getStoreAsync(
     final String storeId)
 ```
 
@@ -744,7 +744,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String storeId = "storeId6";
 
-accountStorelevelApi.getStoresStoreIdAsync(storeId).thenAccept(result -> {
+accountStorelevelApi.getStoreAsync(storeId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -800,7 +800,7 @@ accountStorelevelApi.getStoresStoreIdAsync(storeId).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Stores-Store Id
+# Update Store
 
 Updates the store identified in the path.
 You can only update some store parameters.
@@ -812,7 +812,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Store>> patchStoresStoreIdAsync(
+CompletableFuture<ApiResponse<Store>> updateStoreAsync(
     final String storeId,
     final UpdateStoreRequest body)
 ```
@@ -845,7 +845,7 @@ UpdateStoreRequest body = new UpdateStoreRequest.Builder()
         .build())
     .build();
 
-accountStorelevelApi.patchStoresStoreIdAsync(storeId, body).thenAccept(result -> {
+accountStorelevelApi.updateStoreAsync(storeId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

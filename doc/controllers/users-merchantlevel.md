@@ -10,13 +10,13 @@ UsersMerchantlevelApi usersMerchantlevelApi = client.getUsersMerchantlevelApi();
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Users](../../doc/controllers/users-merchantlevel.md#get-merchants-merchant-id-users)
-* [Post-Merchants-Merchant Id-Users](../../doc/controllers/users-merchantlevel.md#post-merchants-merchant-id-users)
-* [Get-Merchants-Merchant Id-Users-User Id](../../doc/controllers/users-merchantlevel.md#get-merchants-merchant-id-users-user-id)
-* [Patch-Merchants-Merchant Id-Users-User Id](../../doc/controllers/users-merchantlevel.md#patch-merchants-merchant-id-users-user-id)
+* [List Merchant Users](../../doc/controllers/users-merchantlevel.md#list-merchant-users)
+* [Create Merchant User](../../doc/controllers/users-merchantlevel.md#create-merchant-user)
+* [Get Merchant User](../../doc/controllers/users-merchantlevel.md#get-merchant-user)
+* [Update Merchant User](../../doc/controllers/users-merchantlevel.md#update-merchant-user)
 
 
-# Get-Merchants-Merchant Id-Users
+# List Merchant Users
 
 Returns a list of users associated with the `merchantId` specified in the path.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<ListMerchantUsersResponse>> getMerchantsMerchantIdUsersAsync(
+CompletableFuture<ApiResponse<ListMerchantUsersResponse>> listMerchantUsersAsync(
     final String merchantId,
     final Integer pageNumber,
     final Integer pageSize,
@@ -54,7 +54,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-usersMerchantlevelApi.getMerchantsMerchantIdUsersAsync(merchantId, null, null, null).thenAccept(result -> {
+usersMerchantlevelApi.listMerchantUsersAsync(merchantId, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -83,7 +83,7 @@ usersMerchantlevelApi.getMerchantsMerchantIdUsersAsync(merchantId, null, null, n
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Users
+# Create Merchant User
 
 Creates a user for the `merchantId` specified in the path.
 
@@ -92,7 +92,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<CreateUserResponse>> postMerchantsMerchantIdUsersAsync(
+CompletableFuture<ApiResponse<CreateUserResponse>> createMerchantUserAsync(
     final String merchantId,
     final CreateMerchantUserRequest body)
 ```
@@ -132,7 +132,7 @@ CreateMerchantUserRequest body = new CreateMerchantUserRequest.Builder(
 .timeZoneCode("Europe/Amsterdam")
 .build();
 
-usersMerchantlevelApi.postMerchantsMerchantIdUsersAsync(merchantId, body).thenAccept(result -> {
+usersMerchantlevelApi.createMerchantUserAsync(merchantId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -185,7 +185,7 @@ usersMerchantlevelApi.postMerchantsMerchantIdUsersAsync(merchantId, body).thenAc
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Users-User Id
+# Get Merchant User
 
 Returns user details for the `userId` and the `merchantId` specified in the path.
 
@@ -194,7 +194,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<User>> getMerchantsMerchantIdUsersUserIdAsync(
+CompletableFuture<ApiResponse<User>> getMerchantUserAsync(
     final String merchantId,
     final String userId)
 ```
@@ -220,7 +220,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String userId = "userId0";
 
-usersMerchantlevelApi.getMerchantsMerchantIdUsersUserIdAsync(merchantId, userId).thenAccept(result -> {
+usersMerchantlevelApi.getMerchantUserAsync(merchantId, userId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -249,7 +249,7 @@ usersMerchantlevelApi.getMerchantsMerchantIdUsersUserIdAsync(merchantId, userId)
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Users-User Id
+# Update Merchant User
 
 Updates user details for the `userId` and the `merchantId` specified in the path.
 
@@ -258,7 +258,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<User>> patchMerchantsMerchantIdUsersUserIdAsync(
+CompletableFuture<ApiResponse<User>> updateMerchantUserAsync(
     final String merchantId,
     final String userId,
     final UpdateMerchantUserRequest body)
@@ -285,7 +285,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 String userId = "userId0";
-usersMerchantlevelApi.patchMerchantsMerchantIdUsersUserIdAsync(merchantId, userId, null).thenAccept(result -> {
+usersMerchantlevelApi.updateMerchantUserAsync(merchantId, userId, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

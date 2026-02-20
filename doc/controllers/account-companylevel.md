@@ -10,12 +10,12 @@ AccountCompanylevelApi accountCompanylevelApi = client.getAccountCompanylevelApi
 
 ## Methods
 
-* [Get-Companies](../../doc/controllers/account-companylevel.md#get-companies)
-* [Get-Companies-Company Id](../../doc/controllers/account-companylevel.md#get-companies-company-id)
-* [Get-Companies-Company Id-Merchants](../../doc/controllers/account-companylevel.md#get-companies-company-id-merchants)
+* [List Companies](../../doc/controllers/account-companylevel.md#list-companies)
+* [Get Company](../../doc/controllers/account-companylevel.md#get-company)
+* [List Company Merchants](../../doc/controllers/account-companylevel.md#list-company-merchants)
 
 
-# Get-Companies
+# List Companies
 
 Returns the list of company accounts that your API credential has access to. The list is grouped into pages as defined by the query parameters.
 
@@ -24,7 +24,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Account read
 
 ```java
-CompletableFuture<ApiResponse<ListCompanyResponse>> getCompaniesAsync(
+CompletableFuture<ApiResponse<ListCompanyResponse>> listCompaniesAsync(
     final Integer pageNumber,
     final Integer pageSize)
 ```
@@ -47,7 +47,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-accountCompanylevelApi.getCompaniesAsync(null, null).thenAccept(result -> {
+accountCompanylevelApi.listCompaniesAsync(null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -123,7 +123,7 @@ accountCompanylevelApi.getCompaniesAsync(null, null).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id
+# Get Company
 
 Returns the company account specified in the path. Your API credential must have access to the company account.
 
@@ -132,7 +132,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Account read
 
 ```java
-CompletableFuture<ApiResponse<Company2>> getCompaniesCompanyIdAsync(
+CompletableFuture<ApiResponse<Company2>> getCompanyAsync(
     final String companyId)
 ```
 
@@ -155,7 +155,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-accountCompanylevelApi.getCompaniesCompanyIdAsync(companyId).thenAccept(result -> {
+accountCompanylevelApi.getCompanyAsync(companyId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -214,7 +214,7 @@ accountCompanylevelApi.getCompaniesCompanyIdAsync(companyId).thenAccept(result -
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Merchants
+# List Company Merchants
 
 Returns the list of merchant accounts under the company account specified in the path. The list only includes merchant accounts that your API credential has access to. The list is grouped into pages as defined by the query parameters.
 
@@ -223,7 +223,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Account read
 
 ```java
-CompletableFuture<ApiResponse<ListMerchantResponse>> getCompaniesCompanyIdMerchantsAsync(
+CompletableFuture<ApiResponse<ListMerchantResponse>> listCompanyMerchantsAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize)
@@ -250,7 +250,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-accountCompanylevelApi.getCompaniesCompanyIdMerchantsAsync(companyId, null, null).thenAccept(result -> {
+accountCompanylevelApi.listCompanyMerchantsAsync(companyId, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

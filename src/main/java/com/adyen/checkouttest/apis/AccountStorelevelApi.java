@@ -55,12 +55,12 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListStoresResponse> getMerchantsMerchantIdStores(
+    public ApiResponse<ListStoresResponse> listMerchantStores(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
             final String reference) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdStoresRequest(merchantId, pageNumber, pageSize,
+        return prepareListMerchantStoresRequest(merchantId, pageNumber, pageSize,
                 reference).execute();
     }
 
@@ -79,13 +79,13 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  reference  Optional parameter: The reference of the store.
      * @return    Returns the ListStoresResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListStoresResponse>> getMerchantsMerchantIdStoresAsync(
+    public CompletableFuture<ApiResponse<ListStoresResponse>> listMerchantStoresAsync(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
             final String reference) {
         try {
-            return prepareGetMerchantsMerchantIdStoresRequest(merchantId, pageNumber, pageSize,
+            return prepareListMerchantStoresRequest(merchantId, pageNumber, pageSize,
             reference).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -93,9 +93,9 @@ public final class AccountStorelevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdStores.
+     * Builds the ApiCall object for listMerchantStores.
      */
-    private ApiCall<ApiResponse<ListStoresResponse>, ApiException> prepareGetMerchantsMerchantIdStoresRequest(
+    private ApiCall<ApiResponse<ListStoresResponse>, ApiException> prepareListMerchantStoresRequest(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -156,10 +156,10 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> postMerchantsMerchantIdStores(
+    public ApiResponse<Store> createMerchantStore(
             final String merchantId,
             final StoreCreationRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdStoresRequest(merchantId, body).execute();
+        return prepareCreateMerchantStoreRequest(merchantId, body).execute();
     }
 
     /**
@@ -173,20 +173,20 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> postMerchantsMerchantIdStoresAsync(
+    public CompletableFuture<ApiResponse<Store>> createMerchantStoreAsync(
             final String merchantId,
             final StoreCreationRequest body) {
         try {
-            return preparePostMerchantsMerchantIdStoresRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantStoreRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdStores.
+     * Builds the ApiCall object for createMerchantStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> preparePostMerchantsMerchantIdStoresRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareCreateMerchantStoreRequest(
             final String merchantId,
             final StoreCreationRequest body) {
         return new ApiCall.Builder<ApiResponse<Store>, ApiException>()
@@ -243,10 +243,10 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> getMerchantsMerchantIdStoresStoreId(
+    public ApiResponse<Store> getMerchantStore(
             final String merchantId,
             final String storeId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdStoresStoreIdRequest(merchantId, storeId).execute();
+        return prepareGetMerchantStoreRequest(merchantId, storeId).execute();
     }
 
     /**
@@ -260,20 +260,20 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> getMerchantsMerchantIdStoresStoreIdAsync(
+    public CompletableFuture<ApiResponse<Store>> getMerchantStoreAsync(
             final String merchantId,
             final String storeId) {
         try {
-            return prepareGetMerchantsMerchantIdStoresStoreIdRequest(merchantId, storeId).executeAsync();
+            return prepareGetMerchantStoreRequest(merchantId, storeId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdStoresStoreId.
+     * Builds the ApiCall object for getMerchantStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> prepareGetMerchantsMerchantIdStoresStoreIdRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareGetMerchantStoreRequest(
             final String merchantId,
             final String storeId) {
         return new ApiCall.Builder<ApiResponse<Store>, ApiException>()
@@ -329,12 +329,11 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> patchMerchantsMerchantIdStoresStoreId(
+    public ApiResponse<Store> updateMerchantStore(
             final String merchantId,
             final String storeId,
             final UpdateStoreRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdStoresStoreIdRequest(merchantId, storeId,
-                body).execute();
+        return prepareUpdateMerchantStoreRequest(merchantId, storeId, body).execute();
     }
 
     /**
@@ -349,22 +348,21 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> patchMerchantsMerchantIdStoresStoreIdAsync(
+    public CompletableFuture<ApiResponse<Store>> updateMerchantStoreAsync(
             final String merchantId,
             final String storeId,
             final UpdateStoreRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdStoresStoreIdRequest(merchantId, storeId,
-            body).executeAsync();
+            return prepareUpdateMerchantStoreRequest(merchantId, storeId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdStoresStoreId.
+     * Builds the ApiCall object for updateMerchantStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> preparePatchMerchantsMerchantIdStoresStoreIdRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareUpdateMerchantStoreRequest(
             final String merchantId,
             final String storeId,
             final UpdateStoreRequest body) {
@@ -427,12 +425,12 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListStoresResponse> getStores(
+    public ApiResponse<ListStoresResponse> listStores(
             final Integer pageNumber,
             final Integer pageSize,
             final String reference,
             final String merchantId) throws ApiException, IOException {
-        return prepareGetStoresRequest(pageNumber, pageSize, reference, merchantId).execute();
+        return prepareListStoresRequest(pageNumber, pageSize, reference, merchantId).execute();
     }
 
     /**
@@ -449,22 +447,22 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  merchantId  Optional parameter: The unique identifier of the merchant account.
      * @return    Returns the ListStoresResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListStoresResponse>> getStoresAsync(
+    public CompletableFuture<ApiResponse<ListStoresResponse>> listStoresAsync(
             final Integer pageNumber,
             final Integer pageSize,
             final String reference,
             final String merchantId) {
         try {
-            return prepareGetStoresRequest(pageNumber, pageSize, reference, merchantId).executeAsync();
+            return prepareListStoresRequest(pageNumber, pageSize, reference, merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getStores.
+     * Builds the ApiCall object for listStores.
      */
-    private ApiCall<ApiResponse<ListStoresResponse>, ApiException> prepareGetStoresRequest(
+    private ApiCall<ApiResponse<ListStoresResponse>, ApiException> prepareListStoresRequest(
             final Integer pageNumber,
             final Integer pageSize,
             final String reference,
@@ -524,9 +522,9 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> postStores(
+    public ApiResponse<Store> createStore(
             final StoreCreationWithMerchantCodeRequest body) throws ApiException, IOException {
-        return preparePostStoresRequest(body).execute();
+        return prepareCreateStoreRequest(body).execute();
     }
 
     /**
@@ -539,19 +537,19 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> postStoresAsync(
+    public CompletableFuture<ApiResponse<Store>> createStoreAsync(
             final StoreCreationWithMerchantCodeRequest body) {
         try {
-            return preparePostStoresRequest(body).executeAsync();
+            return prepareCreateStoreRequest(body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postStores.
+     * Builds the ApiCall object for createStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> preparePostStoresRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareCreateStoreRequest(
             final StoreCreationWithMerchantCodeRequest body) {
         return new ApiCall.Builder<ApiResponse<Store>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -604,9 +602,9 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> getStoresStoreId(
+    public ApiResponse<Store> getStore(
             final String storeId) throws ApiException, IOException {
-        return prepareGetStoresStoreIdRequest(storeId).execute();
+        return prepareGetStoreRequest(storeId).execute();
     }
 
     /**
@@ -619,19 +617,19 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> getStoresStoreIdAsync(
+    public CompletableFuture<ApiResponse<Store>> getStoreAsync(
             final String storeId) {
         try {
-            return prepareGetStoresStoreIdRequest(storeId).executeAsync();
+            return prepareGetStoreRequest(storeId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getStoresStoreId.
+     * Builds the ApiCall object for getStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> prepareGetStoresStoreIdRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareGetStoreRequest(
             final String storeId) {
         return new ApiCall.Builder<ApiResponse<Store>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -683,10 +681,10 @@ public final class AccountStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Store> patchStoresStoreId(
+    public ApiResponse<Store> updateStore(
             final String storeId,
             final UpdateStoreRequest body) throws ApiException, IOException {
-        return preparePatchStoresStoreIdRequest(storeId, body).execute();
+        return prepareUpdateStoreRequest(storeId, body).execute();
     }
 
     /**
@@ -700,20 +698,20 @@ public final class AccountStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Store wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Store>> patchStoresStoreIdAsync(
+    public CompletableFuture<ApiResponse<Store>> updateStoreAsync(
             final String storeId,
             final UpdateStoreRequest body) {
         try {
-            return preparePatchStoresStoreIdRequest(storeId, body).executeAsync();
+            return prepareUpdateStoreRequest(storeId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchStoresStoreId.
+     * Builds the ApiCall object for updateStore.
      */
-    private ApiCall<ApiResponse<Store>, ApiException> preparePatchStoresStoreIdRequest(
+    private ApiCall<ApiResponse<Store>, ApiException> prepareUpdateStoreRequest(
             final String storeId,
             final UpdateStoreRequest body) {
         return new ApiCall.Builder<ApiResponse<Store>, ApiException>()

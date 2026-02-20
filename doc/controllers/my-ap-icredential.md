@@ -10,22 +10,22 @@ MyApIcredentialApi myApIcredentialApi = client.getMyApIcredentialApi();
 
 ## Methods
 
-* [Get-Me](../../doc/controllers/my-ap-icredential.md#get-me)
-* [Get-Me-Allowed Origins](../../doc/controllers/my-ap-icredential.md#get-me-allowed-origins)
-* [Post-Me-Allowed Origins](../../doc/controllers/my-ap-icredential.md#post-me-allowed-origins)
-* [Delete-Me-Allowed Origins-Origin Id](../../doc/controllers/my-ap-icredential.md#delete-me-allowed-origins-origin-id)
-* [Get-Me-Allowed Origins-Origin Id](../../doc/controllers/my-ap-icredential.md#get-me-allowed-origins-origin-id)
-* [Post-Me-Generate Client Key](../../doc/controllers/my-ap-icredential.md#post-me-generate-client-key)
+* [Get My Api Credential](../../doc/controllers/my-ap-icredential.md#get-my-api-credential)
+* [List My Allowed Origins](../../doc/controllers/my-ap-icredential.md#list-my-allowed-origins)
+* [Create My Allowed Origin](../../doc/controllers/my-ap-icredential.md#create-my-allowed-origin)
+* [Delete My Allowed Origin](../../doc/controllers/my-ap-icredential.md#delete-my-allowed-origin)
+* [Get My Allowed Origin](../../doc/controllers/my-ap-icredential.md#get-my-allowed-origin)
+* [Generate My Client Key](../../doc/controllers/my-ap-icredential.md#generate-my-client-key)
 
 
-# Get-Me
+# Get My Api Credential
 
 Returns your [API credential](https://docs.adyen.com/development-resources/api-credentials) details based on the API Key you used in the request.
 
 You can make this request with any of the Management API roles.
 
 ```java
-CompletableFuture<ApiResponse<MeApiCredential>> getMeAsync()
+CompletableFuture<ApiResponse<MeApiCredential>> getMyApiCredentialAsync()
 ```
 
 ## Server
@@ -39,7 +39,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-myApIcredentialApi.getMeAsync().thenAccept(result -> {
+myApIcredentialApi.getMyApiCredentialAsync().thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -68,14 +68,14 @@ myApIcredentialApi.getMeAsync().thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Me-Allowed Origins
+# List My Allowed Origins
 
 Returns the list of [allowed origins](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) of your [API credential](https://docs.adyen.com/development-resources/api-credentials) based on the API key you used in the request.
 
 You can make this request with any of the Management API roles.
 
 ```java
-CompletableFuture<ApiResponse<AllowedOriginsResponse>> getMeAllowedOriginsAsync()
+CompletableFuture<ApiResponse<AllowedOriginsResponse>> listMyAllowedOriginsAsync()
 ```
 
 ## Server
@@ -89,7 +89,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-myApIcredentialApi.getMeAllowedOriginsAsync().thenAccept(result -> {
+myApIcredentialApi.listMyAllowedOriginsAsync().thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -118,7 +118,7 @@ myApIcredentialApi.getMeAllowedOriginsAsync().thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Me-Allowed Origins
+# Create My Allowed Origin
 
 Adds an allowed origin to the list of [allowed origins](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) of your API credential.
 The API key from the request is used to identify the [API credential](https://docs.adyen.com/development-resources/api-credentials).
@@ -126,7 +126,7 @@ The API key from the request is used to identify the [API credential](https://do
 You can make this request with any of the Management API roles.
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> postMeAllowedOriginsAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> createMyAllowedOriginAsync(
     final CreateAllowedOriginRequest body)
 ```
 
@@ -152,7 +152,7 @@ CreateAllowedOriginRequest body = new CreateAllowedOriginRequest.Builder(
 )
 .build();
 
-myApIcredentialApi.postMeAllowedOriginsAsync(body).thenAccept(result -> {
+myApIcredentialApi.createMyAllowedOriginAsync(body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -181,7 +181,7 @@ myApIcredentialApi.postMeAllowedOriginsAsync(body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Me-Allowed Origins-Origin Id
+# Delete My Allowed Origin
 
 Removes the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) specified in the path.
 The API key from the request is used to identify the [API credential](https://docs.adyen.com/development-resources/api-credentials).
@@ -189,7 +189,7 @@ The API key from the request is used to identify the [API credential](https://do
 You can make this request with any of the Management API roles.
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteMeAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteMyAllowedOriginAsync(
     final String originId)
 ```
 
@@ -212,7 +212,7 @@ CompletableFuture<ApiResponse<Void>> deleteMeAllowedOriginsOriginIdAsync(
 ```java
 String originId = "originId6";
 
-myApIcredentialApi.deleteMeAllowedOriginsOriginIdAsync(originId).thenAccept(result -> {
+myApIcredentialApi.deleteMyAllowedOriginAsync(originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -241,7 +241,7 @@ myApIcredentialApi.deleteMeAllowedOriginsOriginIdAsync(originId).thenAccept(resu
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Me-Allowed Origins-Origin Id
+# Get My Allowed Origin
 
 Returns the details of the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) specified in the path.
 The API key from the request is used to identify the [API credential](https://docs.adyen.com/development-resources/api-credentials).
@@ -249,7 +249,7 @@ The API key from the request is used to identify the [API credential](https://do
 You can make this request with any of the Management API roles.
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> getMeAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> getMyAllowedOriginAsync(
     final String originId)
 ```
 
@@ -272,7 +272,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String originId = "originId6";
 
-myApIcredentialApi.getMeAllowedOriginsOriginIdAsync(originId).thenAccept(result -> {
+myApIcredentialApi.getMyAllowedOriginAsync(originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -301,7 +301,7 @@ myApIcredentialApi.getMeAllowedOriginsOriginIdAsync(originId).thenAccept(result 
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Me-Generate Client Key
+# Generate My Client Key
 
 Generates a new [client key](https://docs.adyen.com/development-resources/client-side-authentication/) used to authenticate requests from your payment environment.
 You can use the new client key a few minutes after generating it.
@@ -312,7 +312,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postMeGenerateClientKeyAsync()
+CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateMyClientKeyAsync()
 ```
 
 ## Server
@@ -326,7 +326,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-myApIcredentialApi.postMeGenerateClientKeyAsync().thenAccept(result -> {
+myApIcredentialApi.generateMyClientKeyAsync().thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

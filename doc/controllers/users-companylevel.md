@@ -10,13 +10,13 @@ UsersCompanylevelApi usersCompanylevelApi = client.getUsersCompanylevelApi();
 
 ## Methods
 
-* [Get-Companies-Company Id-Users](../../doc/controllers/users-companylevel.md#get-companies-company-id-users)
-* [Post-Companies-Company Id-Users](../../doc/controllers/users-companylevel.md#post-companies-company-id-users)
-* [Get-Companies-Company Id-Users-User Id](../../doc/controllers/users-companylevel.md#get-companies-company-id-users-user-id)
-* [Patch-Companies-Company Id-Users-User Id](../../doc/controllers/users-companylevel.md#patch-companies-company-id-users-user-id)
+* [List Company Users](../../doc/controllers/users-companylevel.md#list-company-users)
+* [Create Company User](../../doc/controllers/users-companylevel.md#create-company-user)
+* [Get Company User](../../doc/controllers/users-companylevel.md#get-company-user)
+* [Update Company User](../../doc/controllers/users-companylevel.md#update-company-user)
 
 
-# Get-Companies-Company Id-Users
+# List Company Users
 
 Returns the list of users for the `companyId` identified in the path.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<ListCompanyUsersResponse>> getCompaniesCompanyIdUsersAsync(
+CompletableFuture<ApiResponse<ListCompanyUsersResponse>> listCompanyUsersAsync(
     final String companyId,
     final Integer pageNumber,
     final Integer pageSize,
@@ -54,7 +54,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 
-usersCompanylevelApi.getCompaniesCompanyIdUsersAsync(companyId, null, null, null).thenAccept(result -> {
+usersCompanylevelApi.listCompanyUsersAsync(companyId, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -83,7 +83,7 @@ usersCompanylevelApi.getCompaniesCompanyIdUsersAsync(companyId, null, null, null
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Companies-Company Id-Users
+# Create Company User
 
 Creates the user for the `companyId` identified in the path.
 
@@ -92,7 +92,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<CreateCompanyUserResponse>> postCompaniesCompanyIdUsersAsync(
+CompletableFuture<ApiResponse<CreateCompanyUserResponse>> createCompanyUserAsync(
     final String companyId,
     final CreateCompanyUserRequest body)
 ```
@@ -136,7 +136,7 @@ CreateCompanyUserRequest body = new CreateCompanyUserRequest.Builder(
 .timeZoneCode("Europe/Amsterdam")
 .build();
 
-usersCompanylevelApi.postCompaniesCompanyIdUsersAsync(companyId, body).thenAccept(result -> {
+usersCompanylevelApi.createCompanyUserAsync(companyId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -193,7 +193,7 @@ usersCompanylevelApi.postCompaniesCompanyIdUsersAsync(companyId, body).thenAccep
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Companies-Company Id-Users-User Id
+# Get Company User
 
 Returns user details for the `userId` and the `companyId` identified in the path.
 
@@ -202,7 +202,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<CompanyUser>> getCompaniesCompanyIdUsersUserIdAsync(
+CompletableFuture<ApiResponse<CompanyUser>> getCompanyUserAsync(
     final String companyId,
     final String userId)
 ```
@@ -228,7 +228,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String userId = "userId0";
 
-usersCompanylevelApi.getCompaniesCompanyIdUsersUserIdAsync(companyId, userId).thenAccept(result -> {
+usersCompanylevelApi.getCompanyUserAsync(companyId, userId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -257,7 +257,7 @@ usersCompanylevelApi.getCompaniesCompanyIdUsersUserIdAsync(companyId, userId).th
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Companies-Company Id-Users-User Id
+# Update Company User
 
 Updates user details for the `userId` and the `companyId` identified in the path.
 
@@ -266,7 +266,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Users read and write
 
 ```java
-CompletableFuture<ApiResponse<CompanyUser>> patchCompaniesCompanyIdUsersUserIdAsync(
+CompletableFuture<ApiResponse<CompanyUser>> updateCompanyUserAsync(
     final String companyId,
     final String userId,
     final UpdateCompanyUserRequest body)
@@ -293,7 +293,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String companyId = "companyId0";
 String userId = "userId0";
-usersCompanylevelApi.patchCompaniesCompanyIdUsersUserIdAsync(companyId, userId, null).thenAccept(result -> {
+usersCompanylevelApi.updateCompanyUserAsync(companyId, userId, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

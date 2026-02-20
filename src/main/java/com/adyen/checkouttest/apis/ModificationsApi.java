@@ -67,10 +67,10 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<StandalonePaymentCancelResponse> postCancels(
+    public ApiResponse<StandalonePaymentCancelResponse> cancelPayment(
             final String idempotencyKey,
             final StandalonePaymentCancelRequest body) throws ApiException, IOException {
-        return preparePostCancelsRequest(idempotencyKey, body).execute();
+        return prepareCancelPaymentRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -93,20 +93,20 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the StandalonePaymentCancelResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<StandalonePaymentCancelResponse>> postCancelsAsync(
+    public CompletableFuture<ApiResponse<StandalonePaymentCancelResponse>> cancelPaymentAsync(
             final String idempotencyKey,
             final StandalonePaymentCancelRequest body) {
         try {
-            return preparePostCancelsRequest(idempotencyKey, body).executeAsync();
+            return prepareCancelPaymentRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCancels.
+     * Builds the ApiCall object for cancelPayment.
      */
-    private ApiCall<ApiResponse<StandalonePaymentCancelResponse>, ApiException> preparePostCancelsRequest(
+    private ApiCall<ApiResponse<StandalonePaymentCancelResponse>, ApiException> prepareCancelPaymentRequest(
             final String idempotencyKey,
             final StandalonePaymentCancelRequest body) {
         return new ApiCall.Builder<ApiResponse<StandalonePaymentCancelResponse>, ApiException>()
@@ -170,12 +170,12 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentAmountUpdateResponse> postPaymentsPaymentPspReferenceAmountUpdates(
+    public ApiResponse<PaymentAmountUpdateResponse> updatePaymentAmount(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentAmountUpdateRequest body) throws ApiException, IOException {
-        return preparePostPaymentsPaymentPspReferenceAmountUpdatesRequest(paymentPspReference,
-                idempotencyKey, body).execute();
+        return prepareUpdatePaymentAmountRequest(paymentPspReference, idempotencyKey,
+                body).execute();
     }
 
     /**
@@ -196,22 +196,22 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentAmountUpdateResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentAmountUpdateResponse>> postPaymentsPaymentPspReferenceAmountUpdatesAsync(
+    public CompletableFuture<ApiResponse<PaymentAmountUpdateResponse>> updatePaymentAmountAsync(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentAmountUpdateRequest body) {
         try {
-            return preparePostPaymentsPaymentPspReferenceAmountUpdatesRequest(paymentPspReference,
-            idempotencyKey, body).executeAsync();
+            return prepareUpdatePaymentAmountRequest(paymentPspReference, idempotencyKey,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsPaymentPspReferenceAmountUpdates.
+     * Builds the ApiCall object for updatePaymentAmount.
      */
-    private ApiCall<ApiResponse<PaymentAmountUpdateResponse>, ApiException> preparePostPaymentsPaymentPspReferenceAmountUpdatesRequest(
+    private ApiCall<ApiResponse<PaymentAmountUpdateResponse>, ApiException> prepareUpdatePaymentAmountRequest(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentAmountUpdateRequest body) {
@@ -283,12 +283,12 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentCancelResponse> postPaymentsPaymentPspReferenceCancels(
+    public ApiResponse<PaymentCancelResponse> cancelAuthorisedPayment(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCancelRequest body) throws ApiException, IOException {
-        return preparePostPaymentsPaymentPspReferenceCancelsRequest(paymentPspReference,
-                idempotencyKey, body).execute();
+        return prepareCancelAuthorisedPaymentRequest(paymentPspReference, idempotencyKey,
+                body).execute();
     }
 
     /**
@@ -314,12 +314,12 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentCancelResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentCancelResponse>> postPaymentsPaymentPspReferenceCancelsAsync(
+    public CompletableFuture<ApiResponse<PaymentCancelResponse>> cancelAuthorisedPaymentAsync(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCancelRequest body) {
         try {
-            return preparePostPaymentsPaymentPspReferenceCancelsRequest(paymentPspReference, idempotencyKey,
+            return prepareCancelAuthorisedPaymentRequest(paymentPspReference, idempotencyKey,
             body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -327,9 +327,9 @@ public final class ModificationsApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsPaymentPspReferenceCancels.
+     * Builds the ApiCall object for cancelAuthorisedPayment.
      */
-    private ApiCall<ApiResponse<PaymentCancelResponse>, ApiException> preparePostPaymentsPaymentPspReferenceCancelsRequest(
+    private ApiCall<ApiResponse<PaymentCancelResponse>, ApiException> prepareCancelAuthorisedPaymentRequest(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCancelRequest body) {
@@ -399,12 +399,11 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentCaptureResponse> postPaymentsPaymentPspReferenceCaptures(
+    public ApiResponse<PaymentCaptureResponse> capturePayment(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCaptureRequest body) throws ApiException, IOException {
-        return preparePostPaymentsPaymentPspReferenceCapturesRequest(paymentPspReference,
-                idempotencyKey, body).execute();
+        return prepareCapturePaymentRequest(paymentPspReference, idempotencyKey, body).execute();
     }
 
     /**
@@ -428,22 +427,21 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentCaptureResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentCaptureResponse>> postPaymentsPaymentPspReferenceCapturesAsync(
+    public CompletableFuture<ApiResponse<PaymentCaptureResponse>> capturePaymentAsync(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCaptureRequest body) {
         try {
-            return preparePostPaymentsPaymentPspReferenceCapturesRequest(paymentPspReference,
-            idempotencyKey, body).executeAsync();
+            return prepareCapturePaymentRequest(paymentPspReference, idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsPaymentPspReferenceCaptures.
+     * Builds the ApiCall object for capturePayment.
      */
-    private ApiCall<ApiResponse<PaymentCaptureResponse>, ApiException> preparePostPaymentsPaymentPspReferenceCapturesRequest(
+    private ApiCall<ApiResponse<PaymentCaptureResponse>, ApiException> prepareCapturePaymentRequest(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentCaptureRequest body) {
@@ -517,12 +515,11 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentRefundResponse> postPaymentsPaymentPspReferenceRefunds(
+    public ApiResponse<PaymentRefundResponse> refundPayment(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentRefundRequest body) throws ApiException, IOException {
-        return preparePostPaymentsPaymentPspReferenceRefundsRequest(paymentPspReference,
-                idempotencyKey, body).execute();
+        return prepareRefundPaymentRequest(paymentPspReference, idempotencyKey, body).execute();
     }
 
     /**
@@ -550,22 +547,21 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentRefundResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentRefundResponse>> postPaymentsPaymentPspReferenceRefundsAsync(
+    public CompletableFuture<ApiResponse<PaymentRefundResponse>> refundPaymentAsync(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentRefundRequest body) {
         try {
-            return preparePostPaymentsPaymentPspReferenceRefundsRequest(paymentPspReference, idempotencyKey,
-            body).executeAsync();
+            return prepareRefundPaymentRequest(paymentPspReference, idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsPaymentPspReferenceRefunds.
+     * Builds the ApiCall object for refundPayment.
      */
-    private ApiCall<ApiResponse<PaymentRefundResponse>, ApiException> preparePostPaymentsPaymentPspReferenceRefundsRequest(
+    private ApiCall<ApiResponse<PaymentRefundResponse>, ApiException> prepareRefundPaymentRequest(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentRefundRequest body) {
@@ -633,12 +629,11 @@ public final class ModificationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentReversalResponse> postPaymentsPaymentPspReferenceReversals(
+    public ApiResponse<PaymentReversalResponse> reversePayment(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentReversalRequest body) throws ApiException, IOException {
-        return preparePostPaymentsPaymentPspReferenceReversalsRequest(paymentPspReference,
-                idempotencyKey, body).execute();
+        return prepareReversePaymentRequest(paymentPspReference, idempotencyKey, body).execute();
     }
 
     /**
@@ -660,22 +655,21 @@ public final class ModificationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentReversalResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentReversalResponse>> postPaymentsPaymentPspReferenceReversalsAsync(
+    public CompletableFuture<ApiResponse<PaymentReversalResponse>> reversePaymentAsync(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentReversalRequest body) {
         try {
-            return preparePostPaymentsPaymentPspReferenceReversalsRequest(paymentPspReference,
-            idempotencyKey, body).executeAsync();
+            return prepareReversePaymentRequest(paymentPspReference, idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentsPaymentPspReferenceReversals.
+     * Builds the ApiCall object for reversePayment.
      */
-    private ApiCall<ApiResponse<PaymentReversalResponse>, ApiException> preparePostPaymentsPaymentPspReferenceReversalsRequest(
+    private ApiCall<ApiResponse<PaymentReversalResponse>, ApiException> prepareReversePaymentRequest(
             final String paymentPspReference,
             final String idempotencyKey,
             final PaymentReversalRequest body) {

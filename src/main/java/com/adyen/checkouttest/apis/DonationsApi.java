@@ -47,10 +47,10 @@ public final class DonationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<DonationCampaignsResponse> postDonationCampaigns(
+    public ApiResponse<DonationCampaignsResponse> getDonationCampaigns(
             final String idempotencyKey,
             final DonationCampaignsRequest body) throws ApiException, IOException {
-        return preparePostDonationCampaignsRequest(idempotencyKey, body).execute();
+        return prepareGetDonationCampaignsRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -61,20 +61,20 @@ public final class DonationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the DonationCampaignsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<DonationCampaignsResponse>> postDonationCampaignsAsync(
+    public CompletableFuture<ApiResponse<DonationCampaignsResponse>> getDonationCampaignsAsync(
             final String idempotencyKey,
             final DonationCampaignsRequest body) {
         try {
-            return preparePostDonationCampaignsRequest(idempotencyKey, body).executeAsync();
+            return prepareGetDonationCampaignsRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postDonationCampaigns.
+     * Builds the ApiCall object for getDonationCampaigns.
      */
-    private ApiCall<ApiResponse<DonationCampaignsResponse>, ApiException> preparePostDonationCampaignsRequest(
+    private ApiCall<ApiResponse<DonationCampaignsResponse>, ApiException> prepareGetDonationCampaignsRequest(
             final String idempotencyKey,
             final DonationCampaignsRequest body) {
         return new ApiCall.Builder<ApiResponse<DonationCampaignsResponse>, ApiException>()
@@ -129,10 +129,10 @@ public final class DonationsApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<DonationPaymentResponse> postDonations(
+    public ApiResponse<DonationPaymentResponse> createDonation(
             final String idempotencyKey,
             final DonationPaymentRequest body) throws ApiException, IOException {
-        return preparePostDonationsRequest(idempotencyKey, body).execute();
+        return prepareCreateDonationRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -144,20 +144,20 @@ public final class DonationsApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the DonationPaymentResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<DonationPaymentResponse>> postDonationsAsync(
+    public CompletableFuture<ApiResponse<DonationPaymentResponse>> createDonationAsync(
             final String idempotencyKey,
             final DonationPaymentRequest body) {
         try {
-            return preparePostDonationsRequest(idempotencyKey, body).executeAsync();
+            return prepareCreateDonationRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postDonations.
+     * Builds the ApiCall object for createDonation.
      */
-    private ApiCall<ApiResponse<DonationPaymentResponse>, ApiException> preparePostDonationsRequest(
+    private ApiCall<ApiResponse<DonationPaymentResponse>, ApiException> prepareCreateDonationRequest(
             final String idempotencyKey,
             final DonationPaymentRequest body) {
         return new ApiCall.Builder<ApiResponse<DonationPaymentResponse>, ApiException>()

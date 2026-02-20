@@ -51,10 +51,10 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListMerchantResponse> getMerchants(
+    public ApiResponse<ListMerchantResponse> listMerchants(
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetMerchantsRequest(pageNumber, pageSize).execute();
+        return prepareListMerchantsRequest(pageNumber, pageSize).execute();
     }
 
     /**
@@ -68,20 +68,20 @@ public final class AccountMerchantlevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListMerchantResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListMerchantResponse>> getMerchantsAsync(
+    public CompletableFuture<ApiResponse<ListMerchantResponse>> listMerchantsAsync(
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetMerchantsRequest(pageNumber, pageSize).executeAsync();
+            return prepareListMerchantsRequest(pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchants.
+     * Builds the ApiCall object for listMerchants.
      */
-    private ApiCall<ApiResponse<ListMerchantResponse>, ApiException> prepareGetMerchantsRequest(
+    private ApiCall<ApiResponse<ListMerchantResponse>, ApiException> prepareListMerchantsRequest(
             final Integer pageNumber,
             final Integer pageSize) {
         return new ApiCall.Builder<ApiResponse<ListMerchantResponse>, ApiException>()
@@ -135,9 +135,9 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateMerchantResponse> postMerchants(
+    public ApiResponse<CreateMerchantResponse> createMerchant(
             final CreateMerchantRequest body) throws ApiException, IOException {
-        return preparePostMerchantsRequest(body).execute();
+        return prepareCreateMerchantRequest(body).execute();
     }
 
     /**
@@ -150,19 +150,19 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateMerchantResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateMerchantResponse>> postMerchantsAsync(
+    public CompletableFuture<ApiResponse<CreateMerchantResponse>> createMerchantAsync(
             final CreateMerchantRequest body) {
         try {
-            return preparePostMerchantsRequest(body).executeAsync();
+            return prepareCreateMerchantRequest(body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchants.
+     * Builds the ApiCall object for createMerchant.
      */
-    private ApiCall<ApiResponse<CreateMerchantResponse>, ApiException> preparePostMerchantsRequest(
+    private ApiCall<ApiResponse<CreateMerchantResponse>, ApiException> prepareCreateMerchantRequest(
             final CreateMerchantRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateMerchantResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -213,9 +213,9 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Merchant> getMerchantsMerchantId(
+    public ApiResponse<Merchant> getMerchant(
             final String merchantId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdRequest(merchantId).execute();
+        return prepareGetMerchantRequest(merchantId).execute();
     }
 
     /**
@@ -226,19 +226,19 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the Merchant wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Merchant>> getMerchantsMerchantIdAsync(
+    public CompletableFuture<ApiResponse<Merchant>> getMerchantAsync(
             final String merchantId) {
         try {
-            return prepareGetMerchantsMerchantIdRequest(merchantId).executeAsync();
+            return prepareGetMerchantRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantId.
+     * Builds the ApiCall object for getMerchant.
      */
-    private ApiCall<ApiResponse<Merchant>, ApiException> prepareGetMerchantsMerchantIdRequest(
+    private ApiCall<ApiResponse<Merchant>, ApiException> prepareGetMerchantRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<Merchant>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -292,9 +292,9 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<RequestActivationResponse> postMerchantsMerchantIdActivate(
+    public ApiResponse<RequestActivationResponse> activateMerchant(
             final String merchantId) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdActivateRequest(merchantId).execute();
+        return prepareActivateMerchantRequest(merchantId).execute();
     }
 
     /**
@@ -310,19 +310,19 @@ public final class AccountMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the RequestActivationResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<RequestActivationResponse>> postMerchantsMerchantIdActivateAsync(
+    public CompletableFuture<ApiResponse<RequestActivationResponse>> activateMerchantAsync(
             final String merchantId) {
         try {
-            return preparePostMerchantsMerchantIdActivateRequest(merchantId).executeAsync();
+            return prepareActivateMerchantRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdActivate.
+     * Builds the ApiCall object for activateMerchant.
      */
-    private ApiCall<ApiResponse<RequestActivationResponse>, ApiException> preparePostMerchantsMerchantIdActivateRequest(
+    private ApiCall<ApiResponse<RequestActivationResponse>, ApiException> prepareActivateMerchantRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<RequestActivationResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())

@@ -49,9 +49,9 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PayoutSettingsResponse> getMerchantsMerchantIdPayoutSettings(
+    public ApiResponse<PayoutSettingsResponse> listPayoutSettings(
             final String merchantId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdPayoutSettingsRequest(merchantId).execute();
+        return prepareListPayoutSettingsRequest(merchantId).execute();
     }
 
     /**
@@ -64,19 +64,19 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the PayoutSettingsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PayoutSettingsResponse>> getMerchantsMerchantIdPayoutSettingsAsync(
+    public CompletableFuture<ApiResponse<PayoutSettingsResponse>> listPayoutSettingsAsync(
             final String merchantId) {
         try {
-            return prepareGetMerchantsMerchantIdPayoutSettingsRequest(merchantId).executeAsync();
+            return prepareListPayoutSettingsRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdPayoutSettings.
+     * Builds the ApiCall object for listPayoutSettings.
      */
-    private ApiCall<ApiResponse<PayoutSettingsResponse>, ApiException> prepareGetMerchantsMerchantIdPayoutSettingsRequest(
+    private ApiCall<ApiResponse<PayoutSettingsResponse>, ApiException> prepareListPayoutSettingsRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<PayoutSettingsResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -132,10 +132,10 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PayoutSettings> postMerchantsMerchantIdPayoutSettings(
+    public ApiResponse<PayoutSettings> createPayoutSetting(
             final String merchantId,
             final PayoutSettingsRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdPayoutSettingsRequest(merchantId, body).execute();
+        return prepareCreatePayoutSettingRequest(merchantId, body).execute();
     }
 
     /**
@@ -153,20 +153,20 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PayoutSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PayoutSettings>> postMerchantsMerchantIdPayoutSettingsAsync(
+    public CompletableFuture<ApiResponse<PayoutSettings>> createPayoutSettingAsync(
             final String merchantId,
             final PayoutSettingsRequest body) {
         try {
-            return preparePostMerchantsMerchantIdPayoutSettingsRequest(merchantId, body).executeAsync();
+            return prepareCreatePayoutSettingRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdPayoutSettings.
+     * Builds the ApiCall object for createPayoutSetting.
      */
-    private ApiCall<ApiResponse<PayoutSettings>, ApiException> preparePostMerchantsMerchantIdPayoutSettingsRequest(
+    private ApiCall<ApiResponse<PayoutSettings>, ApiException> prepareCreatePayoutSettingRequest(
             final String merchantId,
             final PayoutSettingsRequest body) {
         return new ApiCall.Builder<ApiResponse<PayoutSettings>, ApiException>()
@@ -222,11 +222,10 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteMerchantsMerchantIdPayoutSettingsPayoutSettingsId(
+    public ApiResponse<Void> deletePayoutSetting(
             final String merchantId,
             final String payoutSettingsId) throws ApiException, IOException {
-        return prepareDeleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-                payoutSettingsId).execute();
+        return prepareDeletePayoutSettingRequest(merchantId, payoutSettingsId).execute();
     }
 
     /**
@@ -239,21 +238,20 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @param  payoutSettingsId  Required parameter: The unique identifier of the payout setting.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deletePayoutSettingAsync(
             final String merchantId,
             final String payoutSettingsId) {
         try {
-            return prepareDeleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-            payoutSettingsId).executeAsync();
+            return prepareDeletePayoutSettingRequest(merchantId, payoutSettingsId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMerchantsMerchantIdPayoutSettingsPayoutSettingsId.
+     * Builds the ApiCall object for deletePayoutSetting.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeletePayoutSettingRequest(
             final String merchantId,
             final String payoutSettingsId) {
         return new ApiCall.Builder<ApiResponse<Void>, ApiException>()
@@ -304,11 +302,10 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PayoutSettings> getMerchantsMerchantIdPayoutSettingsPayoutSettingsId(
+    public ApiResponse<PayoutSettings> getPayoutSetting(
             final String merchantId,
             final String payoutSettingsId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-                payoutSettingsId).execute();
+        return prepareGetPayoutSettingRequest(merchantId, payoutSettingsId).execute();
     }
 
     /**
@@ -321,21 +318,20 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @param  payoutSettingsId  Required parameter: The unique identifier of the payout setting.
      * @return    Returns the PayoutSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PayoutSettings>> getMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+    public CompletableFuture<ApiResponse<PayoutSettings>> getPayoutSettingAsync(
             final String merchantId,
             final String payoutSettingsId) {
         try {
-            return prepareGetMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-            payoutSettingsId).executeAsync();
+            return prepareGetPayoutSettingRequest(merchantId, payoutSettingsId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdPayoutSettingsPayoutSettingsId.
+     * Builds the ApiCall object for getPayoutSetting.
      */
-    private ApiCall<ApiResponse<PayoutSettings>, ApiException> prepareGetMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(
+    private ApiCall<ApiResponse<PayoutSettings>, ApiException> prepareGetPayoutSettingRequest(
             final String merchantId,
             final String payoutSettingsId) {
         return new ApiCall.Builder<ApiResponse<PayoutSettings>, ApiException>()
@@ -391,12 +387,11 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PayoutSettings> patchMerchantsMerchantIdPayoutSettingsPayoutSettingsId(
+    public ApiResponse<PayoutSettings> updatePayoutSetting(
             final String merchantId,
             final String payoutSettingsId,
             final UpdatePayoutSettingsRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-                payoutSettingsId, body).execute();
+        return prepareUpdatePayoutSettingRequest(merchantId, payoutSettingsId, body).execute();
     }
 
     /**
@@ -411,22 +406,21 @@ public final class PayoutsettingsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PayoutSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PayoutSettings>> patchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+    public CompletableFuture<ApiResponse<PayoutSettings>> updatePayoutSettingAsync(
             final String merchantId,
             final String payoutSettingsId,
             final UpdatePayoutSettingsRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(merchantId,
-            payoutSettingsId, body).executeAsync();
+            return prepareUpdatePayoutSettingRequest(merchantId, payoutSettingsId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdPayoutSettingsPayoutSettingsId.
+     * Builds the ApiCall object for updatePayoutSetting.
      */
-    private ApiCall<ApiResponse<PayoutSettings>, ApiException> preparePatchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdRequest(
+    private ApiCall<ApiResponse<PayoutSettings>, ApiException> prepareUpdatePayoutSettingRequest(
             final String merchantId,
             final String payoutSettingsId,
             final UpdatePayoutSettingsRequest body) {

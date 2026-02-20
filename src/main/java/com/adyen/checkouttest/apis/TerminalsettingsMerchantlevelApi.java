@@ -54,10 +54,10 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> getMerchantsMerchantIdTerminalLogos(
+    public ApiResponse<Logo> getMerchantTerminalLogo(
             final String merchantId,
             final String model) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalLogosRequest(merchantId, model).execute();
+        return prepareGetMerchantTerminalLogoRequest(merchantId, model).execute();
     }
 
     /**
@@ -77,20 +77,20 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      *         V240mPlus, V400cPlus, V400m, e280, e285, e285p, S1E, S1EL, S1F2, S1L, S1U, S7T.
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> getMerchantsMerchantIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> getMerchantTerminalLogoAsync(
             final String merchantId,
             final String model) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalLogosRequest(merchantId, model).executeAsync();
+            return prepareGetMerchantTerminalLogoRequest(merchantId, model).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalLogos.
+     * Builds the ApiCall object for getMerchantTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetMerchantsMerchantIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetMerchantTerminalLogoRequest(
             final String merchantId,
             final String model) {
         return new ApiCall.Builder<ApiResponse<Logo>, ApiException>()
@@ -153,12 +153,11 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> patchMerchantsMerchantIdTerminalLogos(
+    public ApiResponse<Logo> updateMerchantTerminalLogo(
             final String merchantId,
             final String model,
             final Logo body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdTerminalLogosRequest(merchantId, model,
-                body).execute();
+        return prepareUpdateMerchantTerminalLogoRequest(merchantId, model, body).execute();
     }
 
     /**
@@ -180,22 +179,21 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> patchMerchantsMerchantIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> updateMerchantTerminalLogoAsync(
             final String merchantId,
             final String model,
             final Logo body) {
         try {
-            return preparePatchMerchantsMerchantIdTerminalLogosRequest(merchantId, model,
-            body).executeAsync();
+            return prepareUpdateMerchantTerminalLogoRequest(merchantId, model, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdTerminalLogos.
+     * Builds the ApiCall object for updateMerchantTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> preparePatchMerchantsMerchantIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareUpdateMerchantTerminalLogoRequest(
             final String merchantId,
             final String model,
             final Logo body) {
@@ -259,9 +257,9 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> getMerchantsMerchantIdTerminalSettings(
+    public ApiResponse<TerminalSettings> getMerchantTerminalSettings(
             final String merchantId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalSettingsRequest(merchantId).execute();
+        return prepareGetMerchantTerminalSettingsRequest(merchantId).execute();
     }
 
     /**
@@ -279,19 +277,19 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> getMerchantsMerchantIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> getMerchantTerminalSettingsAsync(
             final String merchantId) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalSettingsRequest(merchantId).executeAsync();
+            return prepareGetMerchantTerminalSettingsRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalSettings.
+     * Builds the ApiCall object for getMerchantTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetMerchantsMerchantIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetMerchantTerminalSettingsRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -351,10 +349,10 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> patchMerchantsMerchantIdTerminalSettings(
+    public ApiResponse<TerminalSettings> updateMerchantTerminalSettings(
             final String merchantId,
             final TerminalSettings body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdTerminalSettingsRequest(merchantId, body).execute();
+        return prepareUpdateMerchantTerminalSettingsRequest(merchantId, body).execute();
     }
 
     /**
@@ -376,20 +374,20 @@ public final class TerminalsettingsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> patchMerchantsMerchantIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> updateMerchantTerminalSettingsAsync(
             final String merchantId,
             final TerminalSettings body) {
         try {
-            return preparePatchMerchantsMerchantIdTerminalSettingsRequest(merchantId, body).executeAsync();
+            return prepareUpdateMerchantTerminalSettingsRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdTerminalSettings.
+     * Builds the ApiCall object for updateMerchantTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> preparePatchMerchantsMerchantIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareUpdateMerchantTerminalSettingsRequest(
             final String merchantId,
             final TerminalSettings body) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()

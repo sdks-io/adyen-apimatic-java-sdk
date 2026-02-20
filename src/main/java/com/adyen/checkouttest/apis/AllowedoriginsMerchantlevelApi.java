@@ -48,11 +48,11 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOriginsResponse> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOrigins(
+    public ApiResponse<AllowedOriginsResponse> listMerchantApiCredentialOrigins(
             final String merchantId,
             final String apiCredentialId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-                merchantId, apiCredentialId).execute();
+        return prepareListMerchantApiCredentialOriginsRequest(merchantId,
+                apiCredentialId).execute();
     }
 
     /**
@@ -66,21 +66,21 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the AllowedOriginsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> listMerchantApiCredentialOriginsAsync(
             final String merchantId,
             final String apiCredentialId) {
         try {
-            return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-            merchantId, apiCredentialId).executeAsync();
+            return prepareListMerchantApiCredentialOriginsRequest(merchantId,
+            apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOrigins.
+     * Builds the ApiCall object for listMerchantApiCredentialOrigins.
      */
-    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
+    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareListMerchantApiCredentialOriginsRequest(
             final String merchantId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<AllowedOriginsResponse>, ApiException>()
@@ -136,12 +136,12 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> postMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOrigins(
+    public ApiResponse<AllowedOrigin> createMerchantApiCredentialOrigin(
             final String merchantId,
             final String apiCredentialId,
             final AllowedOrigin body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-                merchantId, apiCredentialId, body).execute();
+        return prepareCreateMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+                body).execute();
     }
 
     /**
@@ -156,22 +156,22 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> postMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> createMerchantApiCredentialOriginAsync(
             final String merchantId,
             final String apiCredentialId,
             final AllowedOrigin body) {
         try {
-            return preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-            merchantId, apiCredentialId, body).executeAsync();
+            return prepareCreateMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOrigins.
+     * Builds the ApiCall object for createMerchantApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> preparePostMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareCreateMerchantApiCredentialOriginRequest(
             final String merchantId,
             final String apiCredentialId,
             final AllowedOrigin body) {
@@ -233,12 +233,12 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginId(
+    public ApiResponse<Void> deleteMerchantApiCredentialOrigin(
             final String merchantId,
             final String apiCredentialId,
             final String originId) throws ApiException, IOException {
-        return prepareDeleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-                merchantId, apiCredentialId, originId).execute();
+        return prepareDeleteMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+                originId).execute();
     }
 
     /**
@@ -254,22 +254,22 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteMerchantApiCredentialOriginAsync(
             final String merchantId,
             final String apiCredentialId,
             final String originId) {
         try {
-            return prepareDeleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-            merchantId, apiCredentialId, originId).executeAsync();
+            return prepareDeleteMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+            originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginId.
+     * Builds the ApiCall object for deleteMerchantApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMerchantApiCredentialOriginRequest(
             final String merchantId,
             final String apiCredentialId,
             final String originId) {
@@ -324,12 +324,12 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginId(
+    public ApiResponse<AllowedOrigin> getMerchantApiCredentialOrigin(
             final String merchantId,
             final String apiCredentialId,
             final String originId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-                merchantId, apiCredentialId, originId).execute();
+        return prepareGetMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+                originId).execute();
     }
 
     /**
@@ -343,22 +343,22 @@ public final class AllowedoriginsMerchantlevelApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> getMerchantApiCredentialOriginAsync(
             final String merchantId,
             final String apiCredentialId,
             final String originId) {
         try {
-            return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-            merchantId, apiCredentialId, originId).executeAsync();
+            return prepareGetMerchantApiCredentialOriginRequest(merchantId, apiCredentialId,
+            originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginId.
+     * Builds the ApiCall object for getMerchantApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetMerchantApiCredentialOriginRequest(
             final String merchantId,
             final String apiCredentialId,
             final String originId) {

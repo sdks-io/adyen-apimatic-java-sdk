@@ -54,10 +54,10 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> getCompaniesCompanyIdTerminalLogos(
+    public ApiResponse<Logo> getCompanyTerminalLogo(
             final String companyId,
             final String model) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalLogosRequest(companyId, model).execute();
+        return prepareGetCompanyTerminalLogoRequest(companyId, model).execute();
     }
 
     /**
@@ -77,20 +77,20 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      *         V240mPlus, V400cPlus, V400m, e280, e285, e285p, S1E, S1EL, S1F2, S1L, S1U, S7T.
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> getCompaniesCompanyIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> getCompanyTerminalLogoAsync(
             final String companyId,
             final String model) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalLogosRequest(companyId, model).executeAsync();
+            return prepareGetCompanyTerminalLogoRequest(companyId, model).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalLogos.
+     * Builds the ApiCall object for getCompanyTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetCompaniesCompanyIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetCompanyTerminalLogoRequest(
             final String companyId,
             final String model) {
         return new ApiCall.Builder<ApiResponse<Logo>, ApiException>()
@@ -153,11 +153,11 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> patchCompaniesCompanyIdTerminalLogos(
+    public ApiResponse<Logo> updateCompanyTerminalLogo(
             final String companyId,
             final String model,
             final Logo body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdTerminalLogosRequest(companyId, model, body).execute();
+        return prepareUpdateCompanyTerminalLogoRequest(companyId, model, body).execute();
     }
 
     /**
@@ -179,22 +179,21 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> patchCompaniesCompanyIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> updateCompanyTerminalLogoAsync(
             final String companyId,
             final String model,
             final Logo body) {
         try {
-            return preparePatchCompaniesCompanyIdTerminalLogosRequest(companyId, model,
-            body).executeAsync();
+            return prepareUpdateCompanyTerminalLogoRequest(companyId, model, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdTerminalLogos.
+     * Builds the ApiCall object for updateCompanyTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> preparePatchCompaniesCompanyIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareUpdateCompanyTerminalLogoRequest(
             final String companyId,
             final String model,
             final Logo body) {
@@ -258,9 +257,9 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> getCompaniesCompanyIdTerminalSettings(
+    public ApiResponse<TerminalSettings> getCompanyTerminalSettings(
             final String companyId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalSettingsRequest(companyId).execute();
+        return prepareGetCompanyTerminalSettingsRequest(companyId).execute();
     }
 
     /**
@@ -278,19 +277,19 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @param  companyId  Required parameter: The unique identifier of the company account.
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> getCompaniesCompanyIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> getCompanyTerminalSettingsAsync(
             final String companyId) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalSettingsRequest(companyId).executeAsync();
+            return prepareGetCompanyTerminalSettingsRequest(companyId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalSettings.
+     * Builds the ApiCall object for getCompanyTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetCompaniesCompanyIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetCompanyTerminalSettingsRequest(
             final String companyId) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -350,10 +349,10 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> patchCompaniesCompanyIdTerminalSettings(
+    public ApiResponse<TerminalSettings> updateCompanyTerminalSettings(
             final String companyId,
             final TerminalSettings body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdTerminalSettingsRequest(companyId, body).execute();
+        return prepareUpdateCompanyTerminalSettingsRequest(companyId, body).execute();
     }
 
     /**
@@ -375,20 +374,20 @@ public final class TerminalsettingsCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> patchCompaniesCompanyIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> updateCompanyTerminalSettingsAsync(
             final String companyId,
             final TerminalSettings body) {
         try {
-            return preparePatchCompaniesCompanyIdTerminalSettingsRequest(companyId, body).executeAsync();
+            return prepareUpdateCompanyTerminalSettingsRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdTerminalSettings.
+     * Builds the ApiCall object for updateCompanyTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> preparePatchCompaniesCompanyIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareUpdateCompanyTerminalSettingsRequest(
             final String companyId,
             final TerminalSettings body) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()

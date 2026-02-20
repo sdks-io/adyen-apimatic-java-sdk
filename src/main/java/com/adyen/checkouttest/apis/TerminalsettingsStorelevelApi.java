@@ -54,12 +54,12 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> getMerchantsMerchantIdStoresReferenceTerminalLogos(
+    public ApiResponse<Logo> getMerchantStoreTerminalLogoByReference(
             final String merchantId,
             final String reference,
             final String model) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdStoresReferenceTerminalLogosRequest(merchantId,
-                reference, model).execute();
+        return prepareGetMerchantStoreTerminalLogoByReferenceRequest(merchantId, reference,
+                model).execute();
     }
 
     /**
@@ -79,12 +79,12 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      *         V240mPlus, V400cPlus, V400m, e280, e285, e285p, S1E, S1EL, S1F2, S1L, S1U, S7T.
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> getMerchantsMerchantIdStoresReferenceTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> getMerchantStoreTerminalLogoByReferenceAsync(
             final String merchantId,
             final String reference,
             final String model) {
         try {
-            return prepareGetMerchantsMerchantIdStoresReferenceTerminalLogosRequest(merchantId, reference,
+            return prepareGetMerchantStoreTerminalLogoByReferenceRequest(merchantId, reference,
             model).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -92,9 +92,9 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdStoresReferenceTerminalLogos.
+     * Builds the ApiCall object for getMerchantStoreTerminalLogoByReference.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetMerchantsMerchantIdStoresReferenceTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetMerchantStoreTerminalLogoByReferenceRequest(
             final String merchantId,
             final String reference,
             final String model) {
@@ -161,13 +161,13 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> patchMerchantsMerchantIdStoresReferenceTerminalLogos(
+    public ApiResponse<Logo> updateMerchantStoreTerminalLogoByReference(
             final String merchantId,
             final String reference,
             final String model,
             final Logo body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdStoresReferenceTerminalLogosRequest(merchantId,
-                reference, model, body).execute();
+        return prepareUpdateMerchantStoreTerminalLogoByReferenceRequest(merchantId, reference,
+                model, body).execute();
     }
 
     /**
@@ -190,23 +190,23 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> patchMerchantsMerchantIdStoresReferenceTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> updateMerchantStoreTerminalLogoByReferenceAsync(
             final String merchantId,
             final String reference,
             final String model,
             final Logo body) {
         try {
-            return preparePatchMerchantsMerchantIdStoresReferenceTerminalLogosRequest(merchantId, reference,
-            model, body).executeAsync();
+            return prepareUpdateMerchantStoreTerminalLogoByReferenceRequest(merchantId, reference, model,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdStoresReferenceTerminalLogos.
+     * Builds the ApiCall object for updateMerchantStoreTerminalLogoByReference.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> preparePatchMerchantsMerchantIdStoresReferenceTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareUpdateMerchantStoreTerminalLogoByReferenceRequest(
             final String merchantId,
             final String reference,
             final String model,
@@ -274,10 +274,10 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> getMerchantsMerchantIdStoresReferenceTerminalSettings(
+    public ApiResponse<TerminalSettings> getMerchantStoreTerminalSettingsByReference(
             final String merchantId,
             final String reference) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(merchantId,
+        return prepareGetMerchantStoreTerminalSettingsByReferenceRequest(merchantId,
                 reference).execute();
     }
 
@@ -297,11 +297,11 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  reference  Required parameter: The reference that identifies the store.
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> getMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> getMerchantStoreTerminalSettingsByReferenceAsync(
             final String merchantId,
             final String reference) {
         try {
-            return prepareGetMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(merchantId,
+            return prepareGetMerchantStoreTerminalSettingsByReferenceRequest(merchantId,
             reference).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -309,9 +309,9 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdStoresReferenceTerminalSettings.
+     * Builds the ApiCall object for getMerchantStoreTerminalSettingsByReference.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetMerchantStoreTerminalSettingsByReferenceRequest(
             final String merchantId,
             final String reference) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()
@@ -375,12 +375,12 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> patchMerchantsMerchantIdStoresReferenceTerminalSettings(
+    public ApiResponse<TerminalSettings> updateMerchantStoreTerminalSettingsByReference(
             final String merchantId,
             final String reference,
             final TerminalSettings body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(merchantId,
-                reference, body).execute();
+        return prepareUpdateMerchantStoreTerminalSettingsByReferenceRequest(merchantId, reference,
+                body).execute();
     }
 
     /**
@@ -403,22 +403,22 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> patchMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> updateMerchantStoreTerminalSettingsByReferenceAsync(
             final String merchantId,
             final String reference,
             final TerminalSettings body) {
         try {
-            return preparePatchMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(merchantId,
-            reference, body).executeAsync();
+            return prepareUpdateMerchantStoreTerminalSettingsByReferenceRequest(merchantId, reference,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdStoresReferenceTerminalSettings.
+     * Builds the ApiCall object for updateMerchantStoreTerminalSettingsByReference.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> preparePatchMerchantsMerchantIdStoresReferenceTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareUpdateMerchantStoreTerminalSettingsByReferenceRequest(
             final String merchantId,
             final String reference,
             final TerminalSettings body) {
@@ -483,10 +483,10 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> getStoresStoreIdTerminalLogos(
+    public ApiResponse<Logo> getStoreTerminalLogo(
             final String storeId,
             final String model) throws ApiException, IOException {
-        return prepareGetStoresStoreIdTerminalLogosRequest(storeId, model).execute();
+        return prepareGetStoreTerminalLogoRequest(storeId, model).execute();
     }
 
     /**
@@ -505,20 +505,20 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      *         V240mPlus, V400cPlus, V400m, e280, e285, e285p, S1E, S1EL, S1F2, S1L, S1U, S7T.
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> getStoresStoreIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> getStoreTerminalLogoAsync(
             final String storeId,
             final String model) {
         try {
-            return prepareGetStoresStoreIdTerminalLogosRequest(storeId, model).executeAsync();
+            return prepareGetStoreTerminalLogoRequest(storeId, model).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getStoresStoreIdTerminalLogos.
+     * Builds the ApiCall object for getStoreTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetStoresStoreIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareGetStoreTerminalLogoRequest(
             final String storeId,
             final String model) {
         return new ApiCall.Builder<ApiResponse<Logo>, ApiException>()
@@ -581,11 +581,11 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Logo> patchStoresStoreIdTerminalLogos(
+    public ApiResponse<Logo> updateStoreTerminalLogo(
             final String storeId,
             final String model,
             final Logo body) throws ApiException, IOException {
-        return preparePatchStoresStoreIdTerminalLogosRequest(storeId, model, body).execute();
+        return prepareUpdateStoreTerminalLogoRequest(storeId, model, body).execute();
     }
 
     /**
@@ -607,21 +607,21 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Logo wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Logo>> patchStoresStoreIdTerminalLogosAsync(
+    public CompletableFuture<ApiResponse<Logo>> updateStoreTerminalLogoAsync(
             final String storeId,
             final String model,
             final Logo body) {
         try {
-            return preparePatchStoresStoreIdTerminalLogosRequest(storeId, model, body).executeAsync();
+            return prepareUpdateStoreTerminalLogoRequest(storeId, model, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchStoresStoreIdTerminalLogos.
+     * Builds the ApiCall object for updateStoreTerminalLogo.
      */
-    private ApiCall<ApiResponse<Logo>, ApiException> preparePatchStoresStoreIdTerminalLogosRequest(
+    private ApiCall<ApiResponse<Logo>, ApiException> prepareUpdateStoreTerminalLogoRequest(
             final String storeId,
             final String model,
             final Logo body) {
@@ -685,9 +685,9 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> getStoresStoreIdTerminalSettings(
+    public ApiResponse<TerminalSettings> getStoreTerminalSettings(
             final String storeId) throws ApiException, IOException {
-        return prepareGetStoresStoreIdTerminalSettingsRequest(storeId).execute();
+        return prepareGetStoreTerminalSettingsRequest(storeId).execute();
     }
 
     /**
@@ -705,19 +705,19 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> getStoresStoreIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> getStoreTerminalSettingsAsync(
             final String storeId) {
         try {
-            return prepareGetStoresStoreIdTerminalSettingsRequest(storeId).executeAsync();
+            return prepareGetStoreTerminalSettingsRequest(storeId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getStoresStoreIdTerminalSettings.
+     * Builds the ApiCall object for getStoreTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetStoresStoreIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareGetStoreTerminalSettingsRequest(
             final String storeId) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -777,10 +777,10 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalSettings> patchStoresStoreIdTerminalSettings(
+    public ApiResponse<TerminalSettings> updateStoreTerminalSettings(
             final String storeId,
             final TerminalSettings body) throws ApiException, IOException {
-        return preparePatchStoresStoreIdTerminalSettingsRequest(storeId, body).execute();
+        return prepareUpdateStoreTerminalSettingsRequest(storeId, body).execute();
     }
 
     /**
@@ -802,20 +802,20 @@ public final class TerminalsettingsStorelevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalSettings wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalSettings>> patchStoresStoreIdTerminalSettingsAsync(
+    public CompletableFuture<ApiResponse<TerminalSettings>> updateStoreTerminalSettingsAsync(
             final String storeId,
             final TerminalSettings body) {
         try {
-            return preparePatchStoresStoreIdTerminalSettingsRequest(storeId, body).executeAsync();
+            return prepareUpdateStoreTerminalSettingsRequest(storeId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchStoresStoreIdTerminalSettings.
+     * Builds the ApiCall object for updateStoreTerminalSettings.
      */
-    private ApiCall<ApiResponse<TerminalSettings>, ApiException> preparePatchStoresStoreIdTerminalSettingsRequest(
+    private ApiCall<ApiResponse<TerminalSettings>, ApiException> prepareUpdateStoreTerminalSettingsRequest(
             final String storeId,
             final TerminalSettings body) {
         return new ApiCall.Builder<ApiResponse<TerminalSettings>, ApiException>()

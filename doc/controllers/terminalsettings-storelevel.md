@@ -10,17 +10,17 @@ TerminalsettingsStorelevelApi terminalsettingsStorelevelApi = client.getTerminal
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Stores-Reference-Terminal Logos](../../doc/controllers/terminalsettings-storelevel.md#get-merchants-merchant-id-stores-reference-terminal-logos)
-* [Patch-Merchants-Merchant Id-Stores-Reference-Terminal Logos](../../doc/controllers/terminalsettings-storelevel.md#patch-merchants-merchant-id-stores-reference-terminal-logos)
-* [Get-Merchants-Merchant Id-Stores-Reference-Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#get-merchants-merchant-id-stores-reference-terminal-settings)
-* [Patch-Merchants-Merchant Id-Stores-Reference-Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#patch-merchants-merchant-id-stores-reference-terminal-settings)
-* [Get-Stores-Store Id-Terminal Logos](../../doc/controllers/terminalsettings-storelevel.md#get-stores-store-id-terminal-logos)
-* [Patch-Stores-Store Id-Terminal Logos](../../doc/controllers/terminalsettings-storelevel.md#patch-stores-store-id-terminal-logos)
-* [Get-Stores-Store Id-Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#get-stores-store-id-terminal-settings)
-* [Patch-Stores-Store Id-Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#patch-stores-store-id-terminal-settings)
+* [Get Merchant Store Terminal Logo by Reference](../../doc/controllers/terminalsettings-storelevel.md#get-merchant-store-terminal-logo-by-reference)
+* [Update Merchant Store Terminal Logo by Reference](../../doc/controllers/terminalsettings-storelevel.md#update-merchant-store-terminal-logo-by-reference)
+* [Get Merchant Store Terminal Settings by Reference](../../doc/controllers/terminalsettings-storelevel.md#get-merchant-store-terminal-settings-by-reference)
+* [Update Merchant Store Terminal Settings by Reference](../../doc/controllers/terminalsettings-storelevel.md#update-merchant-store-terminal-settings-by-reference)
+* [Get Store Terminal Logo](../../doc/controllers/terminalsettings-storelevel.md#get-store-terminal-logo)
+* [Update Store Terminal Logo](../../doc/controllers/terminalsettings-storelevel.md#update-store-terminal-logo)
+* [Get Store Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#get-store-terminal-settings)
+* [Update Store Terminal Settings](../../doc/controllers/terminalsettings-storelevel.md#update-store-terminal-settings)
 
 
-# Get-Merchants-Merchant Id-Stores-Reference-Terminal Logos
+# Get Merchant Store Terminal Logo by Reference
 
 Returns the logo that is configured for a specific payment terminal model at the store identified in the path.
 The logo is returned as a Base64-encoded string. You need to Base64-decode the string to get the actual image file.
@@ -34,7 +34,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> getMerchantsMerchantIdStoresReferenceTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> getMerchantStoreTerminalLogoByReferenceAsync(
     final String merchantId,
     final String reference,
     final String model)
@@ -63,7 +63,7 @@ String merchantId = "merchantId6";
 String reference = "reference4";
 String model = "model2";
 
-terminalsettingsStorelevelApi.getMerchantsMerchantIdStoresReferenceTerminalLogosAsync(merchantId, reference, model).thenAccept(result -> {
+terminalsettingsStorelevelApi.getMerchantStoreTerminalLogoByReferenceAsync(merchantId, reference, model).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -100,7 +100,7 @@ terminalsettingsStorelevelApi.getMerchantsMerchantIdStoresReferenceTerminalLogos
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Stores-Reference-Terminal Logos
+# Update Merchant Store Terminal Logo by Reference
 
 Updates the logo that is configured for a specific payment terminal model at the store identified in the path. You can update the logo for only one terminal model at a time.
 This logo applies to all terminals of the specified model under the store, unless a different logo is configured for an individual terminal.
@@ -115,7 +115,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> patchMerchantsMerchantIdStoresReferenceTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> updateMerchantStoreTerminalLogoByReferenceAsync(
     final String merchantId,
     final String reference,
     final String model,
@@ -149,7 +149,7 @@ Logo body = new Logo.Builder()
     .data("")
     .build();
 
-terminalsettingsStorelevelApi.patchMerchantsMerchantIdStoresReferenceTerminalLogosAsync(merchantId, reference, model, body).thenAccept(result -> {
+terminalsettingsStorelevelApi.updateMerchantStoreTerminalLogoByReferenceAsync(merchantId, reference, model, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -186,7 +186,7 @@ terminalsettingsStorelevelApi.patchMerchantsMerchantIdStoresReferenceTerminalLog
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Stores-Reference-Terminal Settings
+# Get Merchant Store Terminal Settings by Reference
 
 Returns the payment terminal settings that are configured for the store identified in the path. These settings apply to all terminals under the store unless different values are configured for an individual terminal.
 
@@ -202,7 +202,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> getMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> getMerchantStoreTerminalSettingsByReferenceAsync(
     final String merchantId,
     final String reference)
 ```
@@ -228,7 +228,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String reference = "reference4";
 
-terminalsettingsStorelevelApi.getMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(merchantId, reference).thenAccept(result -> {
+terminalsettingsStorelevelApi.getMerchantStoreTerminalSettingsByReferenceAsync(merchantId, reference).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -352,7 +352,7 @@ terminalsettingsStorelevelApi.getMerchantsMerchantIdStoresReferenceTerminalSetti
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Stores-Reference-Terminal Settings
+# Update Merchant Store Terminal Settings by Reference
 
 Updates payment terminal settings for the store identified in the path. These settings apply to all terminals under the store, unless different values are configured for an individual terminal.
 
@@ -371,7 +371,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> patchMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> updateMerchantStoreTerminalSettingsByReferenceAsync(
     final String merchantId,
     final String reference,
     final TerminalSettings body)
@@ -446,7 +446,7 @@ TerminalSettings body = new TerminalSettings.Builder()
         .build())
     .build();
 
-terminalsettingsStorelevelApi.patchMerchantsMerchantIdStoresReferenceTerminalSettingsAsync(merchantId, reference, body).thenAccept(result -> {
+terminalsettingsStorelevelApi.updateMerchantStoreTerminalSettingsByReferenceAsync(merchantId, reference, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -593,7 +593,7 @@ terminalsettingsStorelevelApi.patchMerchantsMerchantIdStoresReferenceTerminalSet
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Stores-Store Id-Terminal Logos
+# Get Store Terminal Logo
 
 Returns the logo that is configured for a specific payment terminal model at the store identified in the path.
 The logo is returned as a Base64-encoded string. You need to Base64-decode the string to get the actual image file.
@@ -607,7 +607,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> getStoresStoreIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> getStoreTerminalLogoAsync(
     final String storeId,
     final String model)
 ```
@@ -633,7 +633,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String storeId = "storeId6";
 String model = "model2";
 
-terminalsettingsStorelevelApi.getStoresStoreIdTerminalLogosAsync(storeId, model).thenAccept(result -> {
+terminalsettingsStorelevelApi.getStoreTerminalLogoAsync(storeId, model).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -670,7 +670,7 @@ terminalsettingsStorelevelApi.getStoresStoreIdTerminalLogosAsync(storeId, model)
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Stores-Store Id-Terminal Logos
+# Update Store Terminal Logo
 
 Updates the logo that is configured for a specific payment terminal model at the store identified in the path. You can update the logo for only one terminal model at a time.
 This logo applies to all terminals of the specified model under the store, unless a different logo is configured for an individual terminal.
@@ -685,7 +685,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> patchStoresStoreIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> updateStoreTerminalLogoAsync(
     final String storeId,
     final String model,
     final Logo body)
@@ -716,7 +716,7 @@ Logo body = new Logo.Builder()
     .data("")
     .build();
 
-terminalsettingsStorelevelApi.patchStoresStoreIdTerminalLogosAsync(storeId, model, body).thenAccept(result -> {
+terminalsettingsStorelevelApi.updateStoreTerminalLogoAsync(storeId, model, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -753,7 +753,7 @@ terminalsettingsStorelevelApi.patchStoresStoreIdTerminalLogosAsync(storeId, mode
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Stores-Store Id-Terminal Settings
+# Get Store Terminal Settings
 
 Returns the payment terminal settings that are configured for the store identified in the path. These settings apply to all terminals under the store unless different values are configured for an individual terminal.
 
@@ -769,7 +769,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> getStoresStoreIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> getStoreTerminalSettingsAsync(
     final String storeId)
 ```
 
@@ -792,7 +792,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String storeId = "storeId6";
 
-terminalsettingsStorelevelApi.getStoresStoreIdTerminalSettingsAsync(storeId).thenAccept(result -> {
+terminalsettingsStorelevelApi.getStoreTerminalSettingsAsync(storeId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -942,7 +942,7 @@ terminalsettingsStorelevelApi.getStoresStoreIdTerminalSettingsAsync(storeId).the
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Stores-Store Id-Terminal Settings
+# Update Store Terminal Settings
 
 Updates payment terminal settings for the store identified in the path. These settings apply to all terminals under the store, unless different values are configured for an individual terminal.
 
@@ -961,7 +961,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> patchStoresStoreIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> updateStoreTerminalSettingsAsync(
     final String storeId,
     final TerminalSettings body)
 ```
@@ -1035,7 +1035,7 @@ TerminalSettings body = new TerminalSettings.Builder()
         .build())
     .build();
 
-terminalsettingsStorelevelApi.patchStoresStoreIdTerminalSettingsAsync(storeId, body).thenAccept(result -> {
+terminalsettingsStorelevelApi.updateStoreTerminalSettingsAsync(storeId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

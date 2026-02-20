@@ -10,13 +10,13 @@ AllowedoriginsMerchantlevelApi allowedoriginsMerchantlevelApi = client.getAllowe
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins](../../doc/controllers/allowedorigins-merchantlevel.md#get-merchants-merchant-id-api-credentials-api-credential-id-allowed-origins)
-* [Post-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins](../../doc/controllers/allowedorigins-merchantlevel.md#post-merchants-merchant-id-api-credentials-api-credential-id-allowed-origins)
-* [Delete-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id](../../doc/controllers/allowedorigins-merchantlevel.md#delete-merchants-merchant-id-api-credentials-api-credential-id-allowed-origins-origin-id)
-* [Get-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id](../../doc/controllers/allowedorigins-merchantlevel.md#get-merchants-merchant-id-api-credentials-api-credential-id-allowed-origins-origin-id)
+* [List Merchant Api Credential Origins](../../doc/controllers/allowedorigins-merchantlevel.md#list-merchant-api-credential-origins)
+* [Create Merchant Api Credential Origin](../../doc/controllers/allowedorigins-merchantlevel.md#create-merchant-api-credential-origin)
+* [Delete Merchant Api Credential Origin](../../doc/controllers/allowedorigins-merchantlevel.md#delete-merchant-api-credential-origin)
+* [Get Merchant Api Credential Origin](../../doc/controllers/allowedorigins-merchantlevel.md#get-merchant-api-credential-origin)
 
 
-# Get-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins
+# List Merchant Api Credential Origins
 
 Returns the list of [allowed origins](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) for the API credential identified in the path.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOriginsResponse>> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+CompletableFuture<ApiResponse<AllowedOriginsResponse>> listMerchantApiCredentialOriginsAsync(
     final String merchantId,
     final String apiCredentialId)
 ```
@@ -51,7 +51,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String apiCredentialId = "apiCredentialId8";
 
-allowedoriginsMerchantlevelApi.getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(merchantId, apiCredentialId).thenAccept(result -> {
+allowedoriginsMerchantlevelApi.listMerchantApiCredentialOriginsAsync(merchantId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -107,7 +107,7 @@ allowedoriginsMerchantlevelApi.getMerchantsMerchantIdApiCredentialsApiCredential
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins
+# Create Merchant Api Credential Origin
 
 Adds a new [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) to the API credential's list of allowed origins.
 
@@ -116,7 +116,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> postMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> createMerchantApiCredentialOriginAsync(
     final String merchantId,
     final String apiCredentialId,
     final AllowedOrigin body)
@@ -148,7 +148,7 @@ AllowedOrigin body = new AllowedOrigin.Builder(
 )
 .build();
 
-allowedoriginsMerchantlevelApi.postMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsAsync(merchantId, apiCredentialId, body).thenAccept(result -> {
+allowedoriginsMerchantlevelApi.createMerchantApiCredentialOriginAsync(merchantId, apiCredentialId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -190,7 +190,7 @@ allowedoriginsMerchantlevelApi.postMerchantsMerchantIdApiCredentialsApiCredentia
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id
+# Delete Merchant Api Credential Origin
 
 Removes the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) identified in the path. As soon as an allowed origin is removed, we no longer accept client-side requests from that domain.
 
@@ -199,7 +199,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteMerchantApiCredentialOriginAsync(
     final String merchantId,
     final String apiCredentialId,
     final String originId)
@@ -228,7 +228,7 @@ String merchantId = "merchantId6";
 String apiCredentialId = "apiCredentialId8";
 String originId = "originId6";
 
-allowedoriginsMerchantlevelApi.deleteMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(merchantId, apiCredentialId, originId).thenAccept(result -> {
+allowedoriginsMerchantlevelApi.deleteMerchantApiCredentialOriginAsync(merchantId, apiCredentialId, originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -257,7 +257,7 @@ allowedoriginsMerchantlevelApi.deleteMerchantsMerchantIdApiCredentialsApiCredent
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Api Credentials-Api Credential Id-Allowed Origins-Origin Id
+# Get Merchant Api Credential Origin
 
 Returns the [allowed origin](https://docs.adyen.com/development-resources/client-side-authentication#allowed-origins) identified in the path.
 
@@ -266,7 +266,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<AllowedOrigin>> getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+CompletableFuture<ApiResponse<AllowedOrigin>> getMerchantApiCredentialOriginAsync(
     final String merchantId,
     final String apiCredentialId,
     final String originId)
@@ -295,7 +295,7 @@ String merchantId = "merchantId6";
 String apiCredentialId = "apiCredentialId8";
 String originId = "originId6";
 
-allowedoriginsMerchantlevelApi.getMerchantsMerchantIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(merchantId, apiCredentialId, originId).thenAccept(result -> {
+allowedoriginsMerchantlevelApi.getMerchantApiCredentialOriginAsync(merchantId, apiCredentialId, originId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

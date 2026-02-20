@@ -9,7 +9,7 @@ ClientkeyCompanylevelApi clientkeyCompanylevelApi = client.getClientkeyCompanyle
 `ClientkeyCompanylevelApi`
 
 
-# Post-Companies-Company Id-Api Credentials-Api Credential Id-Generate Client Key
+# Generate Company Client Key
 
 Returns a new [client key](https://docs.adyen.com/development-resources/client-side-authentication#how-it-works) for the API credential identified in the path. You can use the new client key a few minutes after generating it. The old client key stops working 24 hours after generating a new one.
 
@@ -18,7 +18,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(
+CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateCompanyClientKeyAsync(
     final String companyId,
     final String apiCredentialId)
 ```
@@ -44,7 +44,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 
-clientkeyCompanylevelApi.postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(companyId, apiCredentialId).thenAccept(result -> {
+clientkeyCompanylevelApi.generateCompanyClientKeyAsync(companyId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

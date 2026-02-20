@@ -10,14 +10,14 @@ PayoutsettingsMerchantlevelApi payoutsettingsMerchantlevelApi = client.getPayout
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Payout Settings](../../doc/controllers/payoutsettings-merchantlevel.md#get-merchants-merchant-id-payout-settings)
-* [Post-Merchants-Merchant Id-Payout Settings](../../doc/controllers/payoutsettings-merchantlevel.md#post-merchants-merchant-id-payout-settings)
-* [Delete-Merchants-Merchant Id-Payout Settings-Payout Settings Id](../../doc/controllers/payoutsettings-merchantlevel.md#delete-merchants-merchant-id-payout-settings-payout-settings-id)
-* [Get-Merchants-Merchant Id-Payout Settings-Payout Settings Id](../../doc/controllers/payoutsettings-merchantlevel.md#get-merchants-merchant-id-payout-settings-payout-settings-id)
-* [Patch-Merchants-Merchant Id-Payout Settings-Payout Settings Id](../../doc/controllers/payoutsettings-merchantlevel.md#patch-merchants-merchant-id-payout-settings-payout-settings-id)
+* [List Payout Settings](../../doc/controllers/payoutsettings-merchantlevel.md#list-payout-settings)
+* [Create Payout Setting](../../doc/controllers/payoutsettings-merchantlevel.md#create-payout-setting)
+* [Delete Payout Setting](../../doc/controllers/payoutsettings-merchantlevel.md#delete-payout-setting)
+* [Get Payout Setting](../../doc/controllers/payoutsettings-merchantlevel.md#get-payout-setting)
+* [Update Payout Setting](../../doc/controllers/payoutsettings-merchantlevel.md#update-payout-setting)
 
 
-# Get-Merchants-Merchant Id-Payout Settings
+# List Payout Settings
 
 Returns the list of payout settings for the merchant account identified in the path.
 
@@ -28,7 +28,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Payout account settings read
 
 ```java
-CompletableFuture<ApiResponse<PayoutSettingsResponse>> getMerchantsMerchantIdPayoutSettingsAsync(
+CompletableFuture<ApiResponse<PayoutSettingsResponse>> listPayoutSettingsAsync(
     final String merchantId)
 ```
 
@@ -51,7 +51,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-payoutsettingsMerchantlevelApi.getMerchantsMerchantIdPayoutSettingsAsync(merchantId).thenAccept(result -> {
+payoutsettingsMerchantlevelApi.listPayoutSettingsAsync(merchantId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -80,7 +80,7 @@ payoutsettingsMerchantlevelApi.getMerchantsMerchantIdPayoutSettingsAsync(merchan
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Payout Settings
+# Create Payout Setting
 
 Sends a request to add a payout setting for the merchant account specified in the path. A payout setting links the merchant account to the [transfer instrument](https://docs.adyen.com/api-explorer/#/legalentity/latest/post/transferInstruments) that contains the details of the payout bank account. Adyen verifies the bank account before allowing and enabling the payout setting.
 
@@ -93,7 +93,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Payout account settings read and write
 
 ```java
-CompletableFuture<ApiResponse<PayoutSettings>> postMerchantsMerchantIdPayoutSettingsAsync(
+CompletableFuture<ApiResponse<PayoutSettings>> createPayoutSettingAsync(
     final String merchantId,
     final PayoutSettingsRequest body)
 ```
@@ -117,7 +117,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 
 ```java
 String merchantId = "merchantId6";
-payoutsettingsMerchantlevelApi.postMerchantsMerchantIdPayoutSettingsAsync(merchantId, null).thenAccept(result -> {
+payoutsettingsMerchantlevelApi.createPayoutSettingAsync(merchantId, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -146,7 +146,7 @@ payoutsettingsMerchantlevelApi.postMerchantsMerchantIdPayoutSettingsAsync(mercha
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Merchants-Merchant Id-Payout Settings-Payout Settings Id
+# Delete Payout Setting
 
 Deletes the payout setting identified in the path.
 
@@ -157,7 +157,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Payout account settings read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+CompletableFuture<ApiResponse<Void>> deletePayoutSettingAsync(
     final String merchantId,
     final String payoutSettingsId)
 ```
@@ -183,7 +183,7 @@ CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdPayoutSettingsPayo
 String merchantId = "merchantId6";
 String payoutSettingsId = "payoutSettingsId6";
 
-payoutsettingsMerchantlevelApi.deleteMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(merchantId, payoutSettingsId).thenAccept(result -> {
+payoutsettingsMerchantlevelApi.deletePayoutSettingAsync(merchantId, payoutSettingsId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -212,7 +212,7 @@ payoutsettingsMerchantlevelApi.deleteMerchantsMerchantIdPayoutSettingsPayoutSett
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Payout Settings-Payout Settings Id
+# Get Payout Setting
 
 Returns the payout setting identified in the path.
 
@@ -223,7 +223,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Payout account settings read
 
 ```java
-CompletableFuture<ApiResponse<PayoutSettings>> getMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+CompletableFuture<ApiResponse<PayoutSettings>> getPayoutSettingAsync(
     final String merchantId,
     final String payoutSettingsId)
 ```
@@ -249,7 +249,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String payoutSettingsId = "payoutSettingsId6";
 
-payoutsettingsMerchantlevelApi.getMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(merchantId, payoutSettingsId).thenAccept(result -> {
+payoutsettingsMerchantlevelApi.getPayoutSettingAsync(merchantId, payoutSettingsId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -278,7 +278,7 @@ payoutsettingsMerchantlevelApi.getMerchantsMerchantIdPayoutSettingsPayoutSetting
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Payout Settings-Payout Settings Id
+# Update Payout Setting
 
 Updates the payout setting identified in the path. You can enable or disable the payout setting.
 
@@ -289,7 +289,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Payout account settings read and write
 
 ```java
-CompletableFuture<ApiResponse<PayoutSettings>> patchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(
+CompletableFuture<ApiResponse<PayoutSettings>> updatePayoutSettingAsync(
     final String merchantId,
     final String payoutSettingsId,
     final UpdatePayoutSettingsRequest body)
@@ -316,7 +316,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 String payoutSettingsId = "payoutSettingsId6";
-payoutsettingsMerchantlevelApi.patchMerchantsMerchantIdPayoutSettingsPayoutSettingsIdAsync(merchantId, payoutSettingsId, null).thenAccept(result -> {
+payoutsettingsMerchantlevelApi.updatePayoutSettingAsync(merchantId, payoutSettingsId, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

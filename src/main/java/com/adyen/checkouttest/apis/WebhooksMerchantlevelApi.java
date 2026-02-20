@@ -55,12 +55,11 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListWebhooksResponse> getMerchantsMerchantIdWebhooks(
+    public ApiResponse<ListWebhooksResponse> listMerchantWebhooks(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdWebhooksRequest(merchantId, pageNumber,
-                pageSize).execute();
+        return prepareListMerchantWebhooksRequest(merchantId, pageNumber, pageSize).execute();
     }
 
     /**
@@ -76,22 +75,21 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListWebhooksResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListWebhooksResponse>> getMerchantsMerchantIdWebhooksAsync(
+    public CompletableFuture<ApiResponse<ListWebhooksResponse>> listMerchantWebhooksAsync(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetMerchantsMerchantIdWebhooksRequest(merchantId, pageNumber,
-            pageSize).executeAsync();
+            return prepareListMerchantWebhooksRequest(merchantId, pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdWebhooks.
+     * Builds the ApiCall object for listMerchantWebhooks.
      */
-    private ApiCall<ApiResponse<ListWebhooksResponse>, ApiException> prepareGetMerchantsMerchantIdWebhooksRequest(
+    private ApiCall<ApiResponse<ListWebhooksResponse>, ApiException> prepareListMerchantWebhooksRequest(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) {
@@ -148,10 +146,10 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> postMerchantsMerchantIdWebhooks(
+    public ApiResponse<Webhook> createMerchantWebhook(
             final String merchantId,
             final CreateMerchantWebhookRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdWebhooksRequest(merchantId, body).execute();
+        return prepareCreateMerchantWebhookRequest(merchantId, body).execute();
     }
 
     /**
@@ -164,20 +162,20 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> postMerchantsMerchantIdWebhooksAsync(
+    public CompletableFuture<ApiResponse<Webhook>> createMerchantWebhookAsync(
             final String merchantId,
             final CreateMerchantWebhookRequest body) {
         try {
-            return preparePostMerchantsMerchantIdWebhooksRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantWebhookRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdWebhooks.
+     * Builds the ApiCall object for createMerchantWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> preparePostMerchantsMerchantIdWebhooksRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareCreateMerchantWebhookRequest(
             final String merchantId,
             final CreateMerchantWebhookRequest body) {
         return new ApiCall.Builder<ApiResponse<Webhook>, ApiException>()
@@ -232,11 +230,10 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteMerchantsMerchantIdWebhooksWebhookId(
+    public ApiResponse<Void> deleteMerchantWebhook(
             final String merchantId,
             final String webhookId) throws ApiException, IOException {
-        return prepareDeleteMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId,
-                webhookId).execute();
+        return prepareDeleteMerchantWebhookRequest(merchantId, webhookId).execute();
     }
 
     /**
@@ -248,21 +245,20 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  webhookId  Required parameter: Unique identifier of the webhook configuration.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteMerchantWebhookAsync(
             final String merchantId,
             final String webhookId) {
         try {
-            return prepareDeleteMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId,
-            webhookId).executeAsync();
+            return prepareDeleteMerchantWebhookRequest(merchantId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMerchantsMerchantIdWebhooksWebhookId.
+     * Builds the ApiCall object for deleteMerchantWebhook.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMerchantsMerchantIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteMerchantWebhookRequest(
             final String merchantId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<Void>, ApiException>()
@@ -312,11 +308,10 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> getMerchantsMerchantIdWebhooksWebhookId(
+    public ApiResponse<Webhook> getMerchantWebhook(
             final String merchantId,
             final String webhookId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId,
-                webhookId).execute();
+        return prepareGetMerchantWebhookRequest(merchantId, webhookId).execute();
     }
 
     /**
@@ -328,21 +323,20 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  webhookId  Required parameter: Unique identifier of the webhook configuration.
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> getMerchantsMerchantIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Webhook>> getMerchantWebhookAsync(
             final String merchantId,
             final String webhookId) {
         try {
-            return prepareGetMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId,
-            webhookId).executeAsync();
+            return prepareGetMerchantWebhookRequest(merchantId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdWebhooksWebhookId.
+     * Builds the ApiCall object for getMerchantWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> prepareGetMerchantsMerchantIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareGetMerchantWebhookRequest(
             final String merchantId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<Webhook>, ApiException>()
@@ -398,12 +392,11 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> patchMerchantsMerchantIdWebhooksWebhookId(
+    public ApiResponse<Webhook> updateMerchantWebhook(
             final String merchantId,
             final String webhookId,
             final UpdateMerchantWebhookRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId, webhookId,
-                body).execute();
+        return prepareUpdateMerchantWebhookRequest(merchantId, webhookId, body).execute();
     }
 
     /**
@@ -418,22 +411,21 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> patchMerchantsMerchantIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Webhook>> updateMerchantWebhookAsync(
             final String merchantId,
             final String webhookId,
             final UpdateMerchantWebhookRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdWebhooksWebhookIdRequest(merchantId, webhookId,
-            body).executeAsync();
+            return prepareUpdateMerchantWebhookRequest(merchantId, webhookId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdWebhooksWebhookId.
+     * Builds the ApiCall object for updateMerchantWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> preparePatchMerchantsMerchantIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareUpdateMerchantWebhookRequest(
             final String merchantId,
             final String webhookId,
             final UpdateMerchantWebhookRequest body) {
@@ -496,11 +488,10 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<GenerateHmacKeyResponse> postMerchantsMerchantIdWebhooksWebhookIdGenerateHmac(
+    public ApiResponse<GenerateHmacKeyResponse> generateMerchantWebhookHmac(
             final String merchantId,
             final String webhookId) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdWebhooksWebhookIdGenerateHmacRequest(merchantId,
-                webhookId).execute();
+        return prepareGenerateMerchantWebhookHmacRequest(merchantId, webhookId).execute();
     }
 
     /**
@@ -517,21 +508,20 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  webhookId  Required parameter:
      * @return    Returns the GenerateHmacKeyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> postMerchantsMerchantIdWebhooksWebhookIdGenerateHmacAsync(
+    public CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> generateMerchantWebhookHmacAsync(
             final String merchantId,
             final String webhookId) {
         try {
-            return preparePostMerchantsMerchantIdWebhooksWebhookIdGenerateHmacRequest(merchantId,
-            webhookId).executeAsync();
+            return prepareGenerateMerchantWebhookHmacRequest(merchantId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdWebhooksWebhookIdGenerateHmac.
+     * Builds the ApiCall object for generateMerchantWebhookHmac.
      */
-    private ApiCall<ApiResponse<GenerateHmacKeyResponse>, ApiException> preparePostMerchantsMerchantIdWebhooksWebhookIdGenerateHmacRequest(
+    private ApiCall<ApiResponse<GenerateHmacKeyResponse>, ApiException> prepareGenerateMerchantWebhookHmacRequest(
             final String merchantId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<GenerateHmacKeyResponse>, ApiException>()
@@ -590,12 +580,11 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TestWebhookResponse> postMerchantsMerchantIdWebhooksWebhookIdTest(
+    public ApiResponse<TestWebhookResponse> testMerchantWebhook(
             final String merchantId,
             final String webhookId,
             final TestWebhookRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdWebhooksWebhookIdTestRequest(merchantId, webhookId,
-                body).execute();
+        return prepareTestMerchantWebhookRequest(merchantId, webhookId, body).execute();
     }
 
     /**
@@ -613,22 +602,21 @@ public final class WebhooksMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TestWebhookResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TestWebhookResponse>> postMerchantsMerchantIdWebhooksWebhookIdTestAsync(
+    public CompletableFuture<ApiResponse<TestWebhookResponse>> testMerchantWebhookAsync(
             final String merchantId,
             final String webhookId,
             final TestWebhookRequest body) {
         try {
-            return preparePostMerchantsMerchantIdWebhooksWebhookIdTestRequest(merchantId, webhookId,
-            body).executeAsync();
+            return prepareTestMerchantWebhookRequest(merchantId, webhookId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdWebhooksWebhookIdTest.
+     * Builds the ApiCall object for testMerchantWebhook.
      */
-    private ApiCall<ApiResponse<TestWebhookResponse>, ApiException> preparePostMerchantsMerchantIdWebhooksWebhookIdTestRequest(
+    private ApiCall<ApiResponse<TestWebhookResponse>, ApiException> prepareTestMerchantWebhookRequest(
             final String merchantId,
             final String webhookId,
             final TestWebhookRequest body) {

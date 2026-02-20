@@ -53,12 +53,11 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListMerchantApiCredentialsResponse> getMerchantsMerchantIdApiCredentials(
+    public ApiResponse<ListMerchantApiCredentialsResponse> listMerchantApiCredentials(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdApiCredentialsRequest(merchantId, pageNumber,
-                pageSize).execute();
+        return prepareListMerchantApiCredentialsRequest(merchantId, pageNumber, pageSize).execute();
     }
 
     /**
@@ -74,12 +73,12 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListMerchantApiCredentialsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListMerchantApiCredentialsResponse>> getMerchantsMerchantIdApiCredentialsAsync(
+    public CompletableFuture<ApiResponse<ListMerchantApiCredentialsResponse>> listMerchantApiCredentialsAsync(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetMerchantsMerchantIdApiCredentialsRequest(merchantId, pageNumber,
+            return prepareListMerchantApiCredentialsRequest(merchantId, pageNumber,
             pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -87,9 +86,9 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdApiCredentials.
+     * Builds the ApiCall object for listMerchantApiCredentials.
      */
-    private ApiCall<ApiResponse<ListMerchantApiCredentialsResponse>, ApiException> prepareGetMerchantsMerchantIdApiCredentialsRequest(
+    private ApiCall<ApiResponse<ListMerchantApiCredentialsResponse>, ApiException> prepareListMerchantApiCredentialsRequest(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize) {
@@ -156,10 +155,10 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateApiCredentialResponse> postMerchantsMerchantIdApiCredentials(
+    public ApiResponse<CreateApiCredentialResponse> createMerchantApiCredential(
             final String merchantId,
             final CreateMerchantApiCredentialRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdApiCredentialsRequest(merchantId, body).execute();
+        return prepareCreateMerchantApiCredentialRequest(merchantId, body).execute();
     }
 
     /**
@@ -182,20 +181,20 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateApiCredentialResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateApiCredentialResponse>> postMerchantsMerchantIdApiCredentialsAsync(
+    public CompletableFuture<ApiResponse<CreateApiCredentialResponse>> createMerchantApiCredentialAsync(
             final String merchantId,
             final CreateMerchantApiCredentialRequest body) {
         try {
-            return preparePostMerchantsMerchantIdApiCredentialsRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantApiCredentialRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdApiCredentials.
+     * Builds the ApiCall object for createMerchantApiCredential.
      */
-    private ApiCall<ApiResponse<CreateApiCredentialResponse>, ApiException> preparePostMerchantsMerchantIdApiCredentialsRequest(
+    private ApiCall<ApiResponse<CreateApiCredentialResponse>, ApiException> prepareCreateMerchantApiCredentialRequest(
             final String merchantId,
             final CreateMerchantApiCredentialRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateApiCredentialResponse>, ApiException>()
@@ -250,11 +249,10 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ApiCredential> getMerchantsMerchantIdApiCredentialsApiCredentialId(
+    public ApiResponse<ApiCredential> getMerchantApiCredential(
             final String merchantId,
             final String apiCredentialId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(merchantId,
-                apiCredentialId).execute();
+        return prepareGetMerchantApiCredentialRequest(merchantId, apiCredentialId).execute();
     }
 
     /**
@@ -266,21 +264,20 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the ApiCredential wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ApiCredential>> getMerchantsMerchantIdApiCredentialsApiCredentialIdAsync(
+    public CompletableFuture<ApiResponse<ApiCredential>> getMerchantApiCredentialAsync(
             final String merchantId,
             final String apiCredentialId) {
         try {
-            return prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(merchantId,
-            apiCredentialId).executeAsync();
+            return prepareGetMerchantApiCredentialRequest(merchantId, apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdApiCredentialsApiCredentialId.
+     * Builds the ApiCall object for getMerchantApiCredential.
      */
-    private ApiCall<ApiResponse<ApiCredential>, ApiException> prepareGetMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(
+    private ApiCall<ApiResponse<ApiCredential>, ApiException> prepareGetMerchantApiCredentialRequest(
             final String merchantId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<ApiCredential>, ApiException>()
@@ -336,12 +333,12 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ApiCredential> patchMerchantsMerchantIdApiCredentialsApiCredentialId(
+    public ApiResponse<ApiCredential> updateMerchantApiCredential(
             final String merchantId,
             final String apiCredentialId,
             final UpdateMerchantApiCredentialRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(merchantId,
-                apiCredentialId, body).execute();
+        return prepareUpdateMerchantApiCredentialRequest(merchantId, apiCredentialId,
+                body).execute();
     }
 
     /**
@@ -356,22 +353,22 @@ public final class ApIcredentialsMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ApiCredential wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ApiCredential>> patchMerchantsMerchantIdApiCredentialsApiCredentialIdAsync(
+    public CompletableFuture<ApiResponse<ApiCredential>> updateMerchantApiCredentialAsync(
             final String merchantId,
             final String apiCredentialId,
             final UpdateMerchantApiCredentialRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(merchantId,
-            apiCredentialId, body).executeAsync();
+            return prepareUpdateMerchantApiCredentialRequest(merchantId, apiCredentialId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdApiCredentialsApiCredentialId.
+     * Builds the ApiCall object for updateMerchantApiCredential.
      */
-    private ApiCall<ApiResponse<ApiCredential>, ApiException> preparePatchMerchantsMerchantIdApiCredentialsApiCredentialIdRequest(
+    private ApiCall<ApiResponse<ApiCredential>, ApiException> prepareUpdateMerchantApiCredentialRequest(
             final String merchantId,
             final String apiCredentialId,
             final UpdateMerchantApiCredentialRequest body) {

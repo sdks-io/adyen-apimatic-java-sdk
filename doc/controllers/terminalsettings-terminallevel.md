@@ -10,13 +10,13 @@ TerminalsettingsTerminallevelApi terminalsettingsTerminallevelApi = client.getTe
 
 ## Methods
 
-* [Get-Terminals-Terminal Id-Terminal Logos](../../doc/controllers/terminalsettings-terminallevel.md#get-terminals-terminal-id-terminal-logos)
-* [Patch-Terminals-Terminal Id-Terminal Logos](../../doc/controllers/terminalsettings-terminallevel.md#patch-terminals-terminal-id-terminal-logos)
-* [Get-Terminals-Terminal Id-Terminal Settings](../../doc/controllers/terminalsettings-terminallevel.md#get-terminals-terminal-id-terminal-settings)
-* [Patch-Terminals-Terminal Id-Terminal Settings](../../doc/controllers/terminalsettings-terminallevel.md#patch-terminals-terminal-id-terminal-settings)
+* [Get Terminal Logo](../../doc/controllers/terminalsettings-terminallevel.md#get-terminal-logo)
+* [Update Terminal Logo](../../doc/controllers/terminalsettings-terminallevel.md#update-terminal-logo)
+* [Get Terminal Settings](../../doc/controllers/terminalsettings-terminallevel.md#get-terminal-settings)
+* [Update Terminal Settings](../../doc/controllers/terminalsettings-terminallevel.md#update-terminal-settings)
 
 
-# Get-Terminals-Terminal Id-Terminal Logos
+# Get Terminal Logo
 
 Returns the logo that is configured for the payment terminal identified in the path.
 The logo is returned as a Base64-encoded string. You need to Base64-decode the string to get the actual image file.
@@ -29,7 +29,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> getTerminalsTerminalIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> getTerminalLogoAsync(
     final String terminalId)
 ```
 
@@ -52,7 +52,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String terminalId = "terminalId2";
 
-terminalsettingsTerminallevelApi.getTerminalsTerminalIdTerminalLogosAsync(terminalId).thenAccept(result -> {
+terminalsettingsTerminallevelApi.getTerminalLogoAsync(terminalId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -89,7 +89,7 @@ terminalsettingsTerminallevelApi.getTerminalsTerminalIdTerminalLogosAsync(termin
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Terminals-Terminal Id-Terminal Logos
+# Update Terminal Logo
 
 Updates the logo for the payment terminal identified in the path.
 
@@ -103,7 +103,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> patchTerminalsTerminalIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> updateTerminalLogoAsync(
     final String terminalId,
     final Logo body)
 ```
@@ -131,7 +131,7 @@ Logo body = new Logo.Builder()
     .data("")
     .build();
 
-terminalsettingsTerminallevelApi.patchTerminalsTerminalIdTerminalLogosAsync(terminalId, body).thenAccept(result -> {
+terminalsettingsTerminallevelApi.updateTerminalLogoAsync(terminalId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -168,7 +168,7 @@ terminalsettingsTerminallevelApi.patchTerminalsTerminalIdTerminalLogosAsync(term
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Terminals-Terminal Id-Terminal Settings
+# Get Terminal Settings
 
 Returns the settings that are configured for the payment terminal identified in the path.
 
@@ -184,7 +184,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> getTerminalsTerminalIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> getTerminalSettingsAsync(
     final String terminalId)
 ```
 
@@ -207,7 +207,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String terminalId = "terminalId2";
 
-terminalsettingsTerminallevelApi.getTerminalsTerminalIdTerminalSettingsAsync(terminalId).thenAccept(result -> {
+terminalsettingsTerminallevelApi.getTerminalSettingsAsync(terminalId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -365,7 +365,7 @@ terminalsettingsTerminallevelApi.getTerminalsTerminalIdTerminalSettingsAsync(ter
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Terminals-Terminal Id-Terminal Settings
+# Update Terminal Settings
 
 Updates the settings that are configured for the payment terminal identified in the path.
 
@@ -384,7 +384,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> patchTerminalsTerminalIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> updateTerminalSettingsAsync(
     final String terminalId,
     final TerminalSettings body)
 ```
@@ -458,7 +458,7 @@ TerminalSettings body = new TerminalSettings.Builder()
         .build())
     .build();
 
-terminalsettingsTerminallevelApi.patchTerminalsTerminalIdTerminalSettingsAsync(terminalId, body).thenAccept(result -> {
+terminalsettingsTerminallevelApi.updateTerminalSettingsAsync(terminalId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

@@ -9,7 +9,7 @@ ClientkeyMerchantlevelApi clientkeyMerchantlevelApi = client.getClientkeyMerchan
 `ClientkeyMerchantlevelApi`
 
 
-# Post-Merchants-Merchant Id-Api Credentials-Api Credential Id-Generate Client Key
+# Generate Merchant Client Key
 
 Returns a new [client key](https://docs.adyen.com/development-resources/client-side-authentication#how-it-works) for the API credential identified in the path. You can use the new client key a few minutes after generating it. The old client key stops working 24 hours after generating a new one.
 
@@ -18,7 +18,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(
+CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateMerchantClientKeyAsync(
     final String merchantId,
     final String apiCredentialId)
 ```
@@ -44,7 +44,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String apiCredentialId = "apiCredentialId8";
 
-clientkeyMerchantlevelApi.postMerchantsMerchantIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(merchantId, apiCredentialId).thenAccept(result -> {
+clientkeyMerchantlevelApi.generateMerchantClientKeyAsync(merchantId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

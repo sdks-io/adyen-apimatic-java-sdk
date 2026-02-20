@@ -53,13 +53,12 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListCompanyUsersResponse> getCompaniesCompanyIdUsers(
+    public ApiResponse<ListCompanyUsersResponse> listCompanyUsers(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String username) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdUsersRequest(companyId, pageNumber, pageSize,
-                username).execute();
+        return prepareListCompanyUsersRequest(companyId, pageNumber, pageSize, username).execute();
     }
 
     /**
@@ -75,23 +74,22 @@ public final class UsersCompanylevelApi extends BaseApi {
      *         that match.
      * @return    Returns the ListCompanyUsersResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListCompanyUsersResponse>> getCompaniesCompanyIdUsersAsync(
+    public CompletableFuture<ApiResponse<ListCompanyUsersResponse>> listCompanyUsersAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String username) {
         try {
-            return prepareGetCompaniesCompanyIdUsersRequest(companyId, pageNumber, pageSize,
-            username).executeAsync();
+            return prepareListCompanyUsersRequest(companyId, pageNumber, pageSize, username).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdUsers.
+     * Builds the ApiCall object for listCompanyUsers.
      */
-    private ApiCall<ApiResponse<ListCompanyUsersResponse>, ApiException> prepareGetCompaniesCompanyIdUsersRequest(
+    private ApiCall<ApiResponse<ListCompanyUsersResponse>, ApiException> prepareListCompanyUsersRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -150,10 +148,10 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateCompanyUserResponse> postCompaniesCompanyIdUsers(
+    public ApiResponse<CreateCompanyUserResponse> createCompanyUser(
             final String companyId,
             final CreateCompanyUserRequest body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdUsersRequest(companyId, body).execute();
+        return prepareCreateCompanyUserRequest(companyId, body).execute();
     }
 
     /**
@@ -165,20 +163,20 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateCompanyUserResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateCompanyUserResponse>> postCompaniesCompanyIdUsersAsync(
+    public CompletableFuture<ApiResponse<CreateCompanyUserResponse>> createCompanyUserAsync(
             final String companyId,
             final CreateCompanyUserRequest body) {
         try {
-            return preparePostCompaniesCompanyIdUsersRequest(companyId, body).executeAsync();
+            return prepareCreateCompanyUserRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdUsers.
+     * Builds the ApiCall object for createCompanyUser.
      */
-    private ApiCall<ApiResponse<CreateCompanyUserResponse>, ApiException> preparePostCompaniesCompanyIdUsersRequest(
+    private ApiCall<ApiResponse<CreateCompanyUserResponse>, ApiException> prepareCreateCompanyUserRequest(
             final String companyId,
             final CreateCompanyUserRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateCompanyUserResponse>, ApiException>()
@@ -233,10 +231,10 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CompanyUser> getCompaniesCompanyIdUsersUserId(
+    public ApiResponse<CompanyUser> getCompanyUser(
             final String companyId,
             final String userId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdUsersUserIdRequest(companyId, userId).execute();
+        return prepareGetCompanyUserRequest(companyId, userId).execute();
     }
 
     /**
@@ -248,20 +246,20 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @param  userId  Required parameter: The unique identifier of the user.
      * @return    Returns the CompanyUser wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CompanyUser>> getCompaniesCompanyIdUsersUserIdAsync(
+    public CompletableFuture<ApiResponse<CompanyUser>> getCompanyUserAsync(
             final String companyId,
             final String userId) {
         try {
-            return prepareGetCompaniesCompanyIdUsersUserIdRequest(companyId, userId).executeAsync();
+            return prepareGetCompanyUserRequest(companyId, userId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdUsersUserId.
+     * Builds the ApiCall object for getCompanyUser.
      */
-    private ApiCall<ApiResponse<CompanyUser>, ApiException> prepareGetCompaniesCompanyIdUsersUserIdRequest(
+    private ApiCall<ApiResponse<CompanyUser>, ApiException> prepareGetCompanyUserRequest(
             final String companyId,
             final String userId) {
         return new ApiCall.Builder<ApiResponse<CompanyUser>, ApiException>()
@@ -315,11 +313,11 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CompanyUser> patchCompaniesCompanyIdUsersUserId(
+    public ApiResponse<CompanyUser> updateCompanyUser(
             final String companyId,
             final String userId,
             final UpdateCompanyUserRequest body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdUsersUserIdRequest(companyId, userId, body).execute();
+        return prepareUpdateCompanyUserRequest(companyId, userId, body).execute();
     }
 
     /**
@@ -332,21 +330,21 @@ public final class UsersCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CompanyUser wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CompanyUser>> patchCompaniesCompanyIdUsersUserIdAsync(
+    public CompletableFuture<ApiResponse<CompanyUser>> updateCompanyUserAsync(
             final String companyId,
             final String userId,
             final UpdateCompanyUserRequest body) {
         try {
-            return preparePatchCompaniesCompanyIdUsersUserIdRequest(companyId, userId, body).executeAsync();
+            return prepareUpdateCompanyUserRequest(companyId, userId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdUsersUserId.
+     * Builds the ApiCall object for updateCompanyUser.
      */
-    private ApiCall<ApiResponse<CompanyUser>, ApiException> preparePatchCompaniesCompanyIdUsersUserIdRequest(
+    private ApiCall<ApiResponse<CompanyUser>, ApiException> prepareUpdateCompanyUserRequest(
             final String companyId,
             final String userId,
             final UpdateCompanyUserRequest body) {

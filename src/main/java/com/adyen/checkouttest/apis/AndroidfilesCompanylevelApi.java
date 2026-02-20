@@ -61,14 +61,14 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AndroidAppsResponse> getCompaniesCompanyIdAndroidApps(
+    public ApiResponse<AndroidAppsResponse> listAndroidApps(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String packageName,
             final Integer versionCode) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdAndroidAppsRequest(companyId, pageNumber, pageSize,
-                packageName, versionCode).execute();
+        return prepareListAndroidAppsRequest(companyId, pageNumber, pageSize, packageName,
+                versionCode).execute();
     }
 
     /**
@@ -91,24 +91,24 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  versionCode  Optional parameter: The version number of the app.
      * @return    Returns the AndroidAppsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AndroidAppsResponse>> getCompaniesCompanyIdAndroidAppsAsync(
+    public CompletableFuture<ApiResponse<AndroidAppsResponse>> listAndroidAppsAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String packageName,
             final Integer versionCode) {
         try {
-            return prepareGetCompaniesCompanyIdAndroidAppsRequest(companyId, pageNumber, pageSize,
-            packageName, versionCode).executeAsync();
+            return prepareListAndroidAppsRequest(companyId, pageNumber, pageSize, packageName,
+            versionCode).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdAndroidApps.
+     * Builds the ApiCall object for listAndroidApps.
      */
-    private ApiCall<ApiResponse<AndroidAppsResponse>, ApiException> prepareGetCompaniesCompanyIdAndroidAppsRequest(
+    private ApiCall<ApiResponse<AndroidAppsResponse>, ApiException> prepareListAndroidAppsRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -174,9 +174,9 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<UploadAndroidAppResponse> postCompaniesCompanyIdAndroidApps(
+    public ApiResponse<UploadAndroidAppResponse> createAndroidApp(
             final String companyId) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdAndroidAppsRequest(companyId).execute();
+        return prepareCreateAndroidAppRequest(companyId).execute();
     }
 
     /**
@@ -192,19 +192,19 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  companyId  Required parameter: The unique identifier of the company account.
      * @return    Returns the UploadAndroidAppResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<UploadAndroidAppResponse>> postCompaniesCompanyIdAndroidAppsAsync(
+    public CompletableFuture<ApiResponse<UploadAndroidAppResponse>> createAndroidAppAsync(
             final String companyId) {
         try {
-            return preparePostCompaniesCompanyIdAndroidAppsRequest(companyId).executeAsync();
+            return prepareCreateAndroidAppRequest(companyId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdAndroidApps.
+     * Builds the ApiCall object for createAndroidApp.
      */
-    private ApiCall<ApiResponse<UploadAndroidAppResponse>, ApiException> preparePostCompaniesCompanyIdAndroidAppsRequest(
+    private ApiCall<ApiResponse<UploadAndroidAppResponse>, ApiException> prepareCreateAndroidAppRequest(
             final String companyId) {
         return new ApiCall.Builder<ApiResponse<UploadAndroidAppResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -258,10 +258,10 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AndroidApp> getCompaniesCompanyIdAndroidAppsId(
+    public ApiResponse<AndroidApp> getAndroidApp(
             final String companyId,
             final String id) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdAndroidAppsIdRequest(companyId, id).execute();
+        return prepareGetAndroidAppRequest(companyId, id).execute();
     }
 
     /**
@@ -277,20 +277,20 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  id  Required parameter: The unique identifier of the app.
      * @return    Returns the AndroidApp wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AndroidApp>> getCompaniesCompanyIdAndroidAppsIdAsync(
+    public CompletableFuture<ApiResponse<AndroidApp>> getAndroidAppAsync(
             final String companyId,
             final String id) {
         try {
-            return prepareGetCompaniesCompanyIdAndroidAppsIdRequest(companyId, id).executeAsync();
+            return prepareGetAndroidAppRequest(companyId, id).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdAndroidAppsId.
+     * Builds the ApiCall object for getAndroidApp.
      */
-    private ApiCall<ApiResponse<AndroidApp>, ApiException> prepareGetCompaniesCompanyIdAndroidAppsIdRequest(
+    private ApiCall<ApiResponse<AndroidApp>, ApiException> prepareGetAndroidAppRequest(
             final String companyId,
             final String id) {
         return new ApiCall.Builder<ApiResponse<AndroidApp>, ApiException>()
@@ -348,10 +348,10 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ReprocessAndroidAppResponse> patchCompaniesCompanyIdAndroidAppsId(
+    public ApiResponse<ReprocessAndroidAppResponse> updateAndroidApp(
             final String companyId,
             final String id) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdAndroidAppsIdRequest(companyId, id).execute();
+        return prepareUpdateAndroidAppRequest(companyId, id).execute();
     }
 
     /**
@@ -368,20 +368,20 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  id  Required parameter: The unique identifier of the app.
      * @return    Returns the ReprocessAndroidAppResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ReprocessAndroidAppResponse>> patchCompaniesCompanyIdAndroidAppsIdAsync(
+    public CompletableFuture<ApiResponse<ReprocessAndroidAppResponse>> updateAndroidAppAsync(
             final String companyId,
             final String id) {
         try {
-            return preparePatchCompaniesCompanyIdAndroidAppsIdRequest(companyId, id).executeAsync();
+            return prepareUpdateAndroidAppRequest(companyId, id).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdAndroidAppsId.
+     * Builds the ApiCall object for updateAndroidApp.
      */
-    private ApiCall<ApiResponse<ReprocessAndroidAppResponse>, ApiException> preparePatchCompaniesCompanyIdAndroidAppsIdRequest(
+    private ApiCall<ApiResponse<ReprocessAndroidAppResponse>, ApiException> prepareUpdateAndroidAppRequest(
             final String companyId,
             final String id) {
         return new ApiCall.Builder<ApiResponse<ReprocessAndroidAppResponse>, ApiException>()
@@ -444,13 +444,13 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AndroidCertificatesResponse> getCompaniesCompanyIdAndroidCertificates(
+    public ApiResponse<AndroidCertificatesResponse> listAndroidCertificates(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String certificateName) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdAndroidCertificatesRequest(companyId, pageNumber,
-                pageSize, certificateName).execute();
+        return prepareListAndroidCertificatesRequest(companyId, pageNumber, pageSize,
+                certificateName).execute();
     }
 
     /**
@@ -472,13 +472,13 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  certificateName  Optional parameter: The name of the certificate.
      * @return    Returns the AndroidCertificatesResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AndroidCertificatesResponse>> getCompaniesCompanyIdAndroidCertificatesAsync(
+    public CompletableFuture<ApiResponse<AndroidCertificatesResponse>> listAndroidCertificatesAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String certificateName) {
         try {
-            return prepareGetCompaniesCompanyIdAndroidCertificatesRequest(companyId, pageNumber, pageSize,
+            return prepareListAndroidCertificatesRequest(companyId, pageNumber, pageSize,
             certificateName).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -486,9 +486,9 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdAndroidCertificates.
+     * Builds the ApiCall object for listAndroidCertificates.
      */
-    private ApiCall<ApiResponse<AndroidCertificatesResponse>, ApiException> prepareGetCompaniesCompanyIdAndroidCertificatesRequest(
+    private ApiCall<ApiResponse<AndroidCertificatesResponse>, ApiException> prepareListAndroidCertificatesRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -545,9 +545,9 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<UploadAndroidCertificateResponse> postCompaniesCompanyIdAndroidCertificates(
+    public ApiResponse<UploadAndroidCertificateResponse> uploadAndroidCertificate(
             final String companyId) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdAndroidCertificatesRequest(companyId).execute();
+        return prepareUploadAndroidCertificateRequest(companyId).execute();
     }
 
     /**
@@ -557,19 +557,19 @@ public final class AndroidfilesCompanylevelApi extends BaseApi {
      * @param  companyId  Required parameter: The unique identifier of the company account.
      * @return    Returns the UploadAndroidCertificateResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<UploadAndroidCertificateResponse>> postCompaniesCompanyIdAndroidCertificatesAsync(
+    public CompletableFuture<ApiResponse<UploadAndroidCertificateResponse>> uploadAndroidCertificateAsync(
             final String companyId) {
         try {
-            return preparePostCompaniesCompanyIdAndroidCertificatesRequest(companyId).executeAsync();
+            return prepareUploadAndroidCertificateRequest(companyId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdAndroidCertificates.
+     * Builds the ApiCall object for uploadAndroidCertificate.
      */
-    private ApiCall<ApiResponse<UploadAndroidCertificateResponse>, ApiException> preparePostCompaniesCompanyIdAndroidCertificatesRequest(
+    private ApiCall<ApiResponse<UploadAndroidCertificateResponse>, ApiException> prepareUploadAndroidCertificateRequest(
             final String companyId) {
         return new ApiCall.Builder<ApiResponse<UploadAndroidCertificateResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())

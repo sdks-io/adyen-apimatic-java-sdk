@@ -48,11 +48,10 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOriginsResponse> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOrigins(
+    public ApiResponse<AllowedOriginsResponse> listCompanyApiCredentialOrigins(
             final String companyId,
             final String apiCredentialId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-                companyId, apiCredentialId).execute();
+        return prepareListCompanyApiCredentialOriginsRequest(companyId, apiCredentialId).execute();
     }
 
     /**
@@ -66,21 +65,20 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the AllowedOriginsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+    public CompletableFuture<ApiResponse<AllowedOriginsResponse>> listCompanyApiCredentialOriginsAsync(
             final String companyId,
             final String apiCredentialId) {
         try {
-            return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(companyId,
-            apiCredentialId).executeAsync();
+            return prepareListCompanyApiCredentialOriginsRequest(companyId, apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOrigins.
+     * Builds the ApiCall object for listCompanyApiCredentialOrigins.
      */
-    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
+    private ApiCall<ApiResponse<AllowedOriginsResponse>, ApiException> prepareListCompanyApiCredentialOriginsRequest(
             final String companyId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<AllowedOriginsResponse>, ApiException>()
@@ -136,12 +134,12 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> postCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOrigins(
+    public ApiResponse<AllowedOrigin> createCompanyApiCredentialOrigin(
             final String companyId,
             final String apiCredentialId,
             final AllowedOrigin body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-                companyId, apiCredentialId, body).execute();
+        return prepareCreateCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+                body).execute();
     }
 
     /**
@@ -156,22 +154,22 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> postCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> createCompanyApiCredentialOriginAsync(
             final String companyId,
             final String apiCredentialId,
             final AllowedOrigin body) {
         try {
-            return preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
-            companyId, apiCredentialId, body).executeAsync();
+            return prepareCreateCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOrigins.
+     * Builds the ApiCall object for createCompanyApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareCreateCompanyApiCredentialOriginRequest(
             final String companyId,
             final String apiCredentialId,
             final AllowedOrigin body) {
@@ -233,12 +231,12 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginId(
+    public ApiResponse<Void> deleteCompanyApiCredentialOrigin(
             final String companyId,
             final String apiCredentialId,
             final String originId) throws ApiException, IOException {
-        return prepareDeleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-                companyId, apiCredentialId, originId).execute();
+        return prepareDeleteCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+                originId).execute();
     }
 
     /**
@@ -254,22 +252,22 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteCompanyApiCredentialOriginAsync(
             final String companyId,
             final String apiCredentialId,
             final String originId) {
         try {
-            return prepareDeleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-            companyId, apiCredentialId, originId).executeAsync();
+            return prepareDeleteCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+            originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginId.
+     * Builds the ApiCall object for deleteCompanyApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteCompanyApiCredentialOriginRequest(
             final String companyId,
             final String apiCredentialId,
             final String originId) {
@@ -324,12 +322,12 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<AllowedOrigin> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginId(
+    public ApiResponse<AllowedOrigin> getCompanyApiCredentialOrigin(
             final String companyId,
             final String apiCredentialId,
             final String originId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-                companyId, apiCredentialId, originId).execute();
+        return prepareGetCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+                originId).execute();
     }
 
     /**
@@ -343,22 +341,22 @@ public final class AllowedoriginsCompanylevelApi extends BaseApi {
      * @param  originId  Required parameter: Unique identifier of the allowed origin.
      * @return    Returns the AllowedOrigin wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<AllowedOrigin>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdAsync(
+    public CompletableFuture<ApiResponse<AllowedOrigin>> getCompanyApiCredentialOriginAsync(
             final String companyId,
             final String apiCredentialId,
             final String originId) {
         try {
-            return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
-            companyId, apiCredentialId, originId).executeAsync();
+            return prepareGetCompanyApiCredentialOriginRequest(companyId, apiCredentialId,
+            originId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginId.
+     * Builds the ApiCall object for getCompanyApiCredentialOrigin.
      */
-    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdAllowedOriginsOriginIdRequest(
+    private ApiCall<ApiResponse<AllowedOrigin>, ApiException> prepareGetCompanyApiCredentialOriginRequest(
             final String companyId,
             final String apiCredentialId,
             final String originId) {

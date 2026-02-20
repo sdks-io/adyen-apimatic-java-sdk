@@ -56,10 +56,10 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<BillingEntitiesResponse> getMerchantsMerchantIdBillingEntities(
+    public ApiResponse<BillingEntitiesResponse> listMerchantBillingEntities(
             final String merchantId,
             final String name) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdBillingEntitiesRequest(merchantId, name).execute();
+        return prepareListMerchantBillingEntitiesRequest(merchantId, name).execute();
     }
 
     /**
@@ -75,20 +75,20 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  name  Optional parameter: The name of the billing entity.
      * @return    Returns the BillingEntitiesResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<BillingEntitiesResponse>> getMerchantsMerchantIdBillingEntitiesAsync(
+    public CompletableFuture<ApiResponse<BillingEntitiesResponse>> listMerchantBillingEntitiesAsync(
             final String merchantId,
             final String name) {
         try {
-            return prepareGetMerchantsMerchantIdBillingEntitiesRequest(merchantId, name).executeAsync();
+            return prepareListMerchantBillingEntitiesRequest(merchantId, name).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdBillingEntities.
+     * Builds the ApiCall object for listMerchantBillingEntities.
      */
-    private ApiCall<ApiResponse<BillingEntitiesResponse>, ApiException> prepareGetMerchantsMerchantIdBillingEntitiesRequest(
+    private ApiCall<ApiResponse<BillingEntitiesResponse>, ApiException> prepareListMerchantBillingEntitiesRequest(
             final String merchantId,
             final String name) {
         return new ApiCall.Builder<ApiResponse<BillingEntitiesResponse>, ApiException>()
@@ -147,12 +147,12 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ShippingLocationsResponse> getMerchantsMerchantIdShippingLocations(
+    public ApiResponse<ShippingLocationsResponse> listMerchantShippingLocations(
             final String merchantId,
             final String name,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdShippingLocationsRequest(merchantId, name, offset,
+        return prepareListMerchantShippingLocationsRequest(merchantId, name, offset,
                 limit).execute();
     }
 
@@ -171,13 +171,13 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of locations to return.
      * @return    Returns the ShippingLocationsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ShippingLocationsResponse>> getMerchantsMerchantIdShippingLocationsAsync(
+    public CompletableFuture<ApiResponse<ShippingLocationsResponse>> listMerchantShippingLocationsAsync(
             final String merchantId,
             final String name,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetMerchantsMerchantIdShippingLocationsRequest(merchantId, name, offset,
+            return prepareListMerchantShippingLocationsRequest(merchantId, name, offset,
             limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -185,9 +185,9 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdShippingLocations.
+     * Builds the ApiCall object for listMerchantShippingLocations.
      */
-    private ApiCall<ApiResponse<ShippingLocationsResponse>, ApiException> prepareGetMerchantsMerchantIdShippingLocationsRequest(
+    private ApiCall<ApiResponse<ShippingLocationsResponse>, ApiException> prepareListMerchantShippingLocationsRequest(
             final String merchantId,
             final String name,
             final Integer offset,
@@ -249,10 +249,10 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ShippingLocation> postMerchantsMerchantIdShippingLocations(
+    public ApiResponse<ShippingLocation> createMerchantShippingLocation(
             final String merchantId,
             final ShippingLocation body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdShippingLocationsRequest(merchantId, body).execute();
+        return prepareCreateMerchantShippingLocationRequest(merchantId, body).execute();
     }
 
     /**
@@ -267,20 +267,20 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ShippingLocation wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ShippingLocation>> postMerchantsMerchantIdShippingLocationsAsync(
+    public CompletableFuture<ApiResponse<ShippingLocation>> createMerchantShippingLocationAsync(
             final String merchantId,
             final ShippingLocation body) {
         try {
-            return preparePostMerchantsMerchantIdShippingLocationsRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantShippingLocationRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdShippingLocations.
+     * Builds the ApiCall object for createMerchantShippingLocation.
      */
-    private ApiCall<ApiResponse<ShippingLocation>, ApiException> preparePostMerchantsMerchantIdShippingLocationsRequest(
+    private ApiCall<ApiResponse<ShippingLocation>, ApiException> prepareCreateMerchantShippingLocationRequest(
             final String merchantId,
             final ShippingLocation body) {
         return new ApiCall.Builder<ApiResponse<ShippingLocation>, ApiException>()
@@ -338,9 +338,9 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalModelsResponse> getMerchantsMerchantIdTerminalModels(
+    public ApiResponse<TerminalModelsResponse> listMerchantTerminalModels(
             final String merchantId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalModelsRequest(merchantId).execute();
+        return prepareListMerchantTerminalModelsRequest(merchantId).execute();
     }
 
     /**
@@ -355,19 +355,19 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the TerminalModelsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalModelsResponse>> getMerchantsMerchantIdTerminalModelsAsync(
+    public CompletableFuture<ApiResponse<TerminalModelsResponse>> listMerchantTerminalModelsAsync(
             final String merchantId) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalModelsRequest(merchantId).executeAsync();
+            return prepareListMerchantTerminalModelsRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalModels.
+     * Builds the ApiCall object for listMerchantTerminalModels.
      */
-    private ApiCall<ApiResponse<TerminalModelsResponse>, ApiException> prepareGetMerchantsMerchantIdTerminalModelsRequest(
+    private ApiCall<ApiResponse<TerminalModelsResponse>, ApiException> prepareListMerchantTerminalModelsRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<TerminalModelsResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -423,14 +423,14 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrdersResponse> getMerchantsMerchantIdTerminalOrders(
+    public ApiResponse<TerminalOrdersResponse> listMerchantTerminalOrders(
             final String merchantId,
             final String customerOrderReference,
             final String status,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalOrdersRequest(merchantId,
-                customerOrderReference, status, offset, limit).execute();
+        return prepareListMerchantTerminalOrdersRequest(merchantId, customerOrderReference, status,
+                offset, limit).execute();
     }
 
     /**
@@ -448,24 +448,24 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of orders to return.
      * @return    Returns the TerminalOrdersResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrdersResponse>> getMerchantsMerchantIdTerminalOrdersAsync(
+    public CompletableFuture<ApiResponse<TerminalOrdersResponse>> listMerchantTerminalOrdersAsync(
             final String merchantId,
             final String customerOrderReference,
             final String status,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalOrdersRequest(merchantId, customerOrderReference,
-            status, offset, limit).executeAsync();
+            return prepareListMerchantTerminalOrdersRequest(merchantId, customerOrderReference, status,
+            offset, limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalOrders.
+     * Builds the ApiCall object for listMerchantTerminalOrders.
      */
-    private ApiCall<ApiResponse<TerminalOrdersResponse>, ApiException> prepareGetMerchantsMerchantIdTerminalOrdersRequest(
+    private ApiCall<ApiResponse<TerminalOrdersResponse>, ApiException> prepareListMerchantTerminalOrdersRequest(
             final String merchantId,
             final String customerOrderReference,
             final String status,
@@ -533,10 +533,10 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> postMerchantsMerchantIdTerminalOrders(
+    public ApiResponse<TerminalOrder> createMerchantTerminalOrder(
             final String merchantId,
             final TerminalOrderRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdTerminalOrdersRequest(merchantId, body).execute();
+        return prepareCreateMerchantTerminalOrderRequest(merchantId, body).execute();
     }
 
     /**
@@ -554,20 +554,20 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> postMerchantsMerchantIdTerminalOrdersAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> createMerchantTerminalOrderAsync(
             final String merchantId,
             final TerminalOrderRequest body) {
         try {
-            return preparePostMerchantsMerchantIdTerminalOrdersRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantTerminalOrderRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdTerminalOrders.
+     * Builds the ApiCall object for createMerchantTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePostMerchantsMerchantIdTerminalOrdersRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareCreateMerchantTerminalOrderRequest(
             final String merchantId,
             final TerminalOrderRequest body) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -624,11 +624,10 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> getMerchantsMerchantIdTerminalOrdersOrderId(
+    public ApiResponse<TerminalOrder> getMerchantTerminalOrder(
             final String merchantId,
             final String orderId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalOrdersOrderIdRequest(merchantId,
-                orderId).execute();
+        return prepareGetMerchantTerminalOrderRequest(merchantId, orderId).execute();
     }
 
     /**
@@ -642,21 +641,20 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  orderId  Required parameter: The unique identifier of the order.
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> getMerchantsMerchantIdTerminalOrdersOrderIdAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> getMerchantTerminalOrderAsync(
             final String merchantId,
             final String orderId) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalOrdersOrderIdRequest(merchantId,
-            orderId).executeAsync();
+            return prepareGetMerchantTerminalOrderRequest(merchantId, orderId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalOrdersOrderId.
+     * Builds the ApiCall object for getMerchantTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareGetMerchantsMerchantIdTerminalOrdersOrderIdRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareGetMerchantTerminalOrderRequest(
             final String merchantId,
             final String orderId) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -716,12 +714,11 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> patchMerchantsMerchantIdTerminalOrdersOrderId(
+    public ApiResponse<TerminalOrder> updateMerchantTerminalOrder(
             final String merchantId,
             final String orderId,
             final TerminalOrderRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdTerminalOrdersOrderIdRequest(merchantId, orderId,
-                body).execute();
+        return prepareUpdateMerchantTerminalOrderRequest(merchantId, orderId, body).execute();
     }
 
     /**
@@ -740,22 +737,21 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> patchMerchantsMerchantIdTerminalOrdersOrderIdAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> updateMerchantTerminalOrderAsync(
             final String merchantId,
             final String orderId,
             final TerminalOrderRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdTerminalOrdersOrderIdRequest(merchantId, orderId,
-            body).executeAsync();
+            return prepareUpdateMerchantTerminalOrderRequest(merchantId, orderId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdTerminalOrdersOrderId.
+     * Builds the ApiCall object for updateMerchantTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePatchMerchantsMerchantIdTerminalOrdersOrderIdRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareUpdateMerchantTerminalOrderRequest(
             final String merchantId,
             final String orderId,
             final TerminalOrderRequest body) {
@@ -817,11 +813,10 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> postMerchantsMerchantIdTerminalOrdersOrderIdCancel(
+    public ApiResponse<TerminalOrder> cancelMerchantTerminalOrder(
             final String merchantId,
             final String orderId) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdTerminalOrdersOrderIdCancelRequest(merchantId,
-                orderId).execute();
+        return prepareCancelMerchantTerminalOrderRequest(merchantId, orderId).execute();
     }
 
     /**
@@ -837,21 +832,20 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  orderId  Required parameter: The unique identifier of the order.
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> postMerchantsMerchantIdTerminalOrdersOrderIdCancelAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> cancelMerchantTerminalOrderAsync(
             final String merchantId,
             final String orderId) {
         try {
-            return preparePostMerchantsMerchantIdTerminalOrdersOrderIdCancelRequest(merchantId,
-            orderId).executeAsync();
+            return prepareCancelMerchantTerminalOrderRequest(merchantId, orderId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdTerminalOrdersOrderIdCancel.
+     * Builds the ApiCall object for cancelMerchantTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePostMerchantsMerchantIdTerminalOrdersOrderIdCancelRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareCancelMerchantTerminalOrderRequest(
             final String merchantId,
             final String orderId) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -915,14 +909,14 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalProductsResponse> getMerchantsMerchantIdTerminalProducts(
+    public ApiResponse<TerminalProductsResponse> listMerchantTerminalProducts(
             final String merchantId,
             final String country,
             final String terminalModelId,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdTerminalProductsRequest(merchantId, country,
-                terminalModelId, offset, limit).execute();
+        return prepareListMerchantTerminalProductsRequest(merchantId, country, terminalModelId,
+                offset, limit).execute();
     }
 
     /**
@@ -945,24 +939,24 @@ public final class TerminalordersMerchantlevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of products to return.
      * @return    Returns the TerminalProductsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalProductsResponse>> getMerchantsMerchantIdTerminalProductsAsync(
+    public CompletableFuture<ApiResponse<TerminalProductsResponse>> listMerchantTerminalProductsAsync(
             final String merchantId,
             final String country,
             final String terminalModelId,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetMerchantsMerchantIdTerminalProductsRequest(merchantId, country,
-            terminalModelId, offset, limit).executeAsync();
+            return prepareListMerchantTerminalProductsRequest(merchantId, country, terminalModelId, offset,
+            limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdTerminalProducts.
+     * Builds the ApiCall object for listMerchantTerminalProducts.
      */
-    private ApiCall<ApiResponse<TerminalProductsResponse>, ApiException> prepareGetMerchantsMerchantIdTerminalProductsRequest(
+    private ApiCall<ApiResponse<TerminalProductsResponse>, ApiException> prepareListMerchantTerminalProductsRequest(
             final String merchantId,
             final String country,
             final String terminalModelId,

@@ -49,10 +49,10 @@ public final class AccountCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListCompanyResponse> getCompanies(
+    public ApiResponse<ListCompanyResponse> listCompanies(
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetCompaniesRequest(pageNumber, pageSize).execute();
+        return prepareListCompaniesRequest(pageNumber, pageSize).execute();
     }
 
     /**
@@ -66,20 +66,20 @@ public final class AccountCompanylevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListCompanyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListCompanyResponse>> getCompaniesAsync(
+    public CompletableFuture<ApiResponse<ListCompanyResponse>> listCompaniesAsync(
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetCompaniesRequest(pageNumber, pageSize).executeAsync();
+            return prepareListCompaniesRequest(pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompanies.
+     * Builds the ApiCall object for listCompanies.
      */
-    private ApiCall<ApiResponse<ListCompanyResponse>, ApiException> prepareGetCompaniesRequest(
+    private ApiCall<ApiResponse<ListCompanyResponse>, ApiException> prepareListCompaniesRequest(
             final Integer pageNumber,
             final Integer pageSize) {
         return new ApiCall.Builder<ApiResponse<ListCompanyResponse>, ApiException>()
@@ -131,9 +131,9 @@ public final class AccountCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Company2> getCompaniesCompanyId(
+    public ApiResponse<Company2> getCompany(
             final String companyId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdRequest(companyId).execute();
+        return prepareGetCompanyRequest(companyId).execute();
     }
 
     /**
@@ -144,19 +144,19 @@ public final class AccountCompanylevelApi extends BaseApi {
      * @param  companyId  Required parameter: The unique identifier of the company account.
      * @return    Returns the Company2 wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Company2>> getCompaniesCompanyIdAsync(
+    public CompletableFuture<ApiResponse<Company2>> getCompanyAsync(
             final String companyId) {
         try {
-            return prepareGetCompaniesCompanyIdRequest(companyId).executeAsync();
+            return prepareGetCompanyRequest(companyId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyId.
+     * Builds the ApiCall object for getCompany.
      */
-    private ApiCall<ApiResponse<Company2>, ApiException> prepareGetCompaniesCompanyIdRequest(
+    private ApiCall<ApiResponse<Company2>, ApiException> prepareGetCompanyRequest(
             final String companyId) {
         return new ApiCall.Builder<ApiResponse<Company2>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -210,12 +210,11 @@ public final class AccountCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListMerchantResponse> getCompaniesCompanyIdMerchants(
+    public ApiResponse<ListMerchantResponse> listCompanyMerchants(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdMerchantsRequest(companyId, pageNumber,
-                pageSize).execute();
+        return prepareListCompanyMerchantsRequest(companyId, pageNumber, pageSize).execute();
     }
 
     /**
@@ -231,22 +230,21 @@ public final class AccountCompanylevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListMerchantResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListMerchantResponse>> getCompaniesCompanyIdMerchantsAsync(
+    public CompletableFuture<ApiResponse<ListMerchantResponse>> listCompanyMerchantsAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetCompaniesCompanyIdMerchantsRequest(companyId, pageNumber,
-            pageSize).executeAsync();
+            return prepareListCompanyMerchantsRequest(companyId, pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdMerchants.
+     * Builds the ApiCall object for listCompanyMerchants.
      */
-    private ApiCall<ApiResponse<ListMerchantResponse>, ApiException> prepareGetCompaniesCompanyIdMerchantsRequest(
+    private ApiCall<ApiResponse<ListMerchantResponse>, ApiException> prepareListCompanyMerchantsRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {

@@ -10,19 +10,19 @@ PaymentlinksApi paymentlinksApi = client.getPaymentlinksApi();
 
 ## Methods
 
-* [Post-Payment Links](../../doc/controllers/paymentlinks.md#post-payment-links)
-* [Get-Payment Links-Link Id](../../doc/controllers/paymentlinks.md#get-payment-links-link-id)
-* [Patch-Payment Links-Link Id](../../doc/controllers/paymentlinks.md#patch-payment-links-link-id)
+* [Create Payment Link](../../doc/controllers/paymentlinks.md#create-payment-link)
+* [Get Payment Link](../../doc/controllers/paymentlinks.md#get-payment-link)
+* [Update Payment Link](../../doc/controllers/paymentlinks.md#update-payment-link)
 
 
-# Post-Payment Links
+# Create Payment Link
 
 Creates a payment link to a [Pay by Link](https://docs.adyen.com/unified-commerce/pay-by-link/) page where the shopper can pay. The list of payment methods presented to the shopper depends on the `currency` and `country` parameters sent in the request.
 
 For more information, refer to [Pay by Link documentation](https://docs.adyen.com/online-payments/pay-by-link#create-payment-links-through-api).
 
 ```java
-CompletableFuture<ApiResponse<PaymentLinkResponse>> postPaymentLinksAsync(
+CompletableFuture<ApiResponse<PaymentLinkResponse>> createPaymentLinkAsync(
     final String idempotencyKey,
     final PaymentLinkRequest body)
 ```
@@ -74,7 +74,7 @@ PaymentLinkRequest body = new PaymentLinkRequest.Builder(
 .shopperReference("YOUR_SHOPPER_REFERENCE")
 .build();
 
-paymentlinksApi.postPaymentLinksAsync(null, body).thenAccept(result -> {
+paymentlinksApi.createPaymentLinkAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -141,12 +141,12 @@ paymentlinksApi.postPaymentLinksAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Get-Payment Links-Link Id
+# Get Payment Link
 
 Retrieves the payment link details using the payment link `id`.
 
 ```java
-CompletableFuture<ApiResponse<PaymentLinkResponse>> getPaymentLinksLinkIdAsync(
+CompletableFuture<ApiResponse<PaymentLinkResponse>> getPaymentLinkAsync(
     final String linkId)
 ```
 
@@ -165,7 +165,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String linkId = "linkId6";
 
-paymentlinksApi.getPaymentLinksLinkIdAsync(linkId).thenAccept(result -> {
+paymentlinksApi.getPaymentLinkAsync(linkId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -214,12 +214,12 @@ paymentlinksApi.getPaymentLinksLinkIdAsync(linkId).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Patch-Payment Links-Link Id
+# Update Payment Link
 
 Updates the status of a payment link. Use this endpoint to [force the expiry of a payment link](https://docs.adyen.com/online-payments/pay-by-link#update-payment-link-status).
 
 ```java
-CompletableFuture<ApiResponse<PaymentLinkResponse>> patchPaymentLinksLinkIdAsync(
+CompletableFuture<ApiResponse<PaymentLinkResponse>> updatePaymentLinkAsync(
     final String linkId,
     final UpdatePaymentLinkRequest body)
 ```
@@ -244,7 +244,7 @@ UpdatePaymentLinkRequest body = new UpdatePaymentLinkRequest.Builder(
 )
 .build();
 
-paymentlinksApi.patchPaymentLinksLinkIdAsync(linkId, body).thenAccept(result -> {
+paymentlinksApi.updatePaymentLinkAsync(linkId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

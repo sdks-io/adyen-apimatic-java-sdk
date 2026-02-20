@@ -53,12 +53,12 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListMerchantUsersResponse> getMerchantsMerchantIdUsers(
+    public ApiResponse<ListMerchantUsersResponse> listMerchantUsers(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
             final String username) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdUsersRequest(merchantId, pageNumber, pageSize,
+        return prepareListMerchantUsersRequest(merchantId, pageNumber, pageSize,
                 username).execute();
     }
 
@@ -75,13 +75,13 @@ public final class UsersMerchantlevelApi extends BaseApi {
      *         that match.
      * @return    Returns the ListMerchantUsersResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListMerchantUsersResponse>> getMerchantsMerchantIdUsersAsync(
+    public CompletableFuture<ApiResponse<ListMerchantUsersResponse>> listMerchantUsersAsync(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
             final String username) {
         try {
-            return prepareGetMerchantsMerchantIdUsersRequest(merchantId, pageNumber, pageSize,
+            return prepareListMerchantUsersRequest(merchantId, pageNumber, pageSize,
             username).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -89,9 +89,9 @@ public final class UsersMerchantlevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdUsers.
+     * Builds the ApiCall object for listMerchantUsers.
      */
-    private ApiCall<ApiResponse<ListMerchantUsersResponse>, ApiException> prepareGetMerchantsMerchantIdUsersRequest(
+    private ApiCall<ApiResponse<ListMerchantUsersResponse>, ApiException> prepareListMerchantUsersRequest(
             final String merchantId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -150,10 +150,10 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateUserResponse> postMerchantsMerchantIdUsers(
+    public ApiResponse<CreateUserResponse> createMerchantUser(
             final String merchantId,
             final CreateMerchantUserRequest body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdUsersRequest(merchantId, body).execute();
+        return prepareCreateMerchantUserRequest(merchantId, body).execute();
     }
 
     /**
@@ -165,20 +165,20 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateUserResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateUserResponse>> postMerchantsMerchantIdUsersAsync(
+    public CompletableFuture<ApiResponse<CreateUserResponse>> createMerchantUserAsync(
             final String merchantId,
             final CreateMerchantUserRequest body) {
         try {
-            return preparePostMerchantsMerchantIdUsersRequest(merchantId, body).executeAsync();
+            return prepareCreateMerchantUserRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdUsers.
+     * Builds the ApiCall object for createMerchantUser.
      */
-    private ApiCall<ApiResponse<CreateUserResponse>, ApiException> preparePostMerchantsMerchantIdUsersRequest(
+    private ApiCall<ApiResponse<CreateUserResponse>, ApiException> prepareCreateMerchantUserRequest(
             final String merchantId,
             final CreateMerchantUserRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateUserResponse>, ApiException>()
@@ -233,10 +233,10 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<User> getMerchantsMerchantIdUsersUserId(
+    public ApiResponse<User> getMerchantUser(
             final String merchantId,
             final String userId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdUsersUserIdRequest(merchantId, userId).execute();
+        return prepareGetMerchantUserRequest(merchantId, userId).execute();
     }
 
     /**
@@ -248,20 +248,20 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @param  userId  Required parameter: Unique identifier of the user.
      * @return    Returns the User wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<User>> getMerchantsMerchantIdUsersUserIdAsync(
+    public CompletableFuture<ApiResponse<User>> getMerchantUserAsync(
             final String merchantId,
             final String userId) {
         try {
-            return prepareGetMerchantsMerchantIdUsersUserIdRequest(merchantId, userId).executeAsync();
+            return prepareGetMerchantUserRequest(merchantId, userId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdUsersUserId.
+     * Builds the ApiCall object for getMerchantUser.
      */
-    private ApiCall<ApiResponse<User>, ApiException> prepareGetMerchantsMerchantIdUsersUserIdRequest(
+    private ApiCall<ApiResponse<User>, ApiException> prepareGetMerchantUserRequest(
             final String merchantId,
             final String userId) {
         return new ApiCall.Builder<ApiResponse<User>, ApiException>()
@@ -315,12 +315,11 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<User> patchMerchantsMerchantIdUsersUserId(
+    public ApiResponse<User> updateMerchantUser(
             final String merchantId,
             final String userId,
             final UpdateMerchantUserRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdUsersUserIdRequest(merchantId, userId,
-                body).execute();
+        return prepareUpdateMerchantUserRequest(merchantId, userId, body).execute();
     }
 
     /**
@@ -333,22 +332,21 @@ public final class UsersMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the User wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<User>> patchMerchantsMerchantIdUsersUserIdAsync(
+    public CompletableFuture<ApiResponse<User>> updateMerchantUserAsync(
             final String merchantId,
             final String userId,
             final UpdateMerchantUserRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdUsersUserIdRequest(merchantId, userId,
-            body).executeAsync();
+            return prepareUpdateMerchantUserRequest(merchantId, userId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdUsersUserId.
+     * Builds the ApiCall object for updateMerchantUser.
      */
-    private ApiCall<ApiResponse<User>, ApiException> preparePatchMerchantsMerchantIdUsersUserIdRequest(
+    private ApiCall<ApiResponse<User>, ApiException> prepareUpdateMerchantUserRequest(
             final String merchantId,
             final String userId,
             final UpdateMerchantUserRequest body) {

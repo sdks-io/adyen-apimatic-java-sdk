@@ -56,10 +56,10 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<BillingEntitiesResponse> getCompaniesCompanyIdBillingEntities(
+    public ApiResponse<BillingEntitiesResponse> listCompanyBillingEntities(
             final String companyId,
             final String name) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdBillingEntitiesRequest(companyId, name).execute();
+        return prepareListCompanyBillingEntitiesRequest(companyId, name).execute();
     }
 
     /**
@@ -75,20 +75,20 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  name  Optional parameter: The name of the billing entity.
      * @return    Returns the BillingEntitiesResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<BillingEntitiesResponse>> getCompaniesCompanyIdBillingEntitiesAsync(
+    public CompletableFuture<ApiResponse<BillingEntitiesResponse>> listCompanyBillingEntitiesAsync(
             final String companyId,
             final String name) {
         try {
-            return prepareGetCompaniesCompanyIdBillingEntitiesRequest(companyId, name).executeAsync();
+            return prepareListCompanyBillingEntitiesRequest(companyId, name).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdBillingEntities.
+     * Builds the ApiCall object for listCompanyBillingEntities.
      */
-    private ApiCall<ApiResponse<BillingEntitiesResponse>, ApiException> prepareGetCompaniesCompanyIdBillingEntitiesRequest(
+    private ApiCall<ApiResponse<BillingEntitiesResponse>, ApiException> prepareListCompanyBillingEntitiesRequest(
             final String companyId,
             final String name) {
         return new ApiCall.Builder<ApiResponse<BillingEntitiesResponse>, ApiException>()
@@ -147,13 +147,12 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ShippingLocationsResponse> getCompaniesCompanyIdShippingLocations(
+    public ApiResponse<ShippingLocationsResponse> listCompanyShippingLocations(
             final String companyId,
             final String name,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdShippingLocationsRequest(companyId, name, offset,
-                limit).execute();
+        return prepareListCompanyShippingLocationsRequest(companyId, name, offset, limit).execute();
     }
 
     /**
@@ -171,13 +170,13 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of locations to return.
      * @return    Returns the ShippingLocationsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ShippingLocationsResponse>> getCompaniesCompanyIdShippingLocationsAsync(
+    public CompletableFuture<ApiResponse<ShippingLocationsResponse>> listCompanyShippingLocationsAsync(
             final String companyId,
             final String name,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetCompaniesCompanyIdShippingLocationsRequest(companyId, name, offset,
+            return prepareListCompanyShippingLocationsRequest(companyId, name, offset,
             limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -185,9 +184,9 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdShippingLocations.
+     * Builds the ApiCall object for listCompanyShippingLocations.
      */
-    private ApiCall<ApiResponse<ShippingLocationsResponse>, ApiException> prepareGetCompaniesCompanyIdShippingLocationsRequest(
+    private ApiCall<ApiResponse<ShippingLocationsResponse>, ApiException> prepareListCompanyShippingLocationsRequest(
             final String companyId,
             final String name,
             final Integer offset,
@@ -249,10 +248,10 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ShippingLocation> postCompaniesCompanyIdShippingLocations(
+    public ApiResponse<ShippingLocation> createCompanyShippingLocation(
             final String companyId,
             final ShippingLocation body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdShippingLocationsRequest(companyId, body).execute();
+        return prepareCreateCompanyShippingLocationRequest(companyId, body).execute();
     }
 
     /**
@@ -267,20 +266,20 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ShippingLocation wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ShippingLocation>> postCompaniesCompanyIdShippingLocationsAsync(
+    public CompletableFuture<ApiResponse<ShippingLocation>> createCompanyShippingLocationAsync(
             final String companyId,
             final ShippingLocation body) {
         try {
-            return preparePostCompaniesCompanyIdShippingLocationsRequest(companyId, body).executeAsync();
+            return prepareCreateCompanyShippingLocationRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdShippingLocations.
+     * Builds the ApiCall object for createCompanyShippingLocation.
      */
-    private ApiCall<ApiResponse<ShippingLocation>, ApiException> preparePostCompaniesCompanyIdShippingLocationsRequest(
+    private ApiCall<ApiResponse<ShippingLocation>, ApiException> prepareCreateCompanyShippingLocationRequest(
             final String companyId,
             final ShippingLocation body) {
         return new ApiCall.Builder<ApiResponse<ShippingLocation>, ApiException>()
@@ -338,9 +337,9 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalModelsResponse> getCompaniesCompanyIdTerminalModels(
+    public ApiResponse<TerminalModelsResponse> listCompanyTerminalModels(
             final String companyId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalModelsRequest(companyId).execute();
+        return prepareListCompanyTerminalModelsRequest(companyId).execute();
     }
 
     /**
@@ -355,19 +354,19 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  companyId  Required parameter: The unique identifier of the company account.
      * @return    Returns the TerminalModelsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalModelsResponse>> getCompaniesCompanyIdTerminalModelsAsync(
+    public CompletableFuture<ApiResponse<TerminalModelsResponse>> listCompanyTerminalModelsAsync(
             final String companyId) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalModelsRequest(companyId).executeAsync();
+            return prepareListCompanyTerminalModelsRequest(companyId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalModels.
+     * Builds the ApiCall object for listCompanyTerminalModels.
      */
-    private ApiCall<ApiResponse<TerminalModelsResponse>, ApiException> prepareGetCompaniesCompanyIdTerminalModelsRequest(
+    private ApiCall<ApiResponse<TerminalModelsResponse>, ApiException> prepareListCompanyTerminalModelsRequest(
             final String companyId) {
         return new ApiCall.Builder<ApiResponse<TerminalModelsResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -424,14 +423,14 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrdersResponse> getCompaniesCompanyIdTerminalOrders(
+    public ApiResponse<TerminalOrdersResponse> listCompanyTerminalOrders(
             final String companyId,
             final String customerOrderReference,
             final String status,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalOrdersRequest(companyId, customerOrderReference,
-                status, offset, limit).execute();
+        return prepareListCompanyTerminalOrdersRequest(companyId, customerOrderReference, status,
+                offset, limit).execute();
     }
 
     /**
@@ -450,24 +449,24 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of orders to return.
      * @return    Returns the TerminalOrdersResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrdersResponse>> getCompaniesCompanyIdTerminalOrdersAsync(
+    public CompletableFuture<ApiResponse<TerminalOrdersResponse>> listCompanyTerminalOrdersAsync(
             final String companyId,
             final String customerOrderReference,
             final String status,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalOrdersRequest(companyId, customerOrderReference,
-            status, offset, limit).executeAsync();
+            return prepareListCompanyTerminalOrdersRequest(companyId, customerOrderReference, status,
+            offset, limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalOrders.
+     * Builds the ApiCall object for listCompanyTerminalOrders.
      */
-    private ApiCall<ApiResponse<TerminalOrdersResponse>, ApiException> prepareGetCompaniesCompanyIdTerminalOrdersRequest(
+    private ApiCall<ApiResponse<TerminalOrdersResponse>, ApiException> prepareListCompanyTerminalOrdersRequest(
             final String companyId,
             final String customerOrderReference,
             final String status,
@@ -535,10 +534,10 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> postCompaniesCompanyIdTerminalOrders(
+    public ApiResponse<TerminalOrder> createCompanyTerminalOrder(
             final String companyId,
             final TerminalOrderRequest body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdTerminalOrdersRequest(companyId, body).execute();
+        return prepareCreateCompanyTerminalOrderRequest(companyId, body).execute();
     }
 
     /**
@@ -556,20 +555,20 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> postCompaniesCompanyIdTerminalOrdersAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> createCompanyTerminalOrderAsync(
             final String companyId,
             final TerminalOrderRequest body) {
         try {
-            return preparePostCompaniesCompanyIdTerminalOrdersRequest(companyId, body).executeAsync();
+            return prepareCreateCompanyTerminalOrderRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdTerminalOrders.
+     * Builds the ApiCall object for createCompanyTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePostCompaniesCompanyIdTerminalOrdersRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareCreateCompanyTerminalOrderRequest(
             final String companyId,
             final TerminalOrderRequest body) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -626,11 +625,10 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> getCompaniesCompanyIdTerminalOrdersOrderId(
+    public ApiResponse<TerminalOrder> getCompanyTerminalOrder(
             final String companyId,
             final String orderId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalOrdersOrderIdRequest(companyId,
-                orderId).execute();
+        return prepareGetCompanyTerminalOrderRequest(companyId, orderId).execute();
     }
 
     /**
@@ -644,21 +642,20 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  orderId  Required parameter: The unique identifier of the order.
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> getCompaniesCompanyIdTerminalOrdersOrderIdAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> getCompanyTerminalOrderAsync(
             final String companyId,
             final String orderId) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalOrdersOrderIdRequest(companyId,
-            orderId).executeAsync();
+            return prepareGetCompanyTerminalOrderRequest(companyId, orderId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalOrdersOrderId.
+     * Builds the ApiCall object for getCompanyTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareGetCompaniesCompanyIdTerminalOrdersOrderIdRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareGetCompanyTerminalOrderRequest(
             final String companyId,
             final String orderId) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -718,12 +715,11 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> patchCompaniesCompanyIdTerminalOrdersOrderId(
+    public ApiResponse<TerminalOrder> updateCompanyTerminalOrder(
             final String companyId,
             final String orderId,
             final TerminalOrderRequest body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdTerminalOrdersOrderIdRequest(companyId, orderId,
-                body).execute();
+        return prepareUpdateCompanyTerminalOrderRequest(companyId, orderId, body).execute();
     }
 
     /**
@@ -742,22 +738,21 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> patchCompaniesCompanyIdTerminalOrdersOrderIdAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> updateCompanyTerminalOrderAsync(
             final String companyId,
             final String orderId,
             final TerminalOrderRequest body) {
         try {
-            return preparePatchCompaniesCompanyIdTerminalOrdersOrderIdRequest(companyId, orderId,
-            body).executeAsync();
+            return prepareUpdateCompanyTerminalOrderRequest(companyId, orderId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdTerminalOrdersOrderId.
+     * Builds the ApiCall object for updateCompanyTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePatchCompaniesCompanyIdTerminalOrdersOrderIdRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareUpdateCompanyTerminalOrderRequest(
             final String companyId,
             final String orderId,
             final TerminalOrderRequest body) {
@@ -819,11 +814,10 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalOrder> postCompaniesCompanyIdTerminalOrdersOrderIdCancel(
+    public ApiResponse<TerminalOrder> cancelCompanyTerminalOrder(
             final String companyId,
             final String orderId) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdTerminalOrdersOrderIdCancelRequest(companyId,
-                orderId).execute();
+        return prepareCancelCompanyTerminalOrderRequest(companyId, orderId).execute();
     }
 
     /**
@@ -839,21 +833,20 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  orderId  Required parameter: The unique identifier of the order.
      * @return    Returns the TerminalOrder wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalOrder>> postCompaniesCompanyIdTerminalOrdersOrderIdCancelAsync(
+    public CompletableFuture<ApiResponse<TerminalOrder>> cancelCompanyTerminalOrderAsync(
             final String companyId,
             final String orderId) {
         try {
-            return preparePostCompaniesCompanyIdTerminalOrdersOrderIdCancelRequest(companyId,
-            orderId).executeAsync();
+            return prepareCancelCompanyTerminalOrderRequest(companyId, orderId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdTerminalOrdersOrderIdCancel.
+     * Builds the ApiCall object for cancelCompanyTerminalOrder.
      */
-    private ApiCall<ApiResponse<TerminalOrder>, ApiException> preparePostCompaniesCompanyIdTerminalOrdersOrderIdCancelRequest(
+    private ApiCall<ApiResponse<TerminalOrder>, ApiException> prepareCancelCompanyTerminalOrderRequest(
             final String companyId,
             final String orderId) {
         return new ApiCall.Builder<ApiResponse<TerminalOrder>, ApiException>()
@@ -917,14 +910,14 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TerminalProductsResponse> getCompaniesCompanyIdTerminalProducts(
+    public ApiResponse<TerminalProductsResponse> listCompanyTerminalProducts(
             final String companyId,
             final String country,
             final String terminalModelId,
             final Integer offset,
             final Integer limit) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalProductsRequest(companyId, country,
-                terminalModelId, offset, limit).execute();
+        return prepareListCompanyTerminalProductsRequest(companyId, country, terminalModelId,
+                offset, limit).execute();
     }
 
     /**
@@ -947,24 +940,24 @@ public final class TerminalordersCompanylevelApi extends BaseApi {
      * @param  limit  Optional parameter: The number of products to return.
      * @return    Returns the TerminalProductsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TerminalProductsResponse>> getCompaniesCompanyIdTerminalProductsAsync(
+    public CompletableFuture<ApiResponse<TerminalProductsResponse>> listCompanyTerminalProductsAsync(
             final String companyId,
             final String country,
             final String terminalModelId,
             final Integer offset,
             final Integer limit) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalProductsRequest(companyId, country, terminalModelId,
-            offset, limit).executeAsync();
+            return prepareListCompanyTerminalProductsRequest(companyId, country, terminalModelId, offset,
+            limit).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalProducts.
+     * Builds the ApiCall object for listCompanyTerminalProducts.
      */
-    private ApiCall<ApiResponse<TerminalProductsResponse>, ApiException> prepareGetCompaniesCompanyIdTerminalProductsRequest(
+    private ApiCall<ApiResponse<TerminalProductsResponse>, ApiException> prepareListCompanyTerminalProductsRequest(
             final String companyId,
             final String country,
             final String terminalModelId,

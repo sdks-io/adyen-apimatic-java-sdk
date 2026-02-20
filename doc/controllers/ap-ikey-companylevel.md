@@ -9,7 +9,7 @@ ApIkeyCompanylevelApi apIkeyCompanylevelApi = client.getApIkeyCompanylevelApi();
 `ApIkeyCompanylevelApi`
 
 
-# Post-Companies-Company Id-Api Credentials-Api Credential Id-Generate Api Key
+# Generate Company Api Key
 
 Returns a new API key for the API credential. You can use the new API key a few minutes after generating it. The old API key stops working 24 hours after generating a new one.
 
@@ -18,7 +18,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—API credentials read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateApiKeyResponse>> postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateApiKeyAsync(
+CompletableFuture<ApiResponse<GenerateApiKeyResponse>> generateCompanyApiKeyAsync(
     final String companyId,
     final String apiCredentialId)
 ```
@@ -44,7 +44,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String companyId = "companyId0";
 String apiCredentialId = "apiCredentialId8";
 
-apIkeyCompanylevelApi.postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateApiKeyAsync(companyId, apiCredentialId).thenAccept(result -> {
+apIkeyCompanylevelApi.generateCompanyApiKeyAsync(companyId, apiCredentialId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

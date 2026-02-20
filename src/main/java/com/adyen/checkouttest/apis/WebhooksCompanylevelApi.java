@@ -54,12 +54,11 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListWebhooksResponse> getCompaniesCompanyIdWebhooks(
+    public ApiResponse<ListWebhooksResponse> listCompanyWebhooks(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdWebhooksRequest(companyId, pageNumber,
-                pageSize).execute();
+        return prepareListCompanyWebhooksRequest(companyId, pageNumber, pageSize).execute();
     }
 
     /**
@@ -74,22 +73,21 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListWebhooksResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListWebhooksResponse>> getCompaniesCompanyIdWebhooksAsync(
+    public CompletableFuture<ApiResponse<ListWebhooksResponse>> listCompanyWebhooksAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetCompaniesCompanyIdWebhooksRequest(companyId, pageNumber,
-            pageSize).executeAsync();
+            return prepareListCompanyWebhooksRequest(companyId, pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdWebhooks.
+     * Builds the ApiCall object for listCompanyWebhooks.
      */
-    private ApiCall<ApiResponse<ListWebhooksResponse>, ApiException> prepareGetCompaniesCompanyIdWebhooksRequest(
+    private ApiCall<ApiResponse<ListWebhooksResponse>, ApiException> prepareListCompanyWebhooksRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {
@@ -147,10 +145,10 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> postCompaniesCompanyIdWebhooks(
+    public ApiResponse<Webhook> createCompanyWebhook(
             final String companyId,
             final CreateCompanyWebhookRequest body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdWebhooksRequest(companyId, body).execute();
+        return prepareCreateCompanyWebhookRequest(companyId, body).execute();
     }
 
     /**
@@ -164,20 +162,20 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> postCompaniesCompanyIdWebhooksAsync(
+    public CompletableFuture<ApiResponse<Webhook>> createCompanyWebhookAsync(
             final String companyId,
             final CreateCompanyWebhookRequest body) {
         try {
-            return preparePostCompaniesCompanyIdWebhooksRequest(companyId, body).executeAsync();
+            return prepareCreateCompanyWebhookRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdWebhooks.
+     * Builds the ApiCall object for createCompanyWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> preparePostCompaniesCompanyIdWebhooksRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareCreateCompanyWebhookRequest(
             final String companyId,
             final CreateCompanyWebhookRequest body) {
         return new ApiCall.Builder<ApiResponse<Webhook>, ApiException>()
@@ -232,11 +230,10 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> deleteCompaniesCompanyIdWebhooksWebhookId(
+    public ApiResponse<Void> deleteCompanyWebhook(
             final String companyId,
             final String webhookId) throws ApiException, IOException {
-        return prepareDeleteCompaniesCompanyIdWebhooksWebhookIdRequest(companyId,
-                webhookId).execute();
+        return prepareDeleteCompanyWebhookRequest(companyId, webhookId).execute();
     }
 
     /**
@@ -248,21 +245,20 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  webhookId  Required parameter: Unique identifier of the webhook configuration.
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> deleteCompaniesCompanyIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Void>> deleteCompanyWebhookAsync(
             final String companyId,
             final String webhookId) {
         try {
-            return prepareDeleteCompaniesCompanyIdWebhooksWebhookIdRequest(companyId,
-            webhookId).executeAsync();
+            return prepareDeleteCompanyWebhookRequest(companyId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteCompaniesCompanyIdWebhooksWebhookId.
+     * Builds the ApiCall object for deleteCompanyWebhook.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteCompaniesCompanyIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareDeleteCompanyWebhookRequest(
             final String companyId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<Void>, ApiException>()
@@ -313,10 +309,10 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> getCompaniesCompanyIdWebhooksWebhookId(
+    public ApiResponse<Webhook> getCompanyWebhook(
             final String companyId,
             final String webhookId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdWebhooksWebhookIdRequest(companyId, webhookId).execute();
+        return prepareGetCompanyWebhookRequest(companyId, webhookId).execute();
     }
 
     /**
@@ -329,21 +325,20 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  webhookId  Required parameter: Unique identifier of the webhook configuration.
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> getCompaniesCompanyIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Webhook>> getCompanyWebhookAsync(
             final String companyId,
             final String webhookId) {
         try {
-            return prepareGetCompaniesCompanyIdWebhooksWebhookIdRequest(companyId,
-            webhookId).executeAsync();
+            return prepareGetCompanyWebhookRequest(companyId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdWebhooksWebhookId.
+     * Builds the ApiCall object for getCompanyWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> prepareGetCompaniesCompanyIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareGetCompanyWebhookRequest(
             final String companyId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<Webhook>, ApiException>()
@@ -399,12 +394,11 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Webhook> patchCompaniesCompanyIdWebhooksWebhookId(
+    public ApiResponse<Webhook> updateCompanyWebhook(
             final String companyId,
             final String webhookId,
             final UpdateCompanyWebhookRequest body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdWebhooksWebhookIdRequest(companyId, webhookId,
-                body).execute();
+        return prepareUpdateCompanyWebhookRequest(companyId, webhookId, body).execute();
     }
 
     /**
@@ -419,22 +413,21 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Webhook wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Webhook>> patchCompaniesCompanyIdWebhooksWebhookIdAsync(
+    public CompletableFuture<ApiResponse<Webhook>> updateCompanyWebhookAsync(
             final String companyId,
             final String webhookId,
             final UpdateCompanyWebhookRequest body) {
         try {
-            return preparePatchCompaniesCompanyIdWebhooksWebhookIdRequest(companyId, webhookId,
-            body).executeAsync();
+            return prepareUpdateCompanyWebhookRequest(companyId, webhookId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdWebhooksWebhookId.
+     * Builds the ApiCall object for updateCompanyWebhook.
      */
-    private ApiCall<ApiResponse<Webhook>, ApiException> preparePatchCompaniesCompanyIdWebhooksWebhookIdRequest(
+    private ApiCall<ApiResponse<Webhook>, ApiException> prepareUpdateCompanyWebhookRequest(
             final String companyId,
             final String webhookId,
             final UpdateCompanyWebhookRequest body) {
@@ -497,11 +490,10 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<GenerateHmacKeyResponse> postCompaniesCompanyIdWebhooksWebhookIdGenerateHmac(
+    public ApiResponse<GenerateHmacKeyResponse> generateCompanyWebhookHmac(
             final String companyId,
             final String webhookId) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdWebhooksWebhookIdGenerateHmacRequest(companyId,
-                webhookId).execute();
+        return prepareGenerateCompanyWebhookHmacRequest(companyId, webhookId).execute();
     }
 
     /**
@@ -518,21 +510,20 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  webhookId  Required parameter: Unique identifier of the webhook configuration.
      * @return    Returns the GenerateHmacKeyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> postCompaniesCompanyIdWebhooksWebhookIdGenerateHmacAsync(
+    public CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> generateCompanyWebhookHmacAsync(
             final String companyId,
             final String webhookId) {
         try {
-            return preparePostCompaniesCompanyIdWebhooksWebhookIdGenerateHmacRequest(companyId,
-            webhookId).executeAsync();
+            return prepareGenerateCompanyWebhookHmacRequest(companyId, webhookId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdWebhooksWebhookIdGenerateHmac.
+     * Builds the ApiCall object for generateCompanyWebhookHmac.
      */
-    private ApiCall<ApiResponse<GenerateHmacKeyResponse>, ApiException> preparePostCompaniesCompanyIdWebhooksWebhookIdGenerateHmacRequest(
+    private ApiCall<ApiResponse<GenerateHmacKeyResponse>, ApiException> prepareGenerateCompanyWebhookHmacRequest(
             final String companyId,
             final String webhookId) {
         return new ApiCall.Builder<ApiResponse<GenerateHmacKeyResponse>, ApiException>()
@@ -594,12 +585,11 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<TestWebhookResponse> postCompaniesCompanyIdWebhooksWebhookIdTest(
+    public ApiResponse<TestWebhookResponse> testCompanyWebhook(
             final String companyId,
             final String webhookId,
             final TestCompanyWebhookRequest body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdWebhooksWebhookIdTestRequest(companyId, webhookId,
-                body).execute();
+        return prepareTestCompanyWebhookRequest(companyId, webhookId, body).execute();
     }
 
     /**
@@ -620,22 +610,21 @@ public final class WebhooksCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the TestWebhookResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<TestWebhookResponse>> postCompaniesCompanyIdWebhooksWebhookIdTestAsync(
+    public CompletableFuture<ApiResponse<TestWebhookResponse>> testCompanyWebhookAsync(
             final String companyId,
             final String webhookId,
             final TestCompanyWebhookRequest body) {
         try {
-            return preparePostCompaniesCompanyIdWebhooksWebhookIdTestRequest(companyId, webhookId,
-            body).executeAsync();
+            return prepareTestCompanyWebhookRequest(companyId, webhookId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdWebhooksWebhookIdTest.
+     * Builds the ApiCall object for testCompanyWebhook.
      */
-    private ApiCall<ApiResponse<TestWebhookResponse>, ApiException> preparePostCompaniesCompanyIdWebhooksWebhookIdTestRequest(
+    private ApiCall<ApiResponse<TestWebhookResponse>, ApiException> prepareTestCompanyWebhookRequest(
             final String companyId,
             final String webhookId,
             final TestCompanyWebhookRequest body) {

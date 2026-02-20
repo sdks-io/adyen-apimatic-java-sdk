@@ -58,14 +58,14 @@ public final class TerminalactionsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListExternalTerminalActionsResponse> getCompaniesCompanyIdTerminalActions(
+    public ApiResponse<ListExternalTerminalActionsResponse> listCompanyTerminalActions(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String status,
             final String type) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalActionsRequest(companyId, pageNumber, pageSize,
-                status, type).execute();
+        return prepareListCompanyTerminalActionsRequest(companyId, pageNumber, pageSize, status,
+                type).execute();
     }
 
     /**
@@ -89,24 +89,24 @@ public final class TerminalactionsCompanylevelApi extends BaseApi {
      *         **InstallAndroidCertificate**, **UninstallAndroidCertificate**.
      * @return    Returns the ListExternalTerminalActionsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListExternalTerminalActionsResponse>> getCompaniesCompanyIdTerminalActionsAsync(
+    public CompletableFuture<ApiResponse<ListExternalTerminalActionsResponse>> listCompanyTerminalActionsAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
             final String status,
             final String type) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalActionsRequest(companyId, pageNumber, pageSize,
-            status, type).executeAsync();
+            return prepareListCompanyTerminalActionsRequest(companyId, pageNumber, pageSize, status,
+            type).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalActions.
+     * Builds the ApiCall object for listCompanyTerminalActions.
      */
-    private ApiCall<ApiResponse<ListExternalTerminalActionsResponse>, ApiException> prepareGetCompaniesCompanyIdTerminalActionsRequest(
+    private ApiCall<ApiResponse<ListExternalTerminalActionsResponse>, ApiException> prepareListCompanyTerminalActionsRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize,
@@ -172,11 +172,10 @@ public final class TerminalactionsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ExternalTerminalAction> getCompaniesCompanyIdTerminalActionsActionId(
+    public ApiResponse<ExternalTerminalAction> getCompanyTerminalAction(
             final String companyId,
             final String actionId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdTerminalActionsActionIdRequest(companyId,
-                actionId).execute();
+        return prepareGetCompanyTerminalActionRequest(companyId, actionId).execute();
     }
 
     /**
@@ -192,21 +191,20 @@ public final class TerminalactionsCompanylevelApi extends BaseApi {
      * @param  actionId  Required parameter: The unique identifier of the terminal action.
      * @return    Returns the ExternalTerminalAction wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ExternalTerminalAction>> getCompaniesCompanyIdTerminalActionsActionIdAsync(
+    public CompletableFuture<ApiResponse<ExternalTerminalAction>> getCompanyTerminalActionAsync(
             final String companyId,
             final String actionId) {
         try {
-            return prepareGetCompaniesCompanyIdTerminalActionsActionIdRequest(companyId,
-            actionId).executeAsync();
+            return prepareGetCompanyTerminalActionRequest(companyId, actionId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdTerminalActionsActionId.
+     * Builds the ApiCall object for getCompanyTerminalAction.
      */
-    private ApiCall<ApiResponse<ExternalTerminalAction>, ApiException> prepareGetCompaniesCompanyIdTerminalActionsActionIdRequest(
+    private ApiCall<ApiResponse<ExternalTerminalAction>, ApiException> prepareGetCompanyTerminalActionRequest(
             final String companyId,
             final String actionId) {
         return new ApiCall.Builder<ApiResponse<ExternalTerminalAction>, ApiException>()

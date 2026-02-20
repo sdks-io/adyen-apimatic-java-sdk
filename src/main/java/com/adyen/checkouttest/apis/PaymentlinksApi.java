@@ -49,10 +49,10 @@ public final class PaymentlinksApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentLinkResponse> postPaymentLinks(
+    public ApiResponse<PaymentLinkResponse> createPaymentLink(
             final String idempotencyKey,
             final PaymentLinkRequest body) throws ApiException, IOException {
-        return preparePostPaymentLinksRequest(idempotencyKey, body).execute();
+        return prepareCreatePaymentLinkRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -66,20 +66,20 @@ public final class PaymentlinksApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentLinkResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentLinkResponse>> postPaymentLinksAsync(
+    public CompletableFuture<ApiResponse<PaymentLinkResponse>> createPaymentLinkAsync(
             final String idempotencyKey,
             final PaymentLinkRequest body) {
         try {
-            return preparePostPaymentLinksRequest(idempotencyKey, body).executeAsync();
+            return prepareCreatePaymentLinkRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaymentLinks.
+     * Builds the ApiCall object for createPaymentLink.
      */
-    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> preparePostPaymentLinksRequest(
+    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> prepareCreatePaymentLinkRequest(
             final String idempotencyKey,
             final PaymentLinkRequest body) {
         return new ApiCall.Builder<ApiResponse<PaymentLinkResponse>, ApiException>()
@@ -130,9 +130,9 @@ public final class PaymentlinksApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentLinkResponse> getPaymentLinksLinkId(
+    public ApiResponse<PaymentLinkResponse> getPaymentLink(
             final String linkId) throws ApiException, IOException {
-        return prepareGetPaymentLinksLinkIdRequest(linkId).execute();
+        return prepareGetPaymentLinkRequest(linkId).execute();
     }
 
     /**
@@ -140,19 +140,19 @@ public final class PaymentlinksApi extends BaseApi {
      * @param  linkId  Required parameter: Unique identifier of the payment link.
      * @return    Returns the PaymentLinkResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentLinkResponse>> getPaymentLinksLinkIdAsync(
+    public CompletableFuture<ApiResponse<PaymentLinkResponse>> getPaymentLinkAsync(
             final String linkId) {
         try {
-            return prepareGetPaymentLinksLinkIdRequest(linkId).executeAsync();
+            return prepareGetPaymentLinkRequest(linkId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getPaymentLinksLinkId.
+     * Builds the ApiCall object for getPaymentLink.
      */
-    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> prepareGetPaymentLinksLinkIdRequest(
+    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> prepareGetPaymentLinkRequest(
             final String linkId) {
         return new ApiCall.Builder<ApiResponse<PaymentLinkResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -200,10 +200,10 @@ public final class PaymentlinksApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaymentLinkResponse> patchPaymentLinksLinkId(
+    public ApiResponse<PaymentLinkResponse> updatePaymentLink(
             final String linkId,
             final UpdatePaymentLinkRequest body) throws ApiException, IOException {
-        return preparePatchPaymentLinksLinkIdRequest(linkId, body).execute();
+        return prepareUpdatePaymentLinkRequest(linkId, body).execute();
     }
 
     /**
@@ -213,20 +213,20 @@ public final class PaymentlinksApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaymentLinkResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaymentLinkResponse>> patchPaymentLinksLinkIdAsync(
+    public CompletableFuture<ApiResponse<PaymentLinkResponse>> updatePaymentLinkAsync(
             final String linkId,
             final UpdatePaymentLinkRequest body) {
         try {
-            return preparePatchPaymentLinksLinkIdRequest(linkId, body).executeAsync();
+            return prepareUpdatePaymentLinkRequest(linkId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchPaymentLinksLinkId.
+     * Builds the ApiCall object for updatePaymentLink.
      */
-    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> preparePatchPaymentLinksLinkIdRequest(
+    private ApiCall<ApiResponse<PaymentLinkResponse>, ApiException> prepareUpdatePaymentLinkRequest(
             final String linkId,
             final UpdatePaymentLinkRequest body) {
         return new ApiCall.Builder<ApiResponse<PaymentLinkResponse>, ApiException>()

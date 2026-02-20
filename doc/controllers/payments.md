@@ -10,15 +10,15 @@ PaymentsApi paymentsApi = client.getPaymentsApi();
 
 ## Methods
 
-* [Post-Card Details](../../doc/controllers/payments.md#post-card-details)
-* [Post-Payment Methods](../../doc/controllers/payments.md#post-payment-methods)
-* [Post-Payments](../../doc/controllers/payments.md#post-payments)
-* [Post-Payments-Details](../../doc/controllers/payments.md#post-payments-details)
-* [Post-Sessions](../../doc/controllers/payments.md#post-sessions)
-* [Get-Sessions-Session Id](../../doc/controllers/payments.md#get-sessions-session-id)
+* [Get Card Details](../../doc/controllers/payments.md#get-card-details)
+* [Get Payment Methods](../../doc/controllers/payments.md#get-payment-methods)
+* [Create Payment](../../doc/controllers/payments.md#create-payment)
+* [Get Payment Details](../../doc/controllers/payments.md#get-payment-details)
+* [Create Checkout Session](../../doc/controllers/payments.md#create-checkout-session)
+* [Get Checkout Session](../../doc/controllers/payments.md#get-checkout-session)
 
 
-# Post-Card Details
+# Get Card Details
 
 Use this endpoint to get information about the card or network token that enables you to decide on the routing of the transaction and the eligibility of the card for the type of transaction.
 
@@ -48,7 +48,7 @@ BIN Lookup API is available through a Postman collection. Click the button below
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/25716737-677c7679-a695-4ebb-91da-68b4e7c9228a?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D25716737-677c7679-a695-4ebb-91da-68b4e7c9228a%26entityType%3Dcollection%26workspaceId%3Da8d63f9f-cfc7-4810-90c5-9e0c60030d3e#?env%5BAdyen%20APIs%5D=W3sia2V5IjoiWC1BUEktS2V5IiwidmFsdWUiOiIiLCJlbmFibGVkIjp0cnVlLCJ0eXBlIjoic2VjcmV0In0seyJrZXkiOiJZT1VSX01FUkNIQU5UX0FDQ09VTlQiLCJ2YWx1ZSI6IiIsImVuYWJsZWQiOnRydWUsInR5cGUiOiJkZWZhdWx0In0seyJrZXkiOiJZT1VSX0NPTVBBTllfQUNDT1VOVCIsInZhbHVlIjoiIiwiZW5hYmxlZCI6dHJ1ZSwidHlwZSI6ImRlZmF1bHQifSx7ImtleSI6IllPVVJfQkFMQU5DRV9QTEFURk9STSIsInZhbHVlIjoiIiwiZW5hYmxlZCI6dHJ1ZSwidHlwZSI6ImRlZmF1bHQifV0=)
 
 ```java
-CompletableFuture<ApiResponse<CardDetailsResponse>> postCardDetailsAsync(
+CompletableFuture<ApiResponse<CardDetailsResponse>> getCardDetailsAsync(
     final String idempotencyKey,
     final CardDetailsRequest body)
 ```
@@ -73,7 +73,7 @@ CardDetailsRequest body = new CardDetailsRequest.Builder(
 .cardNumber("411111")
 .build();
 
-paymentsApi.postCardDetailsAsync(null, body).thenAccept(result -> {
+paymentsApi.getCardDetailsAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -104,12 +104,12 @@ paymentsApi.postCardDetailsAsync(null, body).thenAccept(result -> {
 ```
 
 
-# Post-Payment Methods
+# Get Payment Methods
 
 Retrieves the list of available payment methods for the transaction, based on the transaction information like amount, country, and currency.
 
 ```java
-CompletableFuture<ApiResponse<PaymentMethodsResponse>> postPaymentMethodsAsync(
+CompletableFuture<ApiResponse<PaymentMethodsResponse>> getPaymentMethodsAsync(
     final String idempotencyKey,
     final PaymentMethodsRequest body)
 ```
@@ -133,7 +133,7 @@ PaymentMethodsRequest body = new PaymentMethodsRequest.Builder(
 )
 .build();
 
-paymentsApi.postPaymentMethodsAsync(null, body).thenAccept(result -> {
+paymentsApi.getPaymentMethodsAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1219,7 +1219,7 @@ paymentsApi.postPaymentMethodsAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Payments
+# Create Payment
 
 Sends payment parameters (like amount, country, and currency) together with other required input details collected from the shopper. To know more about required parameters for specific payment methods, refer to our [payment method guides](https://docs.adyen.com/payment-methods).
 The response depends on the [payment flow](https://docs.adyen.com/payment-methods#payment-flow):
@@ -1228,7 +1228,7 @@ The response depends on the [payment flow](https://docs.adyen.com/payment-method
 * For a redirect or additional action, the response contains an `action` object.
 
 ```java
-CompletableFuture<ApiResponse<PaymentResponse>> postPaymentsAsync(
+CompletableFuture<ApiResponse<PaymentResponse>> createPaymentAsync(
     final String idempotencyKey,
     final PaymentRequest body)
 ```
@@ -1266,7 +1266,7 @@ PaymentRequest body = new PaymentRequest.Builder(
 )
 .build();
 
-paymentsApi.postPaymentsAsync(null, body).thenAccept(result -> {
+paymentsApi.createPaymentAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1311,12 +1311,12 @@ paymentsApi.postPaymentsAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Payments-Details
+# Get Payment Details
 
 Submits details for a payment created using `/payments`. This step is only needed when no final state has been reached on the `/payments` request, for example when the shopper was redirected to another page to complete the payment.
 
 ```java
-CompletableFuture<ApiResponse<PaymentDetailsResponse>> postPaymentsDetailsAsync(
+CompletableFuture<ApiResponse<PaymentDetailsResponse>> getPaymentDetailsAsync(
     final String idempotencyKey,
     final PaymentDetailsRequest body)
 ```
@@ -1342,7 +1342,7 @@ PaymentDetailsRequest body = new PaymentDetailsRequest.Builder(
 )
 .build();
 
-paymentsApi.postPaymentsDetailsAsync(null, body).thenAccept(result -> {
+paymentsApi.getPaymentDetailsAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1380,7 +1380,7 @@ paymentsApi.postPaymentsDetailsAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Sessions
+# Create Checkout Session
 
 Creates a payment session for [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Drop-in), [Components](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Components), and [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Hosted+Checkout) integrations.
 
@@ -1389,7 +1389,7 @@ The response contains encrypted payment session data. The front end then uses th
 You get the payment outcome asynchronously, in an [AUTHORISATION](https://docs.adyen.com/api-explorer/#/Webhooks/latest/post/AUTHORISATION) webhook.
 
 ```java
-CompletableFuture<ApiResponse<CreateCheckoutSessionResponse>> postSessionsAsync(
+CompletableFuture<ApiResponse<CreateCheckoutSessionResponse>> createCheckoutSessionAsync(
     final String idempotencyKey,
     final CreateCheckoutSessionRequest body)
 ```
@@ -1421,7 +1421,7 @@ CreateCheckoutSessionRequest body = new CreateCheckoutSessionRequest.Builder(
 .countryCode("NL")
 .build();
 
-paymentsApi.postSessionsAsync(null, body).thenAccept(result -> {
+paymentsApi.createCheckoutSessionAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -1450,12 +1450,12 @@ paymentsApi.postSessionsAsync(null, body).thenAccept(result -> {
 ```
 
 
-# Get-Sessions-Session Id
+# Get Checkout Session
 
 Returns the status of the payment session with the `sessionId` and `sessionResult` specified in the path.
 
 ```java
-CompletableFuture<ApiResponse<SessionResultResponse>> getSessionsSessionIdAsync(
+CompletableFuture<ApiResponse<SessionResultResponse>> getCheckoutSessionAsync(
     final String sessionId,
     final String sessionResult)
 ```
@@ -1477,7 +1477,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String sessionId = "sessionId8";
 String sessionResult = "sessionResult8";
 
-paymentsApi.getSessionsSessionIdAsync(sessionId, sessionResult).thenAccept(result -> {
+paymentsApi.getCheckoutSessionAsync(sessionId, sessionResult).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

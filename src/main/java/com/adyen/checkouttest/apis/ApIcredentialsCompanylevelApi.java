@@ -53,12 +53,11 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListCompanyApiCredentialsResponse> getCompaniesCompanyIdApiCredentials(
+    public ApiResponse<ListCompanyApiCredentialsResponse> listCompanyApiCredentials(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdApiCredentialsRequest(companyId, pageNumber,
-                pageSize).execute();
+        return prepareListCompanyApiCredentialsRequest(companyId, pageNumber, pageSize).execute();
     }
 
     /**
@@ -74,22 +73,21 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      *         default is 10 items on a page.
      * @return    Returns the ListCompanyApiCredentialsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListCompanyApiCredentialsResponse>> getCompaniesCompanyIdApiCredentialsAsync(
+    public CompletableFuture<ApiResponse<ListCompanyApiCredentialsResponse>> listCompanyApiCredentialsAsync(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetCompaniesCompanyIdApiCredentialsRequest(companyId, pageNumber,
-            pageSize).executeAsync();
+            return prepareListCompanyApiCredentialsRequest(companyId, pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdApiCredentials.
+     * Builds the ApiCall object for listCompanyApiCredentials.
      */
-    private ApiCall<ApiResponse<ListCompanyApiCredentialsResponse>, ApiException> prepareGetCompaniesCompanyIdApiCredentialsRequest(
+    private ApiCall<ApiResponse<ListCompanyApiCredentialsResponse>, ApiException> prepareListCompanyApiCredentialsRequest(
             final String companyId,
             final Integer pageNumber,
             final Integer pageSize) {
@@ -157,10 +155,10 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CreateCompanyApiCredentialResponse> postCompaniesCompanyIdApiCredentials(
+    public ApiResponse<CreateCompanyApiCredentialResponse> createCompanyApiCredential(
             final String companyId,
             final CreateCompanyApiCredentialRequest body) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdApiCredentialsRequest(companyId, body).execute();
+        return prepareCreateCompanyApiCredentialRequest(companyId, body).execute();
     }
 
     /**
@@ -184,20 +182,20 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CreateCompanyApiCredentialResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CreateCompanyApiCredentialResponse>> postCompaniesCompanyIdApiCredentialsAsync(
+    public CompletableFuture<ApiResponse<CreateCompanyApiCredentialResponse>> createCompanyApiCredentialAsync(
             final String companyId,
             final CreateCompanyApiCredentialRequest body) {
         try {
-            return preparePostCompaniesCompanyIdApiCredentialsRequest(companyId, body).executeAsync();
+            return prepareCreateCompanyApiCredentialRequest(companyId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdApiCredentials.
+     * Builds the ApiCall object for createCompanyApiCredential.
      */
-    private ApiCall<ApiResponse<CreateCompanyApiCredentialResponse>, ApiException> preparePostCompaniesCompanyIdApiCredentialsRequest(
+    private ApiCall<ApiResponse<CreateCompanyApiCredentialResponse>, ApiException> prepareCreateCompanyApiCredentialRequest(
             final String companyId,
             final CreateCompanyApiCredentialRequest body) {
         return new ApiCall.Builder<ApiResponse<CreateCompanyApiCredentialResponse>, ApiException>()
@@ -252,11 +250,10 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CompanyApiCredential> getCompaniesCompanyIdApiCredentialsApiCredentialId(
+    public ApiResponse<CompanyApiCredential> getCompanyApiCredential(
             final String companyId,
             final String apiCredentialId) throws ApiException, IOException {
-        return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(companyId,
-                apiCredentialId).execute();
+        return prepareGetCompanyApiCredentialRequest(companyId, apiCredentialId).execute();
     }
 
     /**
@@ -268,21 +265,20 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the CompanyApiCredential wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CompanyApiCredential>> getCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(
+    public CompletableFuture<ApiResponse<CompanyApiCredential>> getCompanyApiCredentialAsync(
             final String companyId,
             final String apiCredentialId) {
         try {
-            return prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(companyId,
-            apiCredentialId).executeAsync();
+            return prepareGetCompanyApiCredentialRequest(companyId, apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getCompaniesCompanyIdApiCredentialsApiCredentialId.
+     * Builds the ApiCall object for getCompanyApiCredential.
      */
-    private ApiCall<ApiResponse<CompanyApiCredential>, ApiException> prepareGetCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(
+    private ApiCall<ApiResponse<CompanyApiCredential>, ApiException> prepareGetCompanyApiCredentialRequest(
             final String companyId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<CompanyApiCredential>, ApiException>()
@@ -338,12 +334,11 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<CompanyApiCredential> patchCompaniesCompanyIdApiCredentialsApiCredentialId(
+    public ApiResponse<CompanyApiCredential> updateCompanyApiCredential(
             final String companyId,
             final String apiCredentialId,
             final UpdateCompanyApiCredentialRequest body) throws ApiException, IOException {
-        return preparePatchCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(companyId,
-                apiCredentialId, body).execute();
+        return prepareUpdateCompanyApiCredentialRequest(companyId, apiCredentialId, body).execute();
     }
 
     /**
@@ -358,22 +353,22 @@ public final class ApIcredentialsCompanylevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the CompanyApiCredential wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<CompanyApiCredential>> patchCompaniesCompanyIdApiCredentialsApiCredentialIdAsync(
+    public CompletableFuture<ApiResponse<CompanyApiCredential>> updateCompanyApiCredentialAsync(
             final String companyId,
             final String apiCredentialId,
             final UpdateCompanyApiCredentialRequest body) {
         try {
-            return preparePatchCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(companyId,
-            apiCredentialId, body).executeAsync();
+            return prepareUpdateCompanyApiCredentialRequest(companyId, apiCredentialId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchCompaniesCompanyIdApiCredentialsApiCredentialId.
+     * Builds the ApiCall object for updateCompanyApiCredential.
      */
-    private ApiCall<ApiResponse<CompanyApiCredential>, ApiException> preparePatchCompaniesCompanyIdApiCredentialsApiCredentialIdRequest(
+    private ApiCall<ApiResponse<CompanyApiCredential>, ApiException> prepareUpdateCompanyApiCredentialRequest(
             final String companyId,
             final String apiCredentialId,
             final UpdateCompanyApiCredentialRequest body) {

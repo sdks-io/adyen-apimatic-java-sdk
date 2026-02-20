@@ -10,13 +10,13 @@ AccountMerchantlevelApi accountMerchantlevelApi = client.getAccountMerchantlevel
 
 ## Methods
 
-* [Get-Merchants](../../doc/controllers/account-merchantlevel.md#get-merchants)
-* [Post-Merchants](../../doc/controllers/account-merchantlevel.md#post-merchants)
-* [Get-Merchants-Merchant Id](../../doc/controllers/account-merchantlevel.md#get-merchants-merchant-id)
-* [Post-Merchants-Merchant Id-Activate](../../doc/controllers/account-merchantlevel.md#post-merchants-merchant-id-activate)
+* [List Merchants](../../doc/controllers/account-merchantlevel.md#list-merchants)
+* [Create Merchant](../../doc/controllers/account-merchantlevel.md#create-merchant)
+* [Get Merchant](../../doc/controllers/account-merchantlevel.md#get-merchant)
+* [Activate Merchant](../../doc/controllers/account-merchantlevel.md#activate-merchant)
 
 
-# Get-Merchants
+# List Merchants
 
 Returns the list of merchant accounts that your API credential has access to. The list is grouped into pages as defined by the query parameters.
 
@@ -25,7 +25,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Account read
 
 ```java
-CompletableFuture<ApiResponse<ListMerchantResponse>> getMerchantsAsync(
+CompletableFuture<ApiResponse<ListMerchantResponse>> listMerchantsAsync(
     final Integer pageNumber,
     final Integer pageSize)
 ```
@@ -48,7 +48,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```java
-accountMerchantlevelApi.getMerchantsAsync(null, null).thenAccept(result -> {
+accountMerchantlevelApi.listMerchantsAsync(null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -337,7 +337,7 @@ accountMerchantlevelApi.getMerchantsAsync(null, null).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants
+# Create Merchant
 
 Creates a merchant account for the company account specified in the request.
 
@@ -348,7 +348,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Accounts read and write
 
 ```java
-CompletableFuture<ApiResponse<CreateMerchantResponse>> postMerchantsAsync(
+CompletableFuture<ApiResponse<CreateMerchantResponse>> createMerchantAsync(
     final CreateMerchantRequest body)
 ```
 
@@ -378,7 +378,7 @@ CreateMerchantRequest body = new CreateMerchantRequest.Builder(
 .reference("YOUR_OWN_REFERENCE")
 .build();
 
-accountMerchantlevelApi.postMerchantsAsync(body).thenAccept(result -> {
+accountMerchantlevelApi.createMerchantAsync(body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -420,7 +420,7 @@ accountMerchantlevelApi.postMerchantsAsync(body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id
+# Get Merchant
 
 Returns the merchant account specified in the path. Your API credential must have access to the merchant account.
 
@@ -429,7 +429,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Account read
 
 ```java
-CompletableFuture<ApiResponse<Merchant>> getMerchantsMerchantIdAsync(
+CompletableFuture<ApiResponse<Merchant>> getMerchantAsync(
     final String merchantId)
 ```
 
@@ -452,7 +452,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-accountMerchantlevelApi.getMerchantsMerchantIdAsync(merchantId).thenAccept(result -> {
+accountMerchantlevelApi.getMerchantAsync(merchantId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -510,7 +510,7 @@ accountMerchantlevelApi.getMerchantsMerchantIdAsync(merchantId).thenAccept(resul
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Activate
+# Activate Merchant
 
 Sends a request to activate the merchant account identified in the path.
 
@@ -523,7 +523,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Accounts read and write
 
 ```java
-CompletableFuture<ApiResponse<RequestActivationResponse>> postMerchantsMerchantIdActivateAsync(
+CompletableFuture<ApiResponse<RequestActivationResponse>> activateMerchantAsync(
     final String merchantId)
 ```
 
@@ -546,7 +546,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-accountMerchantlevelApi.postMerchantsMerchantIdActivateAsync(merchantId).thenAccept(result -> {
+accountMerchantlevelApi.activateMerchantAsync(merchantId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

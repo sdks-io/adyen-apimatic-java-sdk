@@ -54,10 +54,10 @@ public final class UtilityApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ApplePaySessionResponse> postApplePaySessions(
+    public ApiResponse<ApplePaySessionResponse> getApplePaySession(
             final String idempotencyKey,
             final ApplePaySessionRequest body) throws ApiException, IOException {
-        return preparePostApplePaySessionsRequest(idempotencyKey, body).execute();
+        return prepareGetApplePaySessionRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -70,20 +70,20 @@ public final class UtilityApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ApplePaySessionResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ApplePaySessionResponse>> postApplePaySessionsAsync(
+    public CompletableFuture<ApiResponse<ApplePaySessionResponse>> getApplePaySessionAsync(
             final String idempotencyKey,
             final ApplePaySessionRequest body) {
         try {
-            return preparePostApplePaySessionsRequest(idempotencyKey, body).executeAsync();
+            return prepareGetApplePaySessionRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postApplePaySessions.
+     * Builds the ApiCall object for getApplePaySession.
      */
-    private ApiCall<ApiResponse<ApplePaySessionResponse>, ApiException> preparePostApplePaySessionsRequest(
+    private ApiCall<ApiResponse<ApplePaySessionResponse>, ApiException> prepareGetApplePaySessionRequest(
             final String idempotencyKey,
             final ApplePaySessionRequest body) {
         return new ApiCall.Builder<ApiResponse<ApplePaySessionResponse>, ApiException>()
@@ -129,10 +129,10 @@ public final class UtilityApi extends BaseApi {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     @Deprecated
-    public ApiResponse<UtilityResponse> postOriginKeys(
+    public ApiResponse<UtilityResponse> generateOriginKeys(
             final String idempotencyKey,
             final UtilityRequest body) throws ApiException, IOException {
-        return preparePostOriginKeysRequest(idempotencyKey, body).execute();
+        return prepareGenerateOriginKeysRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -150,20 +150,20 @@ public final class UtilityApi extends BaseApi {
      * @return    Returns the UtilityResponse wrapped in ApiResponse response from the API call
      */
     @Deprecated
-    public CompletableFuture<ApiResponse<UtilityResponse>> postOriginKeysAsync(
+    public CompletableFuture<ApiResponse<UtilityResponse>> generateOriginKeysAsync(
             final String idempotencyKey,
             final UtilityRequest body) {
         try {
-            return preparePostOriginKeysRequest(idempotencyKey, body).executeAsync();
+            return prepareGenerateOriginKeysRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postOriginKeys.
+     * Builds the ApiCall object for generateOriginKeys.
      */
-    private ApiCall<ApiResponse<UtilityResponse>, ApiException> preparePostOriginKeysRequest(
+    private ApiCall<ApiResponse<UtilityResponse>, ApiException> prepareGenerateOriginKeysRequest(
             final String idempotencyKey,
             final UtilityRequest body) {
         return new ApiCall.Builder<ApiResponse<UtilityResponse>, ApiException>()
@@ -217,10 +217,10 @@ public final class UtilityApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<PaypalUpdateOrderResponse> postPaypalUpdateOrder(
+    public ApiResponse<PaypalUpdateOrderResponse> updatePayPalOrder(
             final String idempotencyKey,
             final PaypalUpdateOrderRequest body) throws ApiException, IOException {
-        return preparePostPaypalUpdateOrderRequest(idempotencyKey, body).execute();
+        return prepareUpdatePayPalOrderRequest(idempotencyKey, body).execute();
     }
 
     /**
@@ -231,20 +231,20 @@ public final class UtilityApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the PaypalUpdateOrderResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<PaypalUpdateOrderResponse>> postPaypalUpdateOrderAsync(
+    public CompletableFuture<ApiResponse<PaypalUpdateOrderResponse>> updatePayPalOrderAsync(
             final String idempotencyKey,
             final PaypalUpdateOrderRequest body) {
         try {
-            return preparePostPaypalUpdateOrderRequest(idempotencyKey, body).executeAsync();
+            return prepareUpdatePayPalOrderRequest(idempotencyKey, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postPaypalUpdateOrder.
+     * Builds the ApiCall object for updatePayPalOrder.
      */
-    private ApiCall<ApiResponse<PaypalUpdateOrderResponse>, ApiException> preparePostPaypalUpdateOrderRequest(
+    private ApiCall<ApiResponse<PaypalUpdateOrderResponse>, ApiException> prepareUpdatePayPalOrderRequest(
             final String idempotencyKey,
             final PaypalUpdateOrderRequest body) {
         return new ApiCall.Builder<ApiResponse<PaypalUpdateOrderResponse>, ApiException>()
@@ -295,9 +295,9 @@ public final class UtilityApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ValidateShopperIdResponse> postValidateShopperId(
+    public ApiResponse<ValidateShopperIdResponse> validateShopperId(
             final ValidateShopperIdRequest body) throws ApiException, IOException {
-        return preparePostValidateShopperIdRequest(body).execute();
+        return prepareValidateShopperIdRequest(body).execute();
     }
 
     /**
@@ -305,19 +305,19 @@ public final class UtilityApi extends BaseApi {
      * @param  body  Required parameter:
      * @return    Returns the ValidateShopperIdResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ValidateShopperIdResponse>> postValidateShopperIdAsync(
+    public CompletableFuture<ApiResponse<ValidateShopperIdResponse>> validateShopperIdAsync(
             final ValidateShopperIdRequest body) {
         try {
-            return preparePostValidateShopperIdRequest(body).executeAsync();
+            return prepareValidateShopperIdRequest(body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postValidateShopperId.
+     * Builds the ApiCall object for validateShopperId.
      */
-    private ApiCall<ApiResponse<ValidateShopperIdResponse>, ApiException> preparePostValidateShopperIdRequest(
+    private ApiCall<ApiResponse<ValidateShopperIdResponse>, ApiException> prepareValidateShopperIdRequest(
             final ValidateShopperIdRequest body) {
         return new ApiCall.Builder<ApiResponse<ValidateShopperIdResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())

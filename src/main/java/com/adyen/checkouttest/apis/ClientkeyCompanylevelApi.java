@@ -48,11 +48,10 @@ public final class ClientkeyCompanylevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<GenerateClientKeyResponse> postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKey(
+    public ApiResponse<GenerateClientKeyResponse> generateCompanyClientKey(
             final String companyId,
             final String apiCredentialId) throws ApiException, IOException {
-        return preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
-                companyId, apiCredentialId).execute();
+        return prepareGenerateCompanyClientKeyRequest(companyId, apiCredentialId).execute();
     }
 
     /**
@@ -67,21 +66,20 @@ public final class ClientkeyCompanylevelApi extends BaseApi {
      * @param  apiCredentialId  Required parameter: Unique identifier of the API credential.
      * @return    Returns the GenerateClientKeyResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyAsync(
+    public CompletableFuture<ApiResponse<GenerateClientKeyResponse>> generateCompanyClientKeyAsync(
             final String companyId,
             final String apiCredentialId) {
         try {
-            return preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
-            companyId, apiCredentialId).executeAsync();
+            return prepareGenerateCompanyClientKeyRequest(companyId, apiCredentialId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKey.
+     * Builds the ApiCall object for generateCompanyClientKey.
      */
-    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> preparePostCompaniesCompanyIdApiCredentialsApiCredentialIdGenerateClientKeyRequest(
+    private ApiCall<ApiResponse<GenerateClientKeyResponse>, ApiException> prepareGenerateCompanyClientKeyRequest(
             final String companyId,
             final String apiCredentialId) {
         return new ApiCall.Builder<ApiResponse<GenerateClientKeyResponse>, ApiException>()

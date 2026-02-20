@@ -64,7 +64,7 @@ public final class TerminalsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ListTerminalsResponse> getTerminals(
+    public ApiResponse<ListTerminalsResponse> listTerminals(
             final String searchQuery,
             final String otpQuery,
             final String countries,
@@ -73,7 +73,7 @@ public final class TerminalsTerminallevelApi extends BaseApi {
             final String brandModels,
             final Integer pageNumber,
             final Integer pageSize) throws ApiException, IOException {
-        return prepareGetTerminalsRequest(searchQuery, otpQuery, countries, merchantIds, storeIds,
+        return prepareListTerminalsRequest(searchQuery, otpQuery, countries, merchantIds, storeIds,
                 brandModels, pageNumber, pageSize).execute();
     }
 
@@ -104,7 +104,7 @@ public final class TerminalsTerminallevelApi extends BaseApi {
      *         default is 20 items on a page.
      * @return    Returns the ListTerminalsResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ListTerminalsResponse>> getTerminalsAsync(
+    public CompletableFuture<ApiResponse<ListTerminalsResponse>> listTerminalsAsync(
             final String searchQuery,
             final String otpQuery,
             final String countries,
@@ -114,7 +114,7 @@ public final class TerminalsTerminallevelApi extends BaseApi {
             final Integer pageNumber,
             final Integer pageSize) {
         try {
-            return prepareGetTerminalsRequest(searchQuery, otpQuery, countries, merchantIds, storeIds,
+            return prepareListTerminalsRequest(searchQuery, otpQuery, countries, merchantIds, storeIds,
             brandModels, pageNumber, pageSize).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -122,9 +122,9 @@ public final class TerminalsTerminallevelApi extends BaseApi {
     }
 
     /**
-     * Builds the ApiCall object for getTerminals.
+     * Builds the ApiCall object for listTerminals.
      */
-    private ApiCall<ApiResponse<ListTerminalsResponse>, ApiException> prepareGetTerminalsRequest(
+    private ApiCall<ApiResponse<ListTerminalsResponse>, ApiException> prepareListTerminalsRequest(
             final String searchQuery,
             final String otpQuery,
             final String countries,
@@ -197,10 +197,10 @@ public final class TerminalsTerminallevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<Void> postTerminalsTerminalIdReassign(
+    public ApiResponse<Void> reassignTerminal(
             final String terminalId,
             final TerminalReassignmentRequest body) throws ApiException, IOException {
-        return preparePostTerminalsTerminalIdReassignRequest(terminalId, body).execute();
+        return prepareReassignTerminalRequest(terminalId, body).execute();
     }
 
     /**
@@ -214,20 +214,20 @@ public final class TerminalsTerminallevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the Void wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<Void>> postTerminalsTerminalIdReassignAsync(
+    public CompletableFuture<ApiResponse<Void>> reassignTerminalAsync(
             final String terminalId,
             final TerminalReassignmentRequest body) {
         try {
-            return preparePostTerminalsTerminalIdReassignRequest(terminalId, body).executeAsync();
+            return prepareReassignTerminalRequest(terminalId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postTerminalsTerminalIdReassign.
+     * Builds the ApiCall object for reassignTerminal.
      */
-    private ApiCall<ApiResponse<Void>, ApiException> preparePostTerminalsTerminalIdReassignRequest(
+    private ApiCall<ApiResponse<Void>, ApiException> prepareReassignTerminalRequest(
             final String terminalId,
             final TerminalReassignmentRequest body) {
         return new ApiCall.Builder<ApiResponse<Void>, ApiException>()

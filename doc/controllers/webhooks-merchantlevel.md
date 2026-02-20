@@ -10,16 +10,16 @@ WebhooksMerchantlevelApi webhooksMerchantlevelApi = client.getWebhooksMerchantle
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Webhooks](../../doc/controllers/webhooks-merchantlevel.md#get-merchants-merchant-id-webhooks)
-* [Post-Merchants-Merchant Id-Webhooks](../../doc/controllers/webhooks-merchantlevel.md#post-merchants-merchant-id-webhooks)
-* [Delete-Merchants-Merchant Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-merchantlevel.md#delete-merchants-merchant-id-webhooks-webhook-id)
-* [Get-Merchants-Merchant Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-merchantlevel.md#get-merchants-merchant-id-webhooks-webhook-id)
-* [Patch-Merchants-Merchant Id-Webhooks-Webhook Id](../../doc/controllers/webhooks-merchantlevel.md#patch-merchants-merchant-id-webhooks-webhook-id)
-* [Post-Merchants-Merchant Id-Webhooks-Webhook Id-Generate Hmac](../../doc/controllers/webhooks-merchantlevel.md#post-merchants-merchant-id-webhooks-webhook-id-generate-hmac)
-* [Post-Merchants-Merchant Id-Webhooks-Webhook Id-Test](../../doc/controllers/webhooks-merchantlevel.md#post-merchants-merchant-id-webhooks-webhook-id-test)
+* [List Merchant Webhooks](../../doc/controllers/webhooks-merchantlevel.md#list-merchant-webhooks)
+* [Create Merchant Webhook](../../doc/controllers/webhooks-merchantlevel.md#create-merchant-webhook)
+* [Delete Merchant Webhook](../../doc/controllers/webhooks-merchantlevel.md#delete-merchant-webhook)
+* [Get Merchant Webhook](../../doc/controllers/webhooks-merchantlevel.md#get-merchant-webhook)
+* [Update Merchant Webhook](../../doc/controllers/webhooks-merchantlevel.md#update-merchant-webhook)
+* [Generate Merchant Webhook Hmac](../../doc/controllers/webhooks-merchantlevel.md#generate-merchant-webhook-hmac)
+* [Test Merchant Webhook](../../doc/controllers/webhooks-merchantlevel.md#test-merchant-webhook)
 
 
-# Get-Merchants-Merchant Id-Webhooks
+# List Merchant Webhooks
 
 Lists all webhook configurations for the merchant account.
 
@@ -31,7 +31,7 @@ To make this request, your API credential must have one of the following [roles]
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<ListWebhooksResponse>> getMerchantsMerchantIdWebhooksAsync(
+CompletableFuture<ApiResponse<ListWebhooksResponse>> listMerchantWebhooksAsync(
     final String merchantId,
     final Integer pageNumber,
     final Integer pageSize)
@@ -58,7 +58,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-webhooksMerchantlevelApi.getMerchantsMerchantIdWebhooksAsync(merchantId, null, null).thenAccept(result -> {
+webhooksMerchantlevelApi.listMerchantWebhooksAsync(merchantId, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -204,7 +204,7 @@ webhooksMerchantlevelApi.getMerchantsMerchantIdWebhooksAsync(merchantId, null, n
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Webhooks
+# Create Merchant Webhook
 
 Subscribe to receive webhook notifications about events related to your merchant account. You can add basic authentication to make sure the data is secure.
 
@@ -213,7 +213,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> postMerchantsMerchantIdWebhooksAsync(
+CompletableFuture<ApiResponse<Webhook>> createMerchantWebhookAsync(
     final String merchantId,
     final CreateMerchantWebhookRequest body)
 ```
@@ -251,7 +251,7 @@ CreateMerchantWebhookRequest body = new CreateMerchantWebhookRequest.Builder(
 .username("YOUR_USER")
 .build();
 
-webhooksMerchantlevelApi.postMerchantsMerchantIdWebhooksAsync(merchantId, body).thenAccept(result -> {
+webhooksMerchantlevelApi.createMerchantWebhookAsync(merchantId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -381,7 +381,7 @@ webhooksMerchantlevelApi.postMerchantsMerchantIdWebhooksAsync(merchantId, body).
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Delete-Merchants-Merchant Id-Webhooks-Webhook Id
+# Delete Merchant Webhook
 
 Remove the configuration for the webhook identified in the path.
 
@@ -390,7 +390,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Void>> deleteMerchantWebhookAsync(
     final String merchantId,
     final String webhookId)
 ```
@@ -416,7 +416,7 @@ CompletableFuture<ApiResponse<Void>> deleteMerchantsMerchantIdWebhooksWebhookIdA
 String merchantId = "merchantId6";
 String webhookId = "webhookId6";
 
-webhooksMerchantlevelApi.deleteMerchantsMerchantIdWebhooksWebhookIdAsync(merchantId, webhookId).thenAccept(result -> {
+webhooksMerchantlevelApi.deleteMerchantWebhookAsync(merchantId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -445,7 +445,7 @@ webhooksMerchantlevelApi.deleteMerchantsMerchantIdWebhooksWebhookIdAsync(merchan
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Webhooks-Webhook Id
+# Get Merchant Webhook
 
 Returns the configuration for the webhook identified in the path.
 
@@ -455,7 +455,7 @@ To make this request, your API credential must have one of the following [roles]
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> getMerchantsMerchantIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Webhook>> getMerchantWebhookAsync(
     final String merchantId,
     final String webhookId)
 ```
@@ -481,7 +481,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String webhookId = "webhookId6";
 
-webhooksMerchantlevelApi.getMerchantsMerchantIdWebhooksWebhookIdAsync(merchantId, webhookId).thenAccept(result -> {
+webhooksMerchantlevelApi.getMerchantWebhookAsync(merchantId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -610,7 +610,7 @@ webhooksMerchantlevelApi.getMerchantsMerchantIdWebhooksWebhookIdAsync(merchantId
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Webhooks-Webhook Id
+# Update Merchant Webhook
 
 Make changes to the configuration of the webhook identified in the path. The request contains the new values you want to have in the webhook configuration. The response contains the full configuration for the webhook, which includes the new values from the request.
 
@@ -619,7 +619,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<Webhook>> patchMerchantsMerchantIdWebhooksWebhookIdAsync(
+CompletableFuture<ApiResponse<Webhook>> updateMerchantWebhookAsync(
     final String merchantId,
     final String webhookId,
     final UpdateMerchantWebhookRequest body)
@@ -650,7 +650,7 @@ UpdateMerchantWebhookRequest body = new UpdateMerchantWebhookRequest.Builder()
     .active(true)
     .build();
 
-webhooksMerchantlevelApi.patchMerchantsMerchantIdWebhooksWebhookIdAsync(merchantId, webhookId, body).thenAccept(result -> {
+webhooksMerchantlevelApi.updateMerchantWebhookAsync(merchantId, webhookId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -779,7 +779,7 @@ webhooksMerchantlevelApi.patchMerchantsMerchantIdWebhooksWebhookIdAsync(merchant
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Webhooks-Webhook Id-Generate Hmac
+# Generate Merchant Webhook Hmac
 
 Returns an [HMAC key](https://en.wikipedia.org/wiki/HMAC) for the webhook identified in the path. This key allows you to check the integrity and the origin of the notifications you receive.By creating an HMAC key, you start receiving [HMAC-signed notifications](https://docs.adyen.com/development-resources/webhooks/verify-hmac-signatures#enable-hmac-signatures) from Adyen. Find out more about how to [verify HMAC signatures](https://docs.adyen.com/development-resources/webhooks/verify-hmac-signatures).
 
@@ -788,7 +788,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> postMerchantsMerchantIdWebhooksWebhookIdGenerateHmacAsync(
+CompletableFuture<ApiResponse<GenerateHmacKeyResponse>> generateMerchantWebhookHmacAsync(
     final String merchantId,
     final String webhookId)
 ```
@@ -814,7 +814,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String webhookId = "webhookId6";
 
-webhooksMerchantlevelApi.postMerchantsMerchantIdWebhooksWebhookIdGenerateHmacAsync(merchantId, webhookId).thenAccept(result -> {
+webhooksMerchantlevelApi.generateMerchantWebhookHmacAsync(merchantId, webhookId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -851,7 +851,7 @@ webhooksMerchantlevelApi.postMerchantsMerchantIdWebhooksWebhookIdGenerateHmacAsy
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Webhooks-Webhook Id-Test
+# Test Merchant Webhook
 
 Sends sample notifications to test if the webhook is set up correctly.
 
@@ -864,7 +864,7 @@ To make this request, your API credential must have the following [roles](https:
 * Management API—Webhooks read and write
 
 ```java
-CompletableFuture<ApiResponse<TestWebhookResponse>> postMerchantsMerchantIdWebhooksWebhookIdTestAsync(
+CompletableFuture<ApiResponse<TestWebhookResponse>> testMerchantWebhookAsync(
     final String merchantId,
     final String webhookId,
     final TestWebhookRequest body)
@@ -897,7 +897,7 @@ TestWebhookRequest body = new TestWebhookRequest.Builder()
     ))
     .build();
 
-webhooksMerchantlevelApi.postMerchantsMerchantIdWebhooksWebhookIdTestAsync(merchantId, webhookId, body).thenAccept(result -> {
+webhooksMerchantlevelApi.testMerchantWebhookAsync(merchantId, webhookId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

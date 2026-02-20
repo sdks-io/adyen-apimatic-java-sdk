@@ -10,15 +10,15 @@ PaymentmethodsMerchantlevelApi paymentmethodsMerchantlevelApi = client.getPaymen
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Payment Method Settings](../../doc/controllers/paymentmethods-merchantlevel.md#get-merchants-merchant-id-payment-method-settings)
-* [Post-Merchants-Merchant Id-Payment Method Settings](../../doc/controllers/paymentmethods-merchantlevel.md#post-merchants-merchant-id-payment-method-settings)
-* [Get-Merchants-Merchant Id-Payment Method Settings-Payment Method Id](../../doc/controllers/paymentmethods-merchantlevel.md#get-merchants-merchant-id-payment-method-settings-payment-method-id)
-* [Patch-Merchants-Merchant Id-Payment Method Settings-Payment Method Id](../../doc/controllers/paymentmethods-merchantlevel.md#patch-merchants-merchant-id-payment-method-settings-payment-method-id)
-* [Post-Merchants-Merchant Id-Payment Method Settings-Payment Method Id-Add Apple Pay Domains](../../doc/controllers/paymentmethods-merchantlevel.md#post-merchants-merchant-id-payment-method-settings-payment-method-id-add-apple-pay-domains)
-* [Get-Merchants-Merchant Id-Payment Method Settings-Payment Method Id-Get Apple Pay Domains](../../doc/controllers/paymentmethods-merchantlevel.md#get-merchants-merchant-id-payment-method-settings-payment-method-id-get-apple-pay-domains)
+* [List Payment Method Settings](../../doc/controllers/paymentmethods-merchantlevel.md#list-payment-method-settings)
+* [Create Payment Method Setting](../../doc/controllers/paymentmethods-merchantlevel.md#create-payment-method-setting)
+* [Get Payment Method Setting](../../doc/controllers/paymentmethods-merchantlevel.md#get-payment-method-setting)
+* [Update Payment Method Setting](../../doc/controllers/paymentmethods-merchantlevel.md#update-payment-method-setting)
+* [Add Apple Pay Domains](../../doc/controllers/paymentmethods-merchantlevel.md#add-apple-pay-domains)
+* [Get Apple Pay Domains](../../doc/controllers/paymentmethods-merchantlevel.md#get-apple-pay-domains)
 
 
-# Get-Merchants-Merchant Id-Payment Method Settings
+# List Payment Method Settings
 
 Returns details for all payment methods of the merchant account identified in the path.
 
@@ -27,7 +27,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read
 
 ```java
-CompletableFuture<ApiResponse<PaymentMethodResponse>> getMerchantsMerchantIdPaymentMethodSettingsAsync(
+CompletableFuture<ApiResponse<PaymentMethodResponse>> listPaymentMethodSettingsAsync(
     final String merchantId,
     final String storeId,
     final String businessLineId,
@@ -58,7 +58,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-paymentmethodsMerchantlevelApi.getMerchantsMerchantIdPaymentMethodSettingsAsync(merchantId, null, null, null, null).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.listPaymentMethodSettingsAsync(merchantId, null, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -88,7 +88,7 @@ paymentmethodsMerchantlevelApi.getMerchantsMerchantIdPaymentMethodSettingsAsync(
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Payment Method Settings
+# Create Payment Method Setting
 
 Sends a request to add a new payment method to the merchant account identified in the path.
 Depending the payment method [`type`](https://docs.adyen.com/api-explorer/Management/latest/post/merchants/_merchantId_/paymentMethodSettings#request-type), you may need to send an additional object required for the payment method.
@@ -98,7 +98,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read and write
 
 ```java
-CompletableFuture<ApiResponse<PaymentMethod1>> postMerchantsMerchantIdPaymentMethodSettingsAsync(
+CompletableFuture<ApiResponse<PaymentMethod1>> createPaymentMethodSettingAsync(
     final String merchantId,
     final PaymentMethodSetupInfo body)
 ```
@@ -133,7 +133,7 @@ PaymentMethodSetupInfo body = new PaymentMethodSetupInfo.Builder(
     ))
 .build();
 
-paymentmethodsMerchantlevelApi.postMerchantsMerchantIdPaymentMethodSettingsAsync(merchantId, body).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.createPaymentMethodSettingAsync(merchantId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -178,7 +178,7 @@ paymentmethodsMerchantlevelApi.postMerchantsMerchantIdPaymentMethodSettingsAsync
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Payment Method Settings-Payment Method Id
+# Get Payment Method Setting
 
 Returns details for the merchant account and the payment method identified in the path.
 
@@ -187,7 +187,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read
 
 ```java
-CompletableFuture<ApiResponse<PaymentMethod1>> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(
+CompletableFuture<ApiResponse<PaymentMethod1>> getPaymentMethodSettingAsync(
     final String merchantId,
     final String paymentMethodId)
 ```
@@ -213,7 +213,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String paymentMethodId = "paymentMethodId2";
 
-paymentmethodsMerchantlevelApi.getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(merchantId, paymentMethodId).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.getPaymentMethodSettingAsync(merchantId, paymentMethodId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -243,7 +243,7 @@ paymentmethodsMerchantlevelApi.getMerchantsMerchantIdPaymentMethodSettingsPaymen
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Payment Method Settings-Payment Method Id
+# Update Payment Method Setting
 
 Updates payment method details for the merchant account and the payment method identified in the path.
 Depending the payment method [`type`](https://docs.adyen.com/api-explorer/Management/latest/patch/merchants/_merchantId_/paymentMethodSettings#request-type), you may need to send an additional object required for the payment method.
@@ -253,7 +253,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read and write
 
 ```java
-CompletableFuture<ApiResponse<PaymentMethod1>> patchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(
+CompletableFuture<ApiResponse<PaymentMethod1>> updatePaymentMethodSettingAsync(
     final String merchantId,
     final String paymentMethodId,
     final UpdatePaymentMethodInfo body)
@@ -289,7 +289,7 @@ UpdatePaymentMethodInfo body = new UpdatePaymentMethodInfo.Builder()
     ))
     .build();
 
-paymentmethodsMerchantlevelApi.patchMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAsync(merchantId, paymentMethodId, body).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.updatePaymentMethodSettingAsync(merchantId, paymentMethodId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -342,7 +342,7 @@ paymentmethodsMerchantlevelApi.patchMerchantsMerchantIdPaymentMethodSettingsPaym
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Post-Merchants-Merchant Id-Payment Method Settings-Payment Method Id-Add Apple Pay Domains
+# Add Apple Pay Domains
 
 Adds the new domain to the list of Apple Pay domains that are registered with the merchant account and the payment method identified in the path. For more information, see [Apple Pay documentation](https://docs.adyen.com/payment-methods/apple-pay/web-drop-in/?tab=adyen-certificate-live_1#going-live).
 
@@ -351,7 +351,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read and write
 
 ```java
-CompletableFuture<ApiResponse<Void>> postMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsAsync(
+CompletableFuture<ApiResponse<Void>> addApplePayDomainsAsync(
     final String merchantId,
     final String paymentMethodId,
     final ApplePayInfo body)
@@ -385,7 +385,7 @@ ApplePayInfo body = new ApplePayInfo.Builder(
 )
 .build();
 
-paymentmethodsMerchantlevelApi.postMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdAddApplePayDomainsAsync(merchantId, paymentMethodId, body).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.addApplePayDomainsAsync(merchantId, paymentMethodId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -415,7 +415,7 @@ paymentmethodsMerchantlevelApi.postMerchantsMerchantIdPaymentMethodSettingsPayme
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Payment Method Settings-Payment Method Id-Get Apple Pay Domains
+# Get Apple Pay Domains
 
 Returns all Apple Pay domains that are registered with the merchant account and the payment method identified in the path. For more information, see [Apple Pay documentation](https://docs.adyen.com/payment-methods/apple-pay/enable-apple-pay#register-merchant-domain).
 
@@ -424,7 +424,7 @@ To make this request, your API credential must have the following [role](https:/
 * Management API—Payment methods read
 
 ```java
-CompletableFuture<ApiResponse<ApplePayInfo>> getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsAsync(
+CompletableFuture<ApiResponse<ApplePayInfo>> getApplePayDomainsAsync(
     final String merchantId,
     final String paymentMethodId)
 ```
@@ -450,7 +450,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String paymentMethodId = "paymentMethodId2";
 
-paymentmethodsMerchantlevelApi.getMerchantsMerchantIdPaymentMethodSettingsPaymentMethodIdGetApplePayDomainsAsync(merchantId, paymentMethodId).thenAccept(result -> {
+paymentmethodsMerchantlevelApi.getApplePayDomainsAsync(merchantId, paymentMethodId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

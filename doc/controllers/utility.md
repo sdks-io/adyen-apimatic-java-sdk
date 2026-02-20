@@ -10,20 +10,20 @@ UtilityApi utilityApi = client.getUtilityApi();
 
 ## Methods
 
-* [Post-Apple Pay-Sessions](../../doc/controllers/utility.md#post-apple-pay-sessions)
-* [Post-Origin Keys](../../doc/controllers/utility.md#post-origin-keys)
-* [Post-Paypal-Update Order](../../doc/controllers/utility.md#post-paypal-update-order)
-* [Post-Validate Shopper Id](../../doc/controllers/utility.md#post-validate-shopper-id)
+* [Get Apple Pay Session](../../doc/controllers/utility.md#get-apple-pay-session)
+* [Generate Origin Keys](../../doc/controllers/utility.md#generate-origin-keys)
+* [Update Pay Pal Order](../../doc/controllers/utility.md#update-pay-pal-order)
+* [Validate Shopper Id](../../doc/controllers/utility.md#validate-shopper-id)
 
 
-# Post-Apple Pay-Sessions
+# Get Apple Pay Session
 
 You need to use this endpoint if you have an API-only integration with Apple Pay which uses Adyen's Apple Pay certificate.
 
 The endpoint returns the Apple Pay session data which you need to complete the [Apple Pay session validation](https://docs.adyen.com/payment-methods/apple-pay/api-only?tab=adyen-certificate-validation_1#complete-apple-pay-session-validation).
 
 ```java
-CompletableFuture<ApiResponse<ApplePaySessionResponse>> postApplePaySessionsAsync(
+CompletableFuture<ApiResponse<ApplePaySessionResponse>> getApplePaySessionAsync(
     final String idempotencyKey,
     final ApplePaySessionRequest body)
 ```
@@ -49,7 +49,7 @@ ApplePaySessionRequest body = new ApplePaySessionRequest.Builder(
 )
 .build();
 
-utilityApi.postApplePaySessionsAsync(null, body).thenAccept(result -> {
+utilityApi.getApplePaySessionAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -68,7 +68,7 @@ utilityApi.postApplePaySessionsAsync(null, body).thenAccept(result -> {
 ```
 
 
-# Post-Origin Keys
+# Generate Origin Keys
 
 **This endpoint is deprecated.**
 
@@ -77,7 +77,7 @@ This operation takes the origin domains and returns a JSON object containing the
 > If you're still using origin key for your Web Drop-in or Components integration, we recommend [switching to client key](https://docs.adyen.com/development-resources/client-side-authentication/migrate-from-origin-key-to-client-key). This allows you to use a single key for all origins, add or remove origins without generating a new key, and detect the card type from the number entered in your payment form.
 
 ```java
-CompletableFuture<ApiResponse<UtilityResponse>> postOriginKeysAsync(
+CompletableFuture<ApiResponse<UtilityResponse>> generateOriginKeysAsync(
     final String idempotencyKey,
     final UtilityRequest body)
 ```
@@ -105,7 +105,7 @@ UtilityRequest body = new UtilityRequest.Builder(
 )
 .build();
 
-utilityApi.postOriginKeysAsync(null, body).thenAccept(result -> {
+utilityApi.generateOriginKeysAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -146,12 +146,12 @@ utilityApi.postOriginKeysAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Paypal-Update Order
+# Update Pay Pal Order
 
 Updates the order for PayPal Express Checkout. This can be used to update the PayPal lightbox with an updated amount and delivery methods based on the delivery address.
 
 ```java
-CompletableFuture<ApiResponse<PaypalUpdateOrderResponse>> postPaypalUpdateOrderAsync(
+CompletableFuture<ApiResponse<PaypalUpdateOrderResponse>> updatePayPalOrderAsync(
     final String idempotencyKey,
     final PaypalUpdateOrderRequest body)
 ```
@@ -204,7 +204,7 @@ PaypalUpdateOrderRequest body = new PaypalUpdateOrderRequest.Builder()
     .pspReference("DZ4DPSHB4WD2WN82")
     .build();
 
-utilityApi.postPaypalUpdateOrderAsync(null, body).thenAccept(result -> {
+utilityApi.updatePayPalOrderAsync(null, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -242,14 +242,14 @@ utilityApi.postPaypalUpdateOrderAsync(null, body).thenAccept(result -> {
 | 500 | Internal Server Error - the server could not process the request. | [`ServiceErrorException`](../../doc/models/service-error-exception.md) |
 
 
-# Post-Validate Shopper Id
+# Validate Shopper Id
 
 Validates the shopperId.
 
 :information_source: **Note** This endpoint does not require authentication.
 
 ```java
-CompletableFuture<ApiResponse<ValidateShopperIdResponse>> postValidateShopperIdAsync(
+CompletableFuture<ApiResponse<ValidateShopperIdResponse>> validateShopperIdAsync(
     final ValidateShopperIdRequest body)
 ```
 
@@ -274,7 +274,7 @@ ValidateShopperIdRequest body = new ValidateShopperIdRequest.Builder(
 )
 .build();
 
-utilityApi.postValidateShopperIdAsync(body).thenAccept(result -> {
+utilityApi.validateShopperIdAsync(body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

@@ -10,13 +10,13 @@ TerminalsettingsMerchantlevelApi terminalsettingsMerchantlevelApi = client.getTe
 
 ## Methods
 
-* [Get-Merchants-Merchant Id-Terminal Logos](../../doc/controllers/terminalsettings-merchantlevel.md#get-merchants-merchant-id-terminal-logos)
-* [Patch-Merchants-Merchant Id-Terminal Logos](../../doc/controllers/terminalsettings-merchantlevel.md#patch-merchants-merchant-id-terminal-logos)
-* [Get-Merchants-Merchant Id-Terminal Settings](../../doc/controllers/terminalsettings-merchantlevel.md#get-merchants-merchant-id-terminal-settings)
-* [Patch-Merchants-Merchant Id-Terminal Settings](../../doc/controllers/terminalsettings-merchantlevel.md#patch-merchants-merchant-id-terminal-settings)
+* [Get Merchant Terminal Logo](../../doc/controllers/terminalsettings-merchantlevel.md#get-merchant-terminal-logo)
+* [Update Merchant Terminal Logo](../../doc/controllers/terminalsettings-merchantlevel.md#update-merchant-terminal-logo)
+* [Get Merchant Terminal Settings](../../doc/controllers/terminalsettings-merchantlevel.md#get-merchant-terminal-settings)
+* [Update Merchant Terminal Settings](../../doc/controllers/terminalsettings-merchantlevel.md#update-merchant-terminal-settings)
 
 
-# Get-Merchants-Merchant Id-Terminal Logos
+# Get Merchant Terminal Logo
 
 Returns the logo that is configured for a specific payment terminal model at the merchant account identified in the path.
 The logo is returned as a Base64-encoded string. You need to Base64-decode the string to get the actual image file.
@@ -30,7 +30,7 @@ To make this request, your API credential must have one of the following [roles]
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> getMerchantsMerchantIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> getMerchantTerminalLogoAsync(
     final String merchantId,
     final String model)
 ```
@@ -56,7 +56,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 String merchantId = "merchantId6";
 String model = "model2";
 
-terminalsettingsMerchantlevelApi.getMerchantsMerchantIdTerminalLogosAsync(merchantId, model).thenAccept(result -> {
+terminalsettingsMerchantlevelApi.getMerchantTerminalLogoAsync(merchantId, model).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -93,7 +93,7 @@ terminalsettingsMerchantlevelApi.getMerchantsMerchantIdTerminalLogosAsync(mercha
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Terminal Logos
+# Update Merchant Terminal Logo
 
 Updates the logo for a specific payment terminal model at the merchant account identified in the path. You can update the logo for only one terminal model at a time.
 This logo applies to all terminals of the specified model under the merchant account, unless a different logo is configured at a lower level (store or individual terminal).
@@ -108,7 +108,7 @@ To make this request, your API credential must have the following [role](https:/
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<Logo>> patchMerchantsMerchantIdTerminalLogosAsync(
+CompletableFuture<ApiResponse<Logo>> updateMerchantTerminalLogoAsync(
     final String merchantId,
     final String model,
     final Logo body)
@@ -139,7 +139,7 @@ Logo body = new Logo.Builder()
     .data("")
     .build();
 
-terminalsettingsMerchantlevelApi.patchMerchantsMerchantIdTerminalLogosAsync(merchantId, model, body).thenAccept(result -> {
+terminalsettingsMerchantlevelApi.updateMerchantTerminalLogoAsync(merchantId, model, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -176,7 +176,7 @@ terminalsettingsMerchantlevelApi.patchMerchantsMerchantIdTerminalLogosAsync(merc
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Get-Merchants-Merchant Id-Terminal Settings
+# Get Merchant Terminal Settings
 
 Returns the payment terminal settings that are configured for the merchant account identified in the path. These settings apply to all terminals under the merchant account unless different values are configured at a lower level (store or individual terminal).
 
@@ -192,7 +192,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> getMerchantsMerchantIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> getMerchantTerminalSettingsAsync(
     final String merchantId)
 ```
 
@@ -215,7 +215,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```java
 String merchantId = "merchantId6";
 
-terminalsettingsMerchantlevelApi.getMerchantsMerchantIdTerminalSettingsAsync(merchantId).thenAccept(result -> {
+terminalsettingsMerchantlevelApi.getMerchantTerminalSettingsAsync(merchantId).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {
@@ -341,7 +341,7 @@ terminalsettingsMerchantlevelApi.getMerchantsMerchantIdTerminalSettingsAsync(mer
 | 500 | Internal Server Error - the server could not process the request. | [`RestServiceErrorException`](../../doc/models/rest-service-error-exception.md) |
 
 
-# Patch-Merchants-Merchant Id-Terminal Settings
+# Update Merchant Terminal Settings
 
 Updates payment terminal settings for the merchant account identified in the path.
 These settings apply to all terminals under the merchant account, unless different values are configured at a lower level (store or individual terminal).
@@ -361,7 +361,7 @@ For [sensitive terminal settings](https://docs.adyen.com/point-of-sale/automatin
 In the live environment, requests to this endpoint are subject to [rate limits](https://docs.adyen.com/point-of-sale/automating-terminal-management#rate-limits-in-the-live-environment).
 
 ```java
-CompletableFuture<ApiResponse<TerminalSettings>> patchMerchantsMerchantIdTerminalSettingsAsync(
+CompletableFuture<ApiResponse<TerminalSettings>> updateMerchantTerminalSettingsAsync(
     final String merchantId,
     final TerminalSettings body)
 ```
@@ -435,7 +435,7 @@ TerminalSettings body = new TerminalSettings.Builder()
         .build())
     .build();
 
-terminalsettingsMerchantlevelApi.patchMerchantsMerchantIdTerminalSettingsAsync(merchantId, body).thenAccept(result -> {
+terminalsettingsMerchantlevelApi.updateMerchantTerminalSettingsAsync(merchantId, body).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

@@ -49,9 +49,9 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfigurationList> getMerchantsMerchantIdSplitConfigurations(
+    public ApiResponse<SplitConfigurationList> listSplitConfigurations(
             final String merchantId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdSplitConfigurationsRequest(merchantId).execute();
+        return prepareListSplitConfigurationsRequest(merchantId).execute();
     }
 
     /**
@@ -62,19 +62,19 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  merchantId  Required parameter: The unique identifier of the merchant account.
      * @return    Returns the SplitConfigurationList wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfigurationList>> getMerchantsMerchantIdSplitConfigurationsAsync(
+    public CompletableFuture<ApiResponse<SplitConfigurationList>> listSplitConfigurationsAsync(
             final String merchantId) {
         try {
-            return prepareGetMerchantsMerchantIdSplitConfigurationsRequest(merchantId).executeAsync();
+            return prepareListSplitConfigurationsRequest(merchantId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdSplitConfigurations.
+     * Builds the ApiCall object for listSplitConfigurations.
      */
-    private ApiCall<ApiResponse<SplitConfigurationList>, ApiException> prepareGetMerchantsMerchantIdSplitConfigurationsRequest(
+    private ApiCall<ApiResponse<SplitConfigurationList>, ApiException> prepareListSplitConfigurationsRequest(
             final String merchantId) {
         return new ApiCall.Builder<ApiResponse<SplitConfigurationList>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
@@ -130,10 +130,10 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> postMerchantsMerchantIdSplitConfigurations(
+    public ApiResponse<SplitConfiguration> createSplitConfiguration(
             final String merchantId,
             final SplitConfiguration body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdSplitConfigurationsRequest(merchantId, body).execute();
+        return prepareCreateSplitConfigurationRequest(merchantId, body).execute();
     }
 
     /**
@@ -151,21 +151,20 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> postMerchantsMerchantIdSplitConfigurationsAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> createSplitConfigurationAsync(
             final String merchantId,
             final SplitConfiguration body) {
         try {
-            return preparePostMerchantsMerchantIdSplitConfigurationsRequest(merchantId,
-            body).executeAsync();
+            return prepareCreateSplitConfigurationRequest(merchantId, body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdSplitConfigurations.
+     * Builds the ApiCall object for createSplitConfiguration.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> preparePostMerchantsMerchantIdSplitConfigurationsRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareCreateSplitConfigurationRequest(
             final String merchantId,
             final SplitConfiguration body) {
         return new ApiCall.Builder<ApiResponse<SplitConfiguration>, ApiException>()
@@ -221,11 +220,10 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationId(
+    public ApiResponse<SplitConfiguration> deleteSplitConfiguration(
             final String merchantId,
             final String splitConfigurationId) throws ApiException, IOException {
-        return prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
-                merchantId, splitConfigurationId).execute();
+        return prepareDeleteSplitConfigurationRequest(merchantId, splitConfigurationId).execute();
     }
 
     /**
@@ -238,21 +236,20 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      *         configuration.
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> deleteSplitConfigurationAsync(
             final String merchantId,
             final String splitConfigurationId) {
         try {
-            return prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
-            merchantId, splitConfigurationId).executeAsync();
+            return prepareDeleteSplitConfigurationRequest(merchantId, splitConfigurationId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationId.
+     * Builds the ApiCall object for deleteSplitConfiguration.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareDeleteSplitConfigurationRequest(
             final String merchantId,
             final String splitConfigurationId) {
         return new ApiCall.Builder<ApiResponse<SplitConfiguration>, ApiException>()
@@ -306,11 +303,10 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> getMerchantsMerchantIdSplitConfigurationsSplitConfigurationId(
+    public ApiResponse<SplitConfiguration> getSplitConfiguration(
             final String merchantId,
             final String splitConfigurationId) throws ApiException, IOException {
-        return prepareGetMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
-                merchantId, splitConfigurationId).execute();
+        return prepareGetSplitConfigurationRequest(merchantId, splitConfigurationId).execute();
     }
 
     /**
@@ -323,21 +319,20 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      *         configuration.
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> getMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> getSplitConfigurationAsync(
             final String merchantId,
             final String splitConfigurationId) {
         try {
-            return prepareGetMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(merchantId,
-            splitConfigurationId).executeAsync();
+            return prepareGetSplitConfigurationRequest(merchantId, splitConfigurationId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for getMerchantsMerchantIdSplitConfigurationsSplitConfigurationId.
+     * Builds the ApiCall object for getSplitConfiguration.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareGetMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareGetSplitConfigurationRequest(
             final String merchantId,
             final String splitConfigurationId) {
         return new ApiCall.Builder<ApiResponse<SplitConfiguration>, ApiException>()
@@ -392,12 +387,12 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationId(
+    public ApiResponse<SplitConfiguration> updateSplitConfiguration(
             final String merchantId,
             final String splitConfigurationId,
             final UpdateSplitConfigurationRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
-                merchantId, splitConfigurationId, body).execute();
+        return prepareUpdateSplitConfigurationRequest(merchantId, splitConfigurationId,
+                body).execute();
     }
 
     /**
@@ -411,22 +406,22 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> updateSplitConfigurationAsync(
             final String merchantId,
             final String splitConfigurationId,
             final UpdateSplitConfigurationRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(merchantId,
-            splitConfigurationId, body).executeAsync();
+            return prepareUpdateSplitConfigurationRequest(merchantId, splitConfigurationId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationId.
+     * Builds the ApiCall object for updateSplitConfiguration.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareUpdateSplitConfigurationRequest(
             final String merchantId,
             final String splitConfigurationId,
             final UpdateSplitConfigurationRequest body) {
@@ -488,12 +483,12 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> postMerchantsMerchantIdSplitConfigurationsSplitConfigurationId(
+    public ApiResponse<SplitConfiguration> createSplitConfigurationRule(
             final String merchantId,
             final String splitConfigurationId,
             final SplitConfigurationRule body) throws ApiException, IOException {
-        return preparePostMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
-                merchantId, splitConfigurationId, body).execute();
+        return prepareCreateSplitConfigurationRuleRequest(merchantId, splitConfigurationId,
+                body).execute();
     }
 
     /**
@@ -509,22 +504,22 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> postMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> createSplitConfigurationRuleAsync(
             final String merchantId,
             final String splitConfigurationId,
             final SplitConfigurationRule body) {
         try {
-            return preparePostMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(merchantId,
-            splitConfigurationId, body).executeAsync();
+            return prepareCreateSplitConfigurationRuleRequest(merchantId, splitConfigurationId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for postMerchantsMerchantIdSplitConfigurationsSplitConfigurationId.
+     * Builds the ApiCall object for createSplitConfigurationRule.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> preparePostMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareCreateSplitConfigurationRuleRequest(
             final String merchantId,
             final String splitConfigurationId,
             final SplitConfigurationRule body) {
@@ -584,12 +579,12 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleId(
+    public ApiResponse<SplitConfiguration> deleteSplitConfigurationRule(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId) throws ApiException, IOException {
-        return prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
-                merchantId, splitConfigurationId, ruleId).execute();
+        return prepareDeleteSplitConfigurationRuleRequest(merchantId, splitConfigurationId,
+                ruleId).execute();
     }
 
     /**
@@ -603,22 +598,22 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  ruleId  Required parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> deleteSplitConfigurationRuleAsync(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId) {
         try {
-            return prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
-            merchantId, splitConfigurationId, ruleId).executeAsync();
+            return prepareDeleteSplitConfigurationRuleRequest(merchantId, splitConfigurationId,
+            ruleId).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for deleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleId.
+     * Builds the ApiCall object for deleteSplitConfigurationRule.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareDeleteMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareDeleteSplitConfigurationRuleRequest(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId) {
@@ -677,13 +672,13 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleId(
+    public ApiResponse<SplitConfiguration> updateSplitConfigurationRule(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
             final UpdateSplitConfigurationRuleRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
-                merchantId, splitConfigurationId, ruleId, body).execute();
+        return prepareUpdateSplitConfigurationRuleRequest(merchantId, splitConfigurationId, ruleId,
+                body).execute();
     }
 
     /**
@@ -698,23 +693,23 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> updateSplitConfigurationRuleAsync(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
             final UpdateSplitConfigurationRuleRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
-            merchantId, splitConfigurationId, ruleId, body).executeAsync();
+            return prepareUpdateSplitConfigurationRuleRequest(merchantId, splitConfigurationId, ruleId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleId.
+     * Builds the ApiCall object for updateSplitConfigurationRule.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareUpdateSplitConfigurationRuleRequest(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
@@ -781,14 +776,14 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<SplitConfiguration> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicId(
+    public ApiResponse<SplitConfiguration> updateSplitLogic(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
             final String splitLogicId,
             final UpdateSplitConfigurationLogicRequest body) throws ApiException, IOException {
-        return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicIdRequest(
-                merchantId, splitConfigurationId, ruleId, splitLogicId, body).execute();
+        return prepareUpdateSplitLogicRequest(merchantId, splitConfigurationId, ruleId,
+                splitLogicId, body).execute();
     }
 
     /**
@@ -806,24 +801,24 @@ public final class SplitconfigurationMerchantlevelApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the SplitConfiguration wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<SplitConfiguration>> patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicIdAsync(
+    public CompletableFuture<ApiResponse<SplitConfiguration>> updateSplitLogicAsync(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
             final String splitLogicId,
             final UpdateSplitConfigurationLogicRequest body) {
         try {
-            return preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicIdRequest(
-            merchantId, splitConfigurationId, ruleId, splitLogicId, body).executeAsync();
+            return prepareUpdateSplitLogicRequest(merchantId, splitConfigurationId, ruleId, splitLogicId,
+            body).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
     }
 
     /**
-     * Builds the ApiCall object for patchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicId.
+     * Builds the ApiCall object for updateSplitLogic.
      */
-    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> preparePatchMerchantsMerchantIdSplitConfigurationsSplitConfigurationIdRulesRuleIdSplitLogicSplitLogicIdRequest(
+    private ApiCall<ApiResponse<SplitConfiguration>, ApiException> prepareUpdateSplitLogicRequest(
             final String merchantId,
             final String splitConfigurationId,
             final String ruleId,
